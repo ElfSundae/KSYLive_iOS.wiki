@@ -1,0 +1,21 @@
+# [[Home|Home]]
+
+## [[推流SDK使用指南|KSYStreamerSDKUserManual]]
+
+## 推流环节说明
+* [[kit类使用说明|KSYGPUStreamerKit_Guide]]
+* [[配置采集相关参数|captureParams]]
+* [[配置推流相关参数|streamerParams]]
+* [[启停采集和消息通知|cameraStat]]
+* [[启停推流和消息通知|streamStat]]
+
+## 特色功能说明
+* [[摄像头相关操作|cameraOperation]]
+* [[背景音乐播放|BGM]]
+* [[水印|logomark]]
+* [[美颜|filter]]
+* [[画中画|pip]]
+* [[混音|mixer]]
+* [[镜像|mirrored]]
+* [[预览截图|snapshoted]]
+* [[客户数据回调|dataforuser]]
