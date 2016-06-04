@@ -8,6 +8,7 @@
 * [[配置推流相关参数|streamerParams]]
 * [[启停采集和消息通知|cameraStat]]
 * [[启停推流和消息通知|streamStat]]
+* [[重新连接|retryConnect]]
 
 ## 特色功能说明
 * [[摄像头相关操作|cameraOperation]]
