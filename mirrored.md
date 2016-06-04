@@ -1,0 +1,25 @@
+#场景
+镜像分为2种，主播端镜像和观众端镜像，在kit类里面可以设置，可以实现动态的配置。
+* 主播端镜像SDK接口
+```
+@property (nonatomic, assign) BOOL previewMirrored;
+```
+* 播放端镜像SDK接口
+```
+@property (nonatomic, assign) BOOL streamerMirrored;
+
+```
+
+#使用示例
+
+* 打开主播端镜像
+```
+_kit.previewMirrored = YES;
+```
+* 打开播放端镜像
+```
+_kit.streamerMirrored = YES;
+```
+#注意事项
+
+previewMirrored的设置一定要在预览界面生成以后才能设置，否则不会生效。
