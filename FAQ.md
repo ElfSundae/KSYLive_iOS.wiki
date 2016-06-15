@@ -7,7 +7,7 @@
 <pre>
 我们的SDK中提供了两种集成方式
 1.封装类：KSYGPUStreamerKit ＝ KSYGPUCamera + KSYBgmPlayer + KSYAudioMixer+...
-2.积木类：KSYKSYGPUStreame（用户可以通过自己的需要来添加想要的功能）
+2.积木类：KSYKSYGPUStreamer（用户可以通过自己的需要来添加想要的功能）
 </pre>
 **3. 用户可以自定滤镜吗？**
 <pre>
