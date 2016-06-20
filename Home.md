@@ -1,5 +1,6 @@
 # [KSY Live iOS SDK](http://ksvc.github.io/KSYLive_iOS/index.html)
 ## 功能特性
+金山SDK支持bitcode。
 ### 推流功能
 - [x] AAC 音频编码
 - [x] H.264 视频编码（软硬编同时支持）
