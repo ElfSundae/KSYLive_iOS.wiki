@@ -52,3 +52,4 @@ KSYGPUStreamerKit 能够满足一般直播应用场景的需求，主要的使�
 * [[镜像|mirrored]]
 * [[预览截图|snapshoted]]
 * [[客户数据回调|dataforuser]]
+* [[耳返|micMonitor]]
