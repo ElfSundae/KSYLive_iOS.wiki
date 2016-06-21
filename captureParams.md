@@ -28,13 +28,13 @@ kit的cameraPosition属性，在开始采集前有效。
 视频分辨率，也就是图像的宽高或者说尺寸，在kit类中提供了KSYVideoDimension类型来指定分辨率的大小
 在启动预览前，给kit.videoDimension赋值。
 KSYVideoDimension 提供了两类尺寸：
-* 常用分辨率，比如，KSYVideoDimension_16_9__960x540和KSYVideoDimension_4_3__640x480。
+* 常用分辨率，比如，KSYVideoDimension_16_9__960x540和KSYVideoDimension_16_9__640x360。
 * 自定义分辨率， KSYVideoDimension_UserDefine_Scale/Crop.
 
 如果指定自定义分辨率，则还要通过 kit.videoDimensionUserDefine 说明需要的自定义分辨率的具体数值。例如：
 ```
     kit.videoDimension = KSYVideoDimension_UserDefine_Crop;
-    kit.videoDimensionUserDefine = CGSizeMake(640, 320);
+    kit.videoDimensionUserDefine = CGSizeMake(640, 360);
 ```
 注意： 如果尺寸的宽高比例与屏幕宽高比例不一致，会出现填黑边的情况。
 
