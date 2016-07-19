@@ -1,6 +1,6 @@
 ## 如何正确处理AVAudioSession?
 ### 推流音频操作
-当每次点击预览时，金山KSYLive会自动做active AVAudioSession操作：
+当每次点击预览时，金山KSYLive会设置AVAudioSession category：
 <pre>
 [[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryPlayAndRecord
                                  error:nil];
