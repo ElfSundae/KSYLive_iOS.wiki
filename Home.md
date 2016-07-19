@@ -86,6 +86,8 @@ NSLog(@"version: %@", [kit getKSYVersion]);
 且会跟播放SDK产生冲突，在集成前，请先保证将之前集成的KSY播放SDK移除
 * 本framework可能与其他使用了FFmpeg的静态库冲突
 * 本framework为静态库，虽然库的大小为20M+，但是最后链接后，对app的增量只有4M+
+* 播放功能支持虚拟机运行
+* 采集推流功能不支持虚拟机运行，会出现异常crash，请使用真机调试
 
 ## 参考文档
 * [[iOS直播推流SDK使用指南|KSYStreamerSDKUserManual]]
