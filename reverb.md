@@ -5,8 +5,8 @@
 ```
 int  _iReverb＝ 0;//录音棚
      _iReverb ＝1;//KTV
-     _iReverb ＝2 ;//小舞台
-     _iReverb ＝3 ;//演唱会
+     _iReverb ＝2;//小舞台
+     _iReverb ＝3;//演唱会
 ```
 开启
 ```
