@@ -23,11 +23,11 @@ KSYGPUBeautifyPlusFilter 美白加强
 | :---: | :---:| :---:|
 |![KSYGPUBeautifyExtFilter.png](http://120.132.75.127/download/beautify/KSYGPUBeautifyExtFilter.png)|![KSYGPUBeautifyFilter.png](http://120.132.75.127/download/beautify/KSYGPUBeautifyFilter.png)|![KSYGPUBeautifyFilter.png](http://120.132.75.127/download/beautify/KSYGPUBeautifyPlusFilter.png)|
 
-|KSYGPUBeautifyProFilter |KSYGPUBeautifyProSharpenFilter | KSYGPUBeautifyProWhitenFilter |
-| :---: | :---:| :---:|
+|KSYGPUBeautifyProFilter |BeautifyProSharpenFilter | BeautifyProWhitenFilter |
+| :---: | :---: | :---:|
 |![KSYGPUBeautifyProFilter.png](http://120.132.75.127/download/beautify/KSYGPUBeautifyProFilter.png)|![KSYGPUBeautifyProSharpenFilter.png](http://120.132.75.127/download/beautify/KSYGPUBeautifyProSharpenFilter.png)|![KSYGPUBeautifyProWhitenFilter.png](http://120.132.75.127/download/beautify/KSYGPUBeautifyProWhitenFilter.png)|
 
-|KSYGPUDnoiseFilter | 某椒 | 某客 |
+|GPUDnoiseFilter | 某椒 | 某客 |
 | :---: | :---:| :---:|
 |![KSYGPUDnoiseFilter.png](http://120.132.75.127/download/beautify/KSYGPUDnoiseFilter.png)|![xjiao.png](http://120.132.75.127/download/beautify/xjiao.png)|![xke.png](http://120.132.75.127/download/beautify/xke.png)|
 
