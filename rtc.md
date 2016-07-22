@@ -32,3 +32,22 @@ APP UID名，用于标示用户。
 * remoteHeight	
 
 对端视频高度（接收数据小窗显示，可以设置该参数进行缩放）
+
+## 接口说明
+* RTC初始化，需要初始化registerURL
+```
+    _kit = [[KSYGPUStreamerKit alloc] initWithDefaultCfg];
+    _kit.rtcSteamer.registerURL =@"sip:vcloudlinphone03.test.ksyun.com";  
+    int ret = [_kit.rtcSteamer initRTC];
+```
+* 注册，需要初始化localUserId
+```
+    _kit.rtcSteamer.localUserId = @"12121212";
+    int ret = [_kit.rtcSteamer registerRTC];
+```
+
+* 发起连麦呼叫
+```
+    NSString * remoteId = @"12344321";
+    int ret = [_kit.rtcSteamer startCall:[remoteid UTF8String]];
+```
