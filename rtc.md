@@ -20,12 +20,15 @@ APP UID名，用于标示用户。
 * MaxBps
 
 视频的最大传输码率
+
 * sampleRate	
 
 音频的采样率
+
 *remoteWidth	
 
 对端视频宽度（接收数据小窗显示，可以设置该参数进行缩放）
+
 * remoteHeight	
 
 对端视频高度（接收数据小窗显示，可以设置该参数进行缩放）
