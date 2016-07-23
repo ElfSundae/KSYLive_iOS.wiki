@@ -23,8 +23,12 @@
 </pre>
 
 ### 第三方音乐播放APP
+> 使用第三方音乐时，会发现声音从听筒发出。
+ 
 当启动推流APP后，需要在推流初始化时，bInterruptOtherAudio需要置为NO，同时监听UIApplicationDidBecomeActiveNotification通知。
-当当前APP切后台启动其他音乐播放APP播放音乐后，切回推流APP需要异步overrideOutputAudioPort为外置音乐播放器，才能保证第三方APP音乐声音从speaker输出，不然会从听筒输出。
+
+当前APP切后台启动其他音乐播放APP播放音乐后，切回推流APP需要异步overrideOutputAudioPort为外置音乐播放器，才能保证第三方APP音乐声音从speaker输出，不然会从听筒输出。
+
 <pre>
 _kit.bInterruptOtherAudio = NO;
 [[NSNotificationCenter defaultCenter] addObserver:self
