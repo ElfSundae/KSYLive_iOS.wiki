@@ -1,5 +1,7 @@
 #场景
 主播可以在预览时打开美颜截图，作为自己的房间的图片
+在SDK中有三种方式可以得到截图.
+
 ## 截图保存文件
 takePhotoWithQuality参数配置：
 jpegCompressionQuality:设置图像的压缩比例
@@ -24,4 +26,13 @@ getSnapshotWithCompletion获取当前编码/预览的截图，通过完成代码
    [weakself saveImage: img
                     to: @"snap1.png" ];
 }];
+```
+
+## 直接从GPUImage的滤镜中获取输出的图像
+(saveImage 参照上一种方式)
+需要先声明下一帧图像需要作为截图, 然后使用滤镜的imageFromCurrentFramebuffer属性可以得到UIImage*类型的图像
+```
+[_filter useNextFrameForImageCapture];
+[self saveImage: _filter.imageFromCurrentFramebuffer
+             to: @"snap2.png" ];
 ```
