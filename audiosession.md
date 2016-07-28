@@ -21,6 +21,11 @@
              withOptions:opts
                    error:nil];
 </pre>
+或者设置
+<pre>
+_kit.bDefaultToSpeaker = YES;
+_kit. bAllowBluetooth = YES;
+</pre>
 
 ### 第三方音乐播放APP
 > 使用第三方音乐时，会发现声音从听筒发出。
@@ -44,4 +49,9 @@ _kit.bInterruptOtherAudio = NO;
     [self enableAudioToSpeaker];
 }
 
+</pre>
+或者设置
+<pre>
+_kit.bDefaultToSpeaker = YES;
+_kit. bAllowBluetooth = YES;
 </pre>
