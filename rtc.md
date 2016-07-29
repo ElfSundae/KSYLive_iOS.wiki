@@ -44,7 +44,7 @@ NOTE:远端id的获取，需要客户自己保证，SDK不获取。
 ```
 ## 3：应答呼叫（辅播测）
 ### 3.1：配置音视频参数（参看2.1）
-### 3.2：呼叫incoming
+### 3.2：监听incoming回调
 ```
 //显示呼叫方的url
 @property (nonatomic, copy)void (^onCallInComing)(char* remoteURI);
@@ -75,4 +75,14 @@ kit类会自动发送音视频数据，并对收到的音视频数据进行混�
 ## 5：连麦断开
 ```
 [_kit.rtcSteamer stopCall];
+```
+## 6：反注册
+### 6.1:发起反注册
+```
+[_kit.rtcSteamer unRegisterRTC];
+
+```
+### 6.2:监听反注册回调
+```
+@property (nonatomic, copy)void (^onUnRegister)(int status);
 ```
