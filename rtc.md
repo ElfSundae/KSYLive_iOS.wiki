@@ -73,11 +73,16 @@ _kit.rtcSteamer.onCallStart =^(int status){
 kit类会自动发送音视频数据，并对收到的音视频数据进行混音和视频融合处理。
 
 ## 5：连麦断开
+### 5.1：断开
 ```
 [_kit.rtcSteamer stopCall];
 ```
+### 5.2：监听断开回调
+```
+@property (nonatomic, copy)void (^onCallStop)(int status);
+```
 ## 6：反注册
-### 6.1:发起反注册
+### 6.1:发起
 ```
 [_kit.rtcSteamer unRegisterRTC];
 
@@ -86,3 +91,16 @@ kit类会自动发送音视频数据，并对收到的音视频数据进行混�
 ```
 @property (nonatomic, copy)void (^onUnRegister)(int status);
 ```
+# 特色功能
+## 纯语音连麦
+只需要设置一个mutevideo属性
+```
+@property (nonatomic, assign) BOOL muteVideo;
+
+```
+## 可自定义连麦发送视频的宽高，节约带宽，建议为16：9
+```
+    _kit.rtcSteamer.scaledWidth = 240;
+    _kit.rtcSteamer.scaledHeight = 320;
+```
+
