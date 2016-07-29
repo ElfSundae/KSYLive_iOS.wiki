@@ -70,7 +70,8 @@ _kit.rtcSteamer.onCallStart =^(int status){
         };
 ```
 ### 4.2：连麦数据传输
-kit类会自动发送音视频数据，并对收到的音视频数据进行混音和视频融合处理。
+kit类会自动发送音视频数据，并对收到的音视频数据进行混音和视频融合处理，收到对端数据提供2个回调voiceDataBlock，videocallback，
+kit类提供defaultRtcVoiceCallback，defaultRtcVideoCallback，用户如果需要做处理，可以在这个基础上，自己添加新逻辑。
 
 ## 5：连麦断开
 ### 5.1：断开
@@ -103,4 +104,7 @@ kit类会自动发送音视频数据，并对收到的音视频数据进行混�
     _kit.rtcSteamer.scaledWidth = 240;
     _kit.rtcSteamer.scaledHeight = 320;
 ```
-
+## 可以指定小窗口显示自己还是别人的图像，可以自定义位置，并可以动态更改
+```
+ [_kit setWinRect:new_rect];
+```
