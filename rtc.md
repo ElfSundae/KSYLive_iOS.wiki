@@ -17,13 +17,13 @@ kit类负责渲染。
 `
 int ret = [_kit.rtcSteamer registerRTC];
 `
-### 1.3通过rtcstreamer的回调函数监控状态
+### 1.3通过回调函数监控状态
 `
 @property (nonatomic, copy)void (^onRegister)(int status);
 `
 ## 2:发起呼叫（主播测）
 ### 2.1：配置音视频参数
-`
+```
     //设置音频采样率
     _kit.rtcSteamer.sampleRate = 44100;
     //设置视频帧率
@@ -36,9 +36,9 @@ int ret = [_kit.rtcSteamer registerRTC];
     //设置rtc传输的码率
     _kit.rtcSteamer.AvgBps = 128000;
     _kit.rtcSteamer.MaxBps = 128000;
-`
+```
 ### 2.2：发起呼叫
 NOTE:远端id的获取，需要客户自己保证，SDK不获取。
-`
+```
 -(int) startCall:(NSString*) remoteid;
-`
+```
