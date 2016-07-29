@@ -72,7 +72,14 @@ _kit.rtcSteamer.onCallStart =^(int status){
 ### 4.2：连麦数据传输
 kit类会自动发送音视频数据，并对收到的音视频数据进行混音和视频融合处理，收到对端数据提供2个回调voiceDataBlock，videocallback，
 kit类提供defaultRtcVoiceCallback，defaultRtcVideoCallback，用户如果需要做处理，可以在这个基础上，自己添加新逻辑。
-
+```
+    _kit.rtcSteamer.videoDataBlock=^(CVPixelBufferRef buf){
+        [weak_kit defaultRtcVideoCallback:buf];
+    };
+    _kit.rtcSteamer.voiceDataBlock=^(uint8_t* buf,int len,uint64_t ptsvalue){
+        [weak_kit defaultRtcVoiceCallback:buf len:len pts:ptsvalue];
+    };
+```
 ## 5：连麦断开
 ### 5.1：断开
 ```
