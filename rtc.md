@@ -106,13 +106,13 @@ kit类提供defaultRtcVoiceCallback，defaultRtcVideoCallback，用户如果需�
 @property (nonatomic, assign) BOOL muteVideo;
 
 ```
-## 宽高比自定义
+## 节约带宽
 可自定义连麦发送视频的宽高，建议为16：9
 ```
     _kit.rtcSteamer.scaledWidth = 240;
     _kit.rtcSteamer.scaledHeight = 320;
 ```
-## 小窗口自定义
+## 小窗口移动
 可以指定小窗口显示自己还是别人的图像，可以自定义位置，并可以动态更改
 ```
  [_kit setWinRect:new_rect];
