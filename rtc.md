@@ -42,3 +42,37 @@ NOTE:远端id的获取，需要客户自己保证，SDK不获取。
 ```
 -(int) startCall:(NSString*) remoteid;
 ```
+## 3：应答呼叫（辅播测）
+### 3.1：配置音视频参数（参看2.1）
+### 3.2：呼叫incoming
+```
+//显示呼叫方的url
+@property (nonatomic, copy)void (^onCallInComing)(char* remoteURI);
+```
+### 3.3：应答呼叫
+```
+[_kit.rtcSteamer answerCall];
+```
+## 4：连麦建立
+### 4.1：连麦建立成功
+
+callstarted回调触发，返回status状态，如果为200则为建立成功，这里kit类提供画中画渲染接口，
+可以指定小窗口的大小，已经显示自己的图像还是对端的图像。
+
+```
+_kit.rtcSteamer.onCallStart =^(int status){
+            if(status == 200)
+            {
+            [weak_kit defaultOnCallStartCallback:CGRectMake(0.6, 0.6, 0.3, 0.3)
+                                     selfinfront:NO];
+            [weak_demo statEvent:@"onCallStart callback" result:status];
+            }
+        };
+```
+### 4.2：连麦数据传输
+kit类会自动发送音视频数据，并对收到的音视频数据进行混音和视频融合处理。
+
+## 5：连麦断开
+```
+[_kit.rtcSteamer stopCall];
+```
