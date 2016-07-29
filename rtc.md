@@ -11,7 +11,7 @@ kit类负责渲染。
     //设定公司后缀
     _kit.rtcSteamer.uniqName = @"apptest";
     //配置自己的id,作为唯一标示
-    _kit.rtcSteamer.localUserId =@"10";
+    _kit.rtcSteamer.localId =@"10";
 ```
 ### 1.2发起注册
 `
