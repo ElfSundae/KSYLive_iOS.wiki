@@ -41,6 +41,7 @@ KSYGPUStreamerKit 能够满足一般直播应用场景的需求，主要的使�
 * [[启停采集和消息通知|cameraStat]]
 * [[启停推流和消息通知|streamStat]]
 * [[推流重试|retry]]
+* [[积木类使用说明|diyCamera]]
 
 ## 直播过程中的其他功能说明
 * [[摄像头相关操作|cameraOperation]]
