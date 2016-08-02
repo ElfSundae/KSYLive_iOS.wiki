@@ -6,6 +6,24 @@
 ```
 -(void) captureOutput:(AVCaptureOutput *)captureOutput didOutputSampleBuffer:(CMSampleBufferRef)sampleBuffer fromConnection:(AVCaptureConnection *)connection {}来完成音视频数据输出;
 ```
+当用户输出的音频数据为NSDATA类型时，需要用户自己转换数据类型：
+* 获得音频格式
+```
+-(AudioStreamBasicDescription) getAudioFormat{
+    AudioStreamBasicDescription format;
+    format.mSampleRate = 44100;
+    format.mFormatID = kAudioFormatLinearPCM;
+    format.mFormatFlags = kAudioFormatFlagIsSignedInteger | kAudioFormatFlagIsPacked;
+    format.mBytesPerPacket = 2;
+    format.mFramesPerPacket = 1;
+    format.mBytesPerFrame = 2;
+    format.mChannelsPerFrame = 1;//目前只支持单声道
+    format.mBitsPerChannel = 16;
+    format.mReserved = 0;
+    return format;
+}
+
+```
 
 ## 推流模块
 推流模块基本配置：
