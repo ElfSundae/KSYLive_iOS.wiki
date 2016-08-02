@@ -22,9 +22,43 @@
     format.mReserved = 0;
     return format;
 }
-
 ```
-
+* 获得音频格式
+```
+- (CMSampleBufferRef)createAudioBuffer:(NSData *)sample_data
+                           sampleCount:(size_t)sample_position_
+                          channelCount:(size_t)nchans
+{
+    OSStatus status;
+    CMBlockBufferRef bbuf = NULL;
+    CMSampleBufferRef sbuf = NULL;
+    short *samples = (short *)sample_data.bytes;
+    
+    size_t buflen = sample_data.length;
+    status = CMBlockBufferCreateWithMemoryBlock(kCFAllocatorDefault, samples, buflen, kCFAllocatorNull, NULL, 0, buflen,
+                                                0, &bbuf);
+    
+    if (status != noErr)
+    {
+        NSLog(@"CMBlockBufferCreateWithMemoryBlock error");
+        return NULL;
+    }
+    CMTime timestamp = [self getCurrentCMTime];
+    status = CMAudioSampleBufferCreateWithPacketDescriptions(kCFAllocatorDefault, bbuf, TRUE, 0, NULL, _audio_fmt_desc_,
+                                                             sample_data.length / nchans / sizeof(short), timestamp,
+                                                             NULL, &sbuf);
+    if (status != noErr)
+    {
+        NSLog(@"CMSampleBufferCreate error");
+        return NULL;
+    }
+    CMTimeShow(timestamp);
+    NSLog(@"aaaaaa");
+    CFRelease(bbuf);
+    _audioFrames = _audioFrames + buflen/nchans/sizeof(short);
+    return sbuf;
+}
+```
 ## 推流模块
 推流模块基本配置：
 * 构造推流实例
