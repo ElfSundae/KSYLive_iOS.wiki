@@ -2,7 +2,8 @@
 用户可以自己采集音视频数据，使用金山云SDK推流模块，完成推流功能时，可以进行如下配置。
 
 ## 用户采集数据
-原始数据：
+原始数据：使用AVFoundation框架，提供的基本类AVCaptureDeviceInput，AVCaptureSession，AVCaptureVideoDataOutput，AVCaptureAudioDataOutput完成时音频的采集和输出，通过AVCaptureVideoDataOutputSampleBufferDelegate,AVCaptureAudioDataOutputSampleBufferDelegate代理
+- (void) captureOutput:(AVCaptureOutput *)captureOutput didOutputSampleBuffer:(CMSampleBufferRef)sampleBuffer fromConnection:(AVCaptureConnection *)connection {}来完成音视频数据测输出，
 
 ## 推流模块
 
