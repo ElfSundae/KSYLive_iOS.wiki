@@ -10,6 +10,7 @@
 * [[启停推流和消息通知|streamStat]]
 * [[重新连接|retryConnect]]
 * [[声音相关|audiosession]]
+* [[积木类使用说明|diyCamera]]
 
 ## 特色功能说明
 * [[摄像头相关操作|cameraOperation]]
@@ -24,4 +25,3 @@
 * [[耳返|micMonitor]]
 * [[美声|reverb]]
 * [[连麦|rtc]]
-* [[自定义摄像头＋KSYStreamer|diyCamera]]
