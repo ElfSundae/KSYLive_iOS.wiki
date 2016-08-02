@@ -24,4 +24,4 @@
 * [[耳返|micMonitor]]
 * [[美声|reverb]]
 * [[连麦|rtc]]
-* [[自定义摄像头＋KSYStreamer|rtc]]
+* [[自定义摄像头＋KSYStreamer|diyCamera]]
