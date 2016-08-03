@@ -19,8 +19,8 @@ kit类负责渲染。
 ##1：鉴权
 ### 1.1配置鉴权参数
 ```   
-    //设置ak/sk鉴权信息,请联系技术支持拿到
-    _kit.rtcSteamer.authString = @"http://127.0.0.1:6000?accesskey=D8uDWZ88ZK8/eZHmRm&expire=1470212584&nonce=wybR8MEyhOpALCGh7xg17R5ejDrtk0&public=0&uniqname=apptest&signature=uFByPHHUKbszXR2t5NAuoUgTw%3D";
+    //设置鉴权信息,域名＋鉴权串形式，域名使用rtc.vcloud.ks-live.com:6000，鉴权串请客户在自己的appserver生成。
+    _kit.rtcSteamer.authString = @"http://rtc.vcloud.ks-live.com:6000?accesskey=D8uDWZ88ZK8/eZHmRm&expire=1470212584&nonce=wybR8MEyhOpALCGh7xg17R5ejDrtk0&public=0&uniqname=apptest&signature=uFByPHHUKbszXR2t5NAuoUgTw%3D";
     //设定公司后缀
     _kit.rtcSteamer.uniqName = @"apptest";
     //配置自己的id,作为唯一标示
