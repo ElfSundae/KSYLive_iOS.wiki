@@ -44,6 +44,14 @@ int ret = [_kit.rtcSteamer registerRTC];
     //配置自己的id,作为唯一标示
     _kit.rtcSteamer.localId =@"11";
 ```
+### 2.2发起注册
+`
+int ret = [_kit.rtcSteamer registerRTC];
+`
+### 2.3通过回调函数监控状态
+`
+@property (nonatomic, copy)void (^onRegister)(int status);
+`
 ## 3:发起呼叫（主播测）
 ### 3.1：配置音视频参数
 ```
