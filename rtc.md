@@ -34,6 +34,15 @@ int ret = [_kit.rtcSteamer registerRTC];
 `
 @property (nonatomic, copy)void (^onRegister)(int status);
 `
+### 1.4鉴权信息参数说明：
+accesskey: 公钥，长度为20个字符的ASCII字符串，由金山云颁发，与私钥成对。与直播服务使用的相同。
+uniqname: 由金山云颁发，用于唯一标识客户身份。
+expire:签名的过期时间，Linux UTC标准时间戳，如1141889120，超过此时间的URL将无法使用
+public:表示流的公开或私密，默认值为1即为公开，值为0表示私密
+nonce:可选，随机数
+uid:本地id的信息
+signature:生成的签名
+
 ##2：鉴权(辅播端）
 注意：辅播的鉴权必须要在主播完成之后进行，因为必须知道主播的domian信息，可以通过appserver告诉辅播
 ```   
