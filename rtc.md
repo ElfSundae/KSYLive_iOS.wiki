@@ -42,7 +42,7 @@ expire:签名的过期时间，Linux UTC标准时间戳，如1141889120，超过
 public:表示流的公开或私密，默认值为1即为公开，值为0表示私密
 nonce:可选，随机数
 uid:本地id的信息
-signature:生成的签名(需要包含上面所有的字段）
+signature:生成的签名(需要uid字段）具体算法参考：http://v.ksyun.com/doc.html#/doc/livesdk.md
 ```
 
 ##2：鉴权(辅播端）
