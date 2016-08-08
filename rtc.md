@@ -58,5 +58,10 @@ kit类提供默认的断开回调，具体函数参看[kit类默认的断开回�
 [_kit.rtcSteamer unRegisterRTC];
 
 ```
-##7：特色功能
+## 7：拒绝连麦
+```
+[_kit.rtcSteamer rejectCall];
+
+```
+##8：特色功能
 具体参看[ksy的特色功能](https://github.com/ksvc/KSYLive_iOS/wiki/%E7%89%B9%E8%89%B2%E5%8A%9F%E8%83%BD)
