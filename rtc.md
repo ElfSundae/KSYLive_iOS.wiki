@@ -24,31 +24,19 @@ kit类负责渲染。
 ```
 int ret = [_kit.rtcSteamer registerRTC];
 ```
-## 2:发起呼叫
+## 2:呼叫端
 ### 2.1：配置音视频参数
-```
-    //设置音频采样率
-    _kit.rtcSteamer.sampleRate = 44100;
-    //设置视频帧率
-    _kit.rtcSteamer.videoFPS = 15;
-    //是否打开rtc的日志
-    _kit.rtcSteamer.openRtcLog = YES;
-    //设置发送给对端视频的宽高
-    _kit.rtcSteamer.scaledWidth = 240;
-    _kit.rtcSteamer.scaledHeight = 320;
-    //设置rtc传输的码率
-    _kit.rtcSteamer.AvgBps = 128000;
-    _kit.rtcSteamer.MaxBps = 128000;
-```
+具体参见[音视频参数](https://github.com/ksvc/KSYLive_iOS/wiki/%E9%9F%B3%E8%A7%86%E9%A2%91%E5%8F%82%E6%95%B0)
 ### 2.2：发起呼叫
 remoteid就是对端指定的localid。
 ```
 -(int) startCall:(NSString*) remoteid;
 ```
-## 3：应答呼叫
-### 3.1：配置音视频参数（参看2.1）
+## 3：应答端
+### 3.1：配置音视频参数
+具体参见[音视频参数](https://github.com/ksvc/KSYLive_iOS/wiki/%E9%9F%B3%E8%A7%86%E9%A2%91%E5%8F%82%E6%95%B0)
 ### 3.2：应答呼叫
-应答方会收到onincomingcall回调，具体函数参看[incomingcall回调函数](https://github.com/ksvc/KSYLive_iOS/wiki/%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3)
+会收到onincomingcall回调，具体函数参看[incomingcall回调函数](https://github.com/ksvc/KSYLive_iOS/wiki/%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3)
 ```
 [_kit.rtcSteamer answerCall];
 ```
