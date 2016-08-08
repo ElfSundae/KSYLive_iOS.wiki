@@ -51,7 +51,7 @@ signature:生成的签名(需要uid字段）具体算法参考：http://v.ksyun.
     _kit.rtcSteamer.videoFPS = 15;
     //是否打开rtc的日志
     _kit.rtcSteamer.openRtcLog = YES;
-    //设置对端视频的宽高
+    //设置发送给对端视频的宽高
     _kit.rtcSteamer.scaledWidth = 240;
     _kit.rtcSteamer.scaledHeight = 320;
     //设置rtc传输的码率
@@ -59,18 +59,14 @@ signature:生成的签名(需要uid字段）具体算法参考：http://v.ksyun.
     _kit.rtcSteamer.MaxBps = 128000;
 ```
 ### 2.2：发起呼叫
-NOTE:远端id的获取，需要客户自己保证，SDK不获取。
+remoteid就是对端指定的localid。
 ```
 -(int) startCall:(NSString*) remoteid;
 ```
 ## 3：应答呼叫
 ### 3.1：配置音视频参数（参看2.1）
-### 3.2：监听incoming回调
-```
-//显示呼叫方的url
-@property (nonatomic, copy)void (^onCallInComing)(char* remoteURI);
-```
-### 3.3：应答呼叫
+### 3.2：应答呼叫
+应答方会收到onincomingcall回调，具体函数参看[incomingcall回调函数](https://github.com/ksvc/KSYLive_iOS/wiki/%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3)
 ```
 [_kit.rtcSteamer answerCall];
 ```
@@ -78,29 +74,21 @@ NOTE:远端id的获取，需要客户自己保证，SDK不获取。
 ### 4.1：连麦建立成功
 
 oncallstart回调触发，返回status状态，如果为200则为建立成功。
-kit类默认会初始化小窗口，小窗口的大小，是否显示自己可以通过参数配置。具体参看[kit类默认的oncallstart回调](https://github.com/ksvc/KSYLive_iOS/wiki/%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3)
+kit类默认会初始化小窗口，小窗口的大小，是否显示自己可以通过参数配置。具体函数参看[kit类默认的oncallstart回调](https://github.com/ksvc/KSYLive_iOS/wiki/%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3)
 
 ### 4.2：连麦数据传输
-kit类会自动发送音视频数据，并对收到的音视频数据进行混音和视频融合处理。具体参看[kit类默认的音频回调，视频回调](https://github.com/ksvc/KSYLive_iOS/wiki/%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3)
+kit类会自动发送音视频数据，并对收到的音视频数据进行混音和视频融合处理。具体函数参看[kit类默认的音频回调，视频回调](https://github.com/ksvc/KSYLive_iOS/wiki/%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3)
+
 ## 5：连麦断开
-### 5.1：断开
 ```
 [_kit.rtcSteamer stopCall];
 ```
-### 5.2：监听断开回调
-```
-@property (nonatomic, copy)void (^onCallStop)(int status);
-```
 ## 6：反注册
-### 6.1:发起
 ```
 [_kit.rtcSteamer unRegisterRTC];
 
 ```
-### 6.2:监听反注册回调
-```
-@property (nonatomic, copy)void (^onUnRegister)(int status);
-```
+
 # 特色功能
 ## 纯语音连麦
 只需要设置一个mutevideo属性
