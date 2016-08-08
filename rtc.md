@@ -18,7 +18,7 @@ rtcStreamer类负责底层传输。
 kit类负责渲染。
 ##1：注册
 ### 1.1配置鉴权信息
-    具体参见[鉴权逻辑](https://github.com/ksvc/KSYLive_iOS/wiki/%E9%89%B4%E6%9D%83)
+具体参见[鉴权逻辑](https://github.com/ksvc/KSYLive_iOS/wiki/%E9%89%B4%E6%9D%83)
 ### 1.2发起注册
 ```
 int ret = [_kit.rtcSteamer registerRTC];
