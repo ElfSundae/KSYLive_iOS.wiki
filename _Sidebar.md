@@ -24,6 +24,7 @@
 * [[客户数据回调|dataforuser]]
 * [[耳返|micMonitor]]
 * [[美声|reverb]]
+* [[动态库|dylib]]
 * 连麦
  * [[基本过程|rtc]]
  * [[鉴权|鉴权]]
