@@ -64,4 +64,4 @@ kit类提供默认的断开回调，具体函数参看[kit类默认的断开回�
 
 ```
 ##8：特色功能
-具体参看[ksy的特色功能](https://github.com/ksvc/KSYLive_iOS/wiki/%E7%89%B9%E8%89%B2%E5%8A%9F%E8%83%BD)
+具体参看[连麦的特色功能](https://github.com/ksvc/KSYLive_iOS/wiki/%E7%89%B9%E8%89%B2%E5%8A%9F%E8%83%BD)
