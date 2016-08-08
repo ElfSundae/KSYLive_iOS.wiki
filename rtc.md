@@ -59,22 +59,5 @@ kit类提供默认的断开回调，具体函数参看[kit类默认的断开回�
 [_kit.rtcSteamer unRegisterRTC];
 
 ```
-
-# 特色功能
-## 纯语音连麦
-只需要设置一个mutevideo属性
-```
-@property (nonatomic, assign) BOOL muteVideo;
-
-```
-## 节约带宽
-可自定义连麦发送视频的宽高，建议为16：9
-```
-    _kit.rtcSteamer.scaledWidth = 240;
-    _kit.rtcSteamer.scaledHeight = 320;
-```
-## 小窗口移动
-可以指定小窗口显示自己还是别人的图像，可以自定义位置，并可以动态更改
-```
- [_kit setWinRect:new_rect];
-```
+##特色功能
+具体参看[ksy的特色功能](https://github.com/ksvc/KSYLive_iOS/wiki/%E7%89%B9%E8%89%B2%E5%8A%9F%E8%83%BD)
