@@ -77,12 +77,11 @@ NOTE:远端id的获取，需要客户自己保证，SDK不获取。
 ## 4：连麦建立
 ### 4.1：连麦建立成功
 
-[oncallstart](https://github.com/ksvc/KSYLive_iOS/wiki/%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3)回调触发，返回status状态，如果为200则为建立成功。
+oncallstart回调触发，返回status状态，如果为200则为建立成功。
 kit类默认会初始化小窗口，小窗口的大小，是否显示自己可以通过参数配置。具体参看[kit类默认的oncallstart回调](https://github.com/ksvc/KSYLive_iOS/wiki/%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3)
 
 ### 4.2：连麦数据传输
-kit类会自动发送音视频数据，并对收到的音视频数据进行混音和视频融合处理，收到对端数据提供2个回调voiceDataBlock，videocallback，
-kit类提供defaultRtcVoiceCallback，defaultRtcVideoCallback。
+kit类会自动发送音视频数据，并对收到的音视频数据进行混音和视频融合处理。具体参看[kit类默认的音频回调，视频回调](https://github.com/ksvc/KSYLive_iOS/wiki/%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3)
 ## 5：连麦断开
 ### 5.1：断开
 ```
