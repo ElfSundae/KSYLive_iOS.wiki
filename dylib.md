@@ -7,6 +7,12 @@
 |直播SDK静态库| libksygpulive.framework|100M|5.7M| 7.0及以上|
 |直播SDK动态库| libksygpulivedylib.framework|87M|6.9M| 8.0及以上|
 
+> 为什么framework这么大？
+
+> 因为framework包括了armv7/arm64/i386/x86_64 四个体系结构。
+
+> 同时libksygpulivedylib还将GPUImage包含进去了。
+
 ### 优缺点
 * 静态库体积更小，直播SDK对ipa的影响只有5.7M（含GPUImage和Bugly）
 * 静态库iOS版本要求更低，只需要iOS 7.0。
