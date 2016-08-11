@@ -22,9 +22,9 @@
 |KSYGPUBeautifyFilter|美白|21.85%|27.15%|20.4%|22.1%|30|30.1|
 |KSYGPUDnoiseFilter|无磨皮美白|21.85%|25.7%|20.4%|25.4%|30|32.9|
 |KSYGPUBeautifyPlusFilter|美白加强|21.85%|31.6%|20.4%|21.2%|30|32.7|
-|KSYGPUBeautifyProFilter |新美颜|21.85%|21%|27.75%|22.7%|30|	33.1|
-|	KSYGPUBeautifyProSharpenFilter |新锐化|	21.85%|	25.2%|20.4%|31.6%|	30|	33.1|
-|	KSYGPUBeautifyProWhitenFilter  |新美白	|21.85%|	33.1%|20.4%|33.2%|	30|	32.8|
+|KSYGPUBeautifyProFilter |新美颜|21.85%|21%|20.4%|22.7%|30|33.1|
+|KSYGPUBeautifyProSharpenFilter |新锐化|	21.85%|	25.2%|20.4%|31.6%|30|33.1|
+|KSYGPUBeautifyProWhitenFilter  |新美白	|21.85%|33.1%|20.4%|33.2%|30|32.8|
 
 ## 效果示例
 |KSYGPUBeautifyExtFilter |KSYGPUBeautifyFilter | KSYGPUDnoiseFilter |
