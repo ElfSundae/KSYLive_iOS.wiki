@@ -54,6 +54,7 @@ kit类会自动发送音视频数据，并对收到的音视频数据进行混�
 ```
 kit类提供默认的断开回调，具体函数参看[kit类默认的断开回调](https://github.com/ksvc/KSYLive_iOS/wiki/%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3)
 ## 6：反注册
+注意，会销毁掉register时候生成的对象，建议放在dealloc函数。
 ```
 [_kit.rtcSteamer unRegisterRTC];
 
