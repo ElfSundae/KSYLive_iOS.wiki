@@ -43,9 +43,17 @@ KSYVideoDimension 提供了两类尺寸：
 ```
 注意： 如果尺寸的宽高比例与屏幕宽高比例不一致，会出现填黑边的情况。
 
-### 采集/推流 分辨率一致
-如果希望主播和用户看到的画面质量一致, 则可以 将 kit的 bCustomStreamDimension 属性置为NO, 此时关注
+### 采集/推流 分辨率 **一致** (主播和观众看到的画面质量一致)
+* 将 kit的 bCustomStreamDimension 属性置为NO
+* 此时仅仅videoDimension有效, 而 streamDimension无效
+* 则观众端的画面质量损失仅仅是因为视频压缩
 
+### 采集/推流 分辨率 **不一致** (主播和观众看到的画面质量不同)
+* 将 kit的 bCustomStreamDimension 属性置为YES
+* videoDimension和streamDimension分别设置为不同的值
+* 则屏幕上预览的为videoDimension指定的分辨率
+* 观众看到的是streamDimension指定的分辨率
+* 注意: 如果streamDimension大于videoDimension, 观众看到的画面质量并不一定更好,因为数据源的尺寸决定了质量的上限
 
 ## 采集帧率
 采集帧率就是每秒采集和编码的视频帧数，建议软编时，设置为15fps左右，硬编码可以设置为24fps。设置过高容易导致设备发热严重。
@@ -80,11 +88,22 @@ kit类的原始音视频数据回调，是直接将KSYGPUCamera类的回调数�
 采集的底层类是指 KSYGPUCamera类， 大部分采集的属性都跟kit类设置的一样，下面主要列举不同的地方
 
 * 前后摄像头，KSYGPUCamera需要在创建类的初始化时传入摄像头参数
-* 分辨率，KSYGPUCamera类只支持iOS提供的原生支持的分辨率， 需要在启动的时候传入参数
+* 采集分辨率，KSYGPUCamera类只支持iOS提供的原生支持的分辨率， 需要在启动的时候传入参数
 具体原生支持的分辨率请参阅[相关文档](https://developer.apple.com/library/ios/documentation/AVFoundation/Reference/AVCaptureSession_Class/#//apple_ref/doc/constant_group/Video_Input_Presets)
 
 ```
    KSYGPUCamera *   capDev;
    capDev = [[KSYGPUCamera alloc] initWithSessionPreset:AVCaptureSessionPreset640x480
                                          cameraPosition:AVCaptureDevicePositionBack];
+```
+* 推流分辨率, 可以通过修改 KSYGPUPicOutput的属性来指定
+
+```
+    KSYGPUPicOutput    * picOutput;
+    // 与采集分辨率一致:
+    picOutput.bCustomOutputSize = NO;
+    // 与采集分辨率不同:
+    CGSize sz = CGSizeMake(640, 360);
+    picOutput.bCustomOutputSize = YES;
+    picOutput.outputSize = rect.size;
 ```
