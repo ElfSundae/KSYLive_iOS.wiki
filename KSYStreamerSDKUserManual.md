@@ -10,7 +10,7 @@ KSYStreamer 主要提供了在iOS设备上音视频从采集，处理，压缩�
 
 ## 系统框图
 一个完整的推流功能的系统框图如下：  
-![Diagram](../images/diagram.png)
+![Diagram](../wiki/images/diagram.png)
 
 其中，KSYGPUStreamerKit类为提供的组装好的Kit类，内部实现了各个组件的创建和链接，但是仍然可以获取到内部的各个组件进行控制。
 以下先列出各个类的简单说明，详细介绍请参考API引用手册。
