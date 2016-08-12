@@ -10,20 +10,28 @@ KSYStreamer 主要提供了在iOS设备上音视频从采集，处理，压缩�
 
 ## 系统框图
 一个完整的推流功能的系统框图如下：  
-![Diagram](http://ksvc.github.io/KSYLive_iOS/html/img/diagram.png)
+![Diagram](../images/diagram.png)
 
 其中，KSYGPUStreamerKit类为提供的组装好的Kit类，内部实现了各个组件的创建和链接，但是仍然可以获取到内部的各个组件进行控制。
 以下先列出各个类的简单说明，详细介绍请参考API引用手册。
-* KSYGPUCamera: 封装了对摄像头和麦克风的操作，能够将采集到的原始音/视频数据回调给用户
-* KSYBgmPlayer: 提供了对背景音乐播放的操作，并将被播放的音频数据通过回调送出来
-* KSYAudioMixer: 提供混音功能，主要用于将不同来源的音频混合成一路，通过回调将混合后的音频送出
-* KSYGPUXXXFilter: 为一组接口类，提供不同的美颜处理效果
-* GPUImageFilter: 为第三方库GPUImage提供的滤镜，可根据需要选择，多个滤镜可以串联使用
-* GPUImageView: 为第三方库GPUImage提供的预览视图
-* KSYStreamerBase: 为基础推流类，封装了压缩和RTMP推流的功能，将送入的图像和音频压缩好之后，
-* KSYGPUStreamer: 为适配GPUImage到推流的类，负责将GPU上的图像送入KSYStreamerBase进行压缩和推流
-
-* KSYGPUStreamerKit: 作为简易接口，封装了以上各个组件的创建和连接工作，屏蔽了组合的细节，但是稍微牺牲了一些灵活性。
+* 数据源
+  * KSYGPUCamera: 封装了对摄像头和麦克风的操作，能够将采集到的原始音/视频数据回调给用户
+  * KSYBgmPlayer: 提供了对背景音乐播放的操作，并将被播放的音频数据通过回调送出来
+  * KSYMoviePlayer: 金山云的播放器, 可以播放本地的视频文件, 将声音和图像跟采集的进行混合
+  * KSYGPUYUVInput: 起衔接作用,将YUV格式的图像数据上传到GPU中
+  * GPUImagePicture: 读取本地图像,上传GPU的类
+* 数据处理
+  * KSYGPUXXXFilter: 为一组接口类，提供不同的美颜处理效果
+  * GPUImageFilter: 为第三方库GPUImage提供的滤镜，可根据需要选择，多个滤镜可以串联使用
+* 数据混合叠加
+  * KSYAudioMixer: 提供混音功能，主要用于将不同来源的音频混合成一路，通过回调将混合后的音频送出
+  * KSYGPUPipBlender: 提供图像混合功能, 按照一定的顺序将图像进行叠加
+* 编码推流
+  * KSYGPUPicOutput:为适配GPUImage到推流的类，负责将GPU上的图像送入KSYStreamerBase进行压缩和推流 
+  * **KSYStreamerBase**: 为基础推流类，封装了压缩和RTMP推流的功能，将送入的图像和音频压缩好之后
+* 其他
+  * GPUImageView:  第三方库GPUImage提供的预览视图
+  * **KSYGPUStreamerKit**: 作为简易接口，封装了以上各个组件的创建和连接工作，屏蔽了组合的细节，但是稍微牺牲了一些灵活性。
 
 ## 简易接口使用流程说明
 KSYGPUStreamerKit 能够满足一般直播应用场景的需求，主要的使用过程如下图所示：   
