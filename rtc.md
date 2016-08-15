@@ -26,6 +26,7 @@ kit类负责渲染。
 ```
 [_kit.rtcSteamer registerRTC];
 ```
+如果注册出错，可以在注册回调里得到错误码。
 
 ## 2:主播通知辅播注册
 逻辑同1,该步骤需要客户通过APPserver完成。
@@ -35,7 +36,7 @@ kit类负责渲染。
 ### 3.1：配置音视频参数
 具体参见[音视频参数](https://github.com/ksvc/KSYLive_iOS/wiki/%E9%9F%B3%E8%A7%86%E9%A2%91%E5%8F%82%E6%95%B0)
 ### 3.2：发起呼叫
-remoteid就是对端指定的localid。
+remoteid就是对端指定的localid，依然可以在回调中得到错误码。
 ```
 -(int) startCall:(NSString*) remoteid;
 ```
@@ -43,18 +44,18 @@ remoteid就是对端指定的localid。
 ### 4.1：配置音视频参数
 具体参见[音视频参数](https://github.com/ksvc/KSYLive_iOS/wiki/%E9%9F%B3%E8%A7%86%E9%A2%91%E5%8F%82%E6%95%B0)
 ### 4.2：应答呼叫
-会收到onincomingcall回调，建议收到该回调后应答。
+会收到onincomingcall回调，建议收到该回调后应答，在回调中得到错误码。
 ```
 [_kit.rtcSteamer answerCall];
 ```
 ## 5：连麦建立
 ### 5.1：连麦建立成功
 
-oncallstart回调触发，返回status状态，如果为200则为建立成功。kit类提供默认的建立连接回调。
+oncallstart回调触发，返回status状态，如果为200则为建立成功。为了方便使用，kit类提供默认的建立连接回调。
 
 ### 5.2：连麦数据传输
 
-kit类会自动发送音视频数据，并对收到的音视频数据进行混音和视频融合处理。kit类提供默认的融合处理回调。
+kit类会自动发送音视频数据，并对收到的音视频数据进行混音和视频融合处理。为了方便使用，kit类提供默认的融合处理回调。
 
 ## 6：连麦断开
 任何一端发起都行。
