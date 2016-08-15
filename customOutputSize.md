@@ -1,3 +1,43 @@
 ### 分辨率进阶设定
-#### 1. 使用说明
+#### 1. 目的
 如何让主播愿意用你的直播平台，那就是她(他、它)看起来更美，不是吗？因此我们让主播的手机呈现出来分辨率更高的图像，这样主播就会爱上你的直播平台，但是如果将这样高分辨率的视频推出去，那么对于带宽的要求就比较高，因此我们可以将分辨率稍微低一些的图像推出去，这样可以降低一些带宽的压力。
+#### 2. 使用说明
+自定义推流分辨率类KSYGPUYUVInput，通过此类我们可以设置推流视频的分辨率
+```
+初始化：_yuvOutput =[[KSYGPUPicOutput alloc] init];
+```
+```
+开启自定义功能：_yuvOutput.bCustomOutputSize = YES;
+```
+```
+设置推流分辨率：
+CGSize sz = CGSizeMake(640, 360);
+    if ( dim == KSYVideoDimension_16_9__640x360){
+         sz = CGSizeMake(640, 360);
+    }
+    else if ( dim == KSYVideoDimension_16_9__960x540){
+        sz  = CGSizeMake(960, 540);
+    }
+    else if ( dim == KSYVideoDimension_16_9__1280x720){
+        sz  = CGSizeMake(1280, 720);
+    }
+    else if ( dim == KSYVideoDimension_4_3__640x480){
+        sz  = CGSizeMake(640, 480);
+    }
+    CGRect rect = {{0,0}, sz};
+    rect = [ self getRectByOrientaion:rect];
+    _yuvOutput.bCustomOutputSize = YES;
+    _yuvOutput.outputSize = rect.size;
+```
+```
+将_yuvOutput添加到GPUImage传递链上：
+[src     addTarget:_yuvOutput];
+```
+```
+将处理过的像素数据通过编码和推流模块发送出去：
+    __weak KSYBlockDemoVC * vc = self;
+    _yuvOutput.videoProcessingCallback = ^(CVPixelBufferRef pixelBuffer, CMTime timeInfo ){
+        [vc.streamerBase processVideoPixelBuffer:pixelBuffer timeInfo:timeInfo];
+    };
+```
+
