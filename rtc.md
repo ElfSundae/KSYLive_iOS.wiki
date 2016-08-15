@@ -49,6 +49,7 @@ remoteid就是对端指定的localid。
 oncallstart回调触发，返回status状态，如果为200则为建立成功。
 
 ### 4.2：连麦数据传输
+
 kit类会自动发送音视频数据，并对收到的音视频数据进行混音和视频融合处理。
 
 ## 5：连麦断开
@@ -61,7 +62,6 @@ kit类提供默认的断开回调。
 注意，会销毁掉register时候生成的对象，建议放在dealloc函数。
 ```
 [_kit.rtcSteamer unRegisterRTC];
-
 ```
 ## 7：拒绝连麦
 ```
