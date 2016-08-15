@@ -21,9 +21,11 @@ kit类负责渲染。
 具体参见[鉴权逻辑](https://github.com/ksvc/KSYLive_iOS/wiki/%E9%89%B4%E6%9D%83)
 
 ### 1.2发起注册
+注册的结果，请参看[注册回调函数](https://github.com/ksvc/KSYLive_iOS/wiki/%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3)
 ```
-int ret = [_kit.rtcSteamer registerRTC];
+[_kit.rtcSteamer registerRTC];
 ```
+
 ## 2:呼叫端
 ### 2.1：配置音视频参数
 具体参见[音视频参数](https://github.com/ksvc/KSYLive_iOS/wiki/%E9%9F%B3%E8%A7%86%E9%A2%91%E5%8F%82%E6%95%B0)
