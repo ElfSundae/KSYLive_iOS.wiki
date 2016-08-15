@@ -61,3 +61,4 @@ KSYGPUStreamerKit 能够满足一般直播应用场景的需求，主要的使�
 * [[客户数据回调|dataforuser]]
 * [[耳返|micMonitor]]
 * [[美声|reverb]]
+* [[分辨率进阶设定|customOutputSize]]
