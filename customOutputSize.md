@@ -59,4 +59,8 @@
     };
 ```
 #### 3. 资源占用
+![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/demotion360CpuUse.png)
+![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/demotion360GpuUse.png)
+![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/demotion720CpuUse.png)
+![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/demotion720GpuUse.png)
 #### 4. 效果对比
