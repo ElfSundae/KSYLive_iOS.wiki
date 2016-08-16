@@ -32,6 +32,21 @@
 }
 ```
 ```
+// 根据UI的朝向 , 决定是否需要宽高对调
+// 假设输入的都是横屏方式 (wdt> hgt)
+- (CGRect) getRectByOrientaion: (CGRect)rect {
+    UIInterfaceOrientation orien = [[UIApplication sharedApplication] statusBarOrientation];
+    if (orien == UIInterfaceOrientationPortrait ||
+        orien == UIInterfaceOrientationPortraitUpsideDown) {
+        CGPoint pt = CGPointMake(rect.origin.y, rect.origin.x);
+        CGSize  sz = CGSizeMake(rect.size.height, rect.size.width);
+        rect.origin = pt;
+        rect.size   = sz;
+    }
+    return rect;
+}
+```
+```
 将_yuvOutput添加到GPUImage传递链上：
 [src     addTarget:_yuvOutput];
 ```
