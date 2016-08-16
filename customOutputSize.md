@@ -2,7 +2,7 @@
 #### 1. 目的
 如何让主播愿意用你的直播平台，那就是她(他、它)看起来更美，不是吗？因此我们让主播的手机呈现出来分辨率更高的图像，这样主播就会爱上你的直播平台，但是如果将这样高分辨率的视频推出去，那么对于带宽的要求就比较高，因此我们可以将分辨率稍微低一些的图像推出去，这样可以降低一些带宽的压力。
 #### 2. 使用说明
-自定义推流分辨率类KSYGPUYUVInput，通过此类我们可以设置推流视频的分辨率
+自定义推流分辨率类KSYGPUPicOutput，通过此类我们可以设置推流视频的分辨率
 ```
 初始化：_yuvOutput =[[KSYGPUPicOutput alloc] init];
 ```
@@ -11,8 +11,9 @@
 ```
 ```
 设置推流分辨率：
-CGSize sz = CGSizeMake(640, 360);
-    if ( dim == KSYVideoDimension_16_9__640x360){
+-(void)setDimension:(KSYVideoDimension)dimension{
+    CGSize sz;
+    if ( dimension == KSYVideoDimension_16_9__640x360){
          sz = CGSizeMake(640, 360);
     }
     else if ( dim == KSYVideoDimension_16_9__960x540){
@@ -28,6 +29,7 @@ CGSize sz = CGSizeMake(640, 360);
     rect = [ self getRectByOrientaion:rect];
     _yuvOutput.bCustomOutputSize = YES;
     _yuvOutput.outputSize = rect.size;
+}
 ```
 ```
 将_yuvOutput添加到GPUImage传递链上：
@@ -40,4 +42,3 @@ CGSize sz = CGSizeMake(640, 360);
         [vc.streamerBase processVideoPixelBuffer:pixelBuffer timeInfo:timeInfo];
     };
 ```
-
