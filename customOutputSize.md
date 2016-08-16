@@ -11,9 +11,9 @@
 ```
 ```
 设置推流分辨率：
--(void)setDimension:(KSYVideoDimension)dimension{
+-(void)setDimension:(KSYVideoDimension)dim{
     CGSize sz;
-    if ( dimension == KSYVideoDimension_16_9__640x360){
+    if ( dim == KSYVideoDimension_16_9__640x360){
          sz = CGSizeMake(640, 360);
     }
     else if ( dim == KSYVideoDimension_16_9__960x540){
@@ -27,7 +27,6 @@
     }
     CGRect rect = {{0,0}, sz};
     rect = [ self getRectByOrientaion:rect];
-    _yuvOutput.bCustomOutputSize = YES;
     _yuvOutput.outputSize = rect.size;
 }
 ```
@@ -48,7 +47,9 @@
 ```
 ```
 将_yuvOutput添加到GPUImage传递链上：
-[src     addTarget:_yuvOutput];
+[self.capture addTarget:_yuvOutput];//传递链：GPUImageVideoCamera -> GPUImageXXXFilter-> GPUImageView(预览分辨率的视频)
+                                                                      ｜
+                                                                KSYGPUPicOutput -> KSYStreamerBase(推流的分辨率)
 ```
 ```
 将处理过的像素数据通过编码和推流模块发送出去：
