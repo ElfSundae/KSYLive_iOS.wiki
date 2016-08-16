@@ -66,4 +66,4 @@
 #### 4. 效果对比
 |预览360P| 预览720P|
 | :---:| :---:|
-|![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/360P.png)|![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/360P.png)|
+|![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/360P.png)|![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/720P.png)|
