@@ -58,3 +58,4 @@
         [vc.streamerBase processVideoPixelBuffer:pixelBuffer timeInfo:timeInfo];
     };
 ```
+#### 3. 资源占用
