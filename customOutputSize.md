@@ -84,7 +84,7 @@ if(_kit.videoDimension != strDim){
 |配置类型 |预览360P，推流360P| 预览720P，推流360P|
 | :---: | :---:| :---:|
 |CPU占用|![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/demotion360CpuUse.png)|![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/demotion720CpuUse.png)|
-GPU占用![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/demotion360GpuUse.png)![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/demotion720GpuUse.png)
+GPU占用对比（预览360P，推流360P／ 预览720P，推流360P）![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/demotion360GpuUse.png)![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/demotion720GpuUse.png)
 #### 4. 效果对比
 |预览360P| 预览720P|
 | :---:| :---:|
