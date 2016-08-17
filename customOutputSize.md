@@ -56,7 +56,7 @@ KSYVideoDimension strDim = [self.presetCfgView strResolution];
 }
 //如果采集分辨率 不等于 推流分辨率 
 if(_kit.videoDimension != strDim){
-    //开启自定义开关
+    //开启分辨率自定义开关
     _kit.bCustomStreamDimension = YES;
     //根据分辨率类型获得实际的宽度和高度
     _kit.streamDimension = [self.presetCfgView strResolutionSize ];
