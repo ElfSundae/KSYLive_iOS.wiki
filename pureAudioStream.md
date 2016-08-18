@@ -20,4 +20,5 @@ _kit.streamerBase.bWithVideo = YES;
 _kit.streamerBase.bWithVideo = YES;
 ```
 #### 3. 资源占用
+
 #### 4. 效果对比
