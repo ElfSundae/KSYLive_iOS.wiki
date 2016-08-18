@@ -26,6 +26,7 @@
 * [[美声|reverb]]
 * [[动态库|dylib]]
 * [[分辨率进阶设定|customOutputSize]]
+* [[纯音频推流|pureAudioStream]]
 * 连麦
  * [[基本过程|rtc]]
  * [[鉴权|鉴权]]
