@@ -20,6 +20,6 @@ _kit.streamerBase.bWithVideo = YES;
 _kit.streamerBase.bWithVideo = YES;
 ```
 #### 3. 资源占用
-![SEQ](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/picture/normalCPU.png)
+![normalCPU.png](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/picture/normalCPU.png)
 
 #### 4. 效果对比
