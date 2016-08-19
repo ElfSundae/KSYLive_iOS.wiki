@@ -20,6 +20,10 @@ _kit.streamerBase.bWithVideo = YES;
 _kit.streamerBase.bWithVideo = YES;
 ```
 #### 3. 资源占用
+|配置类型 |音视频推流| 纯音频推流|
+| :---: | :---:| :---:|
+|CPU占用|![normalCPU.png](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/picture/normalCPU.png)|![pureAudioCPU.png](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/picture/pureAudioCPU.png)|
+GPU占用对比（预览360P，推流360P／ 预览720P，推流360P）![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/demotion360GpuUse.png)![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/demotion720GpuUse.png)
 ![normalCPU.png](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/picture/normalCPU.png)
 
 #### 4. 效果对比
