@@ -22,7 +22,7 @@ _kit.streamerBase.bWithVideo = YES;
 #### 3. 资源占用
 |配置类型 |音视频推流| 纯音频推流|
 | :---: | :---:| :---:|
-|CPU占用|![normalCPU.png](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/picture/normalCPU.png)|![pureAudioCPU.png](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/picture/pureAudioCPU.png)|
+|CPU占用|![SEQ](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/picture/normalCPU.png)|![SEQ](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/picture/pureAudioCPU.png)|
 GPU占用对比（音视频推流／ 纯音频推流）![SEQ](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/picture/normalGPU.png)
 在纯音频推流时，视频将不会渲染到屏幕上，这样就不会使用GPU，这里就不再贴出图片了。
 
