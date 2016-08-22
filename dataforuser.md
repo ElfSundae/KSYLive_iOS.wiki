@@ -1,4 +1,4 @@
-### 数据回调
+### 客户数据回调
 * 原始视频数据回调，是直接将KSYGPUCamera类的回调数据转发出来的。   
 ```
     _kit.videoProcessingCallback = ^(CMSampleBufferRef sampleBuffer){
