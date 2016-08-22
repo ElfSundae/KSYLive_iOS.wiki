@@ -1,6 +1,4 @@
-### 分辨率进阶设定
-当客户需要对原始的音视频数据进行自定义处理时。
-### 分辨率进阶设定
+### 数据回调
 * 原始视频数据回调，是直接将KSYGPUCamera类的回调数据转发出来的。   
 ```
     _kit.videoProcessingCallback = ^(CMSampleBufferRef sampleBuffer){
