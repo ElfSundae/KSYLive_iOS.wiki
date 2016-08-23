@@ -19,7 +19,7 @@
                                                           ｜
                                _kit.picOutput.videoProcessingCallback(CVPixelBufferRef pixelBuffer, CMTime timeInfo )＝ ^{};
                                                           ｜
-                                                _kit.KSYStreamerBase(ramp推流)
+                                                _kit.KSYStreamerBase(rtmp推流)
 ```
  * 原始音频数据回调，是直接将KSYGPUCamera类的回调数据转发出来的。 
 ```
