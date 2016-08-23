@@ -38,7 +38,7 @@
     kit component数据传递流程：
                               _kit.KSYMoviePlayer->
                               _kit.KSYGPUCamera -> 
-                              _kit.KSYBgmPlayer ->   _kit.KSYMixer - _kit.audioProcessingCallback(CMSampleBufferRef       sampleBuffer) = ^{//原始数据处理：混音／特效...};
+                              _kit.KSYBgmPlayer ->   _kit.KSYMixer - _kit.audioProcessingCallback(CMSampleBufferRef       sampleBuffer) = ^{};
                              
                            
 ```
