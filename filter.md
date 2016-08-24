@@ -1,7 +1,7 @@
-#介绍
+## 1. 介绍
   美颜是指对主播图片进行美白，磨皮等效果，目前SDK内置了7种美颜，部分美白磨皮效果都是默认的，不能进行动态修改。
 
-## 使用示例
+## 2. 使用示例
 * 用户选择一个中意的美白滤镜，如果设置为nil，则为关闭滤镜
 ```
  _filter = [[KSYGPUBeautifyPlusFilter alloc] init];
@@ -10,7 +10,7 @@
 ```
 [_kit setupFilter:_filter];
 ```
-## 性能说明
+## 3. 性能说明
 测试说明
 * 温度取值摄像头下方
 * 设备为iphone6s iOS 9.3
@@ -26,15 +26,16 @@
 |KSYGPUBeautifyProSharpenFilter |新锐化|	21.85%|	25.2%|20.4%|31.6%|30|33.1|
 |KSYGPUBeautifyProWhitenFilter  |新美白	|21.85%|33.1%|20.4%|33.2%|30|32.8|
 
-## 效果示例
+## 4. 效果示例
+### 4.1 近景测试
 |KSYGPUBeautifyExtFilter |KSYGPUBeautifyFilter | KSYGPUDnoiseFilter |
 | :---: | :---:| :---:|
-|![KSYGPUBeautifyExtFilter.png](http://120.132.75.127/download/beautify/KSYGPUBeautifyExtFilter.png)|![KSYGPUBeautifyFilter.png](http://120.132.75.127/download/beautify/KSYGPUBeautifyFilter.png)|![KSYGPUDnoiseFilter.png](http://120.132.75.127/download/beautify/KSYGPUDnoiseFilter.png)|
+|![KSYGPUBeautifyExtFilter.png](http://120.132.75.127/download/beautify/v1/KSYGPUBeautifyExtFilter.png)|![KSYGPUBeautifyFilter.png](http://120.132.75.127/download/beautify/v1/KSYGPUBeautifyFilter.png)|![KSYGPUDnoiseFilter.png](http://120.132.75.127/download/beautify/v1/KSYGPUDnoiseFilter.png)|
 
-|KSYGPUBeautifyProFilter |BeautifyProSharpenFilter | BeautifyProWhitenFilter |
+|KSYGPUBeautifyPlusFilter|KSYBeautifyFaceFilter 50% | KSYBeautifyFaceFilter 100% |
 | :---: | :---: | :---:|
-|![KSYGPUBeautifyProFilter.png](http://120.132.75.127/download/beautify/KSYGPUBeautifyProFilter.png)|![KSYGPUBeautifyProSharpenFilter.png](http://120.132.75.127/download/beautify/KSYGPUBeautifyProSharpenFilter.png)|![KSYGPUBeautifyProWhitenFilter.png](http://120.132.75.127/download/beautify/KSYGPUBeautifyProWhitenFilter.png)|
+|![KSYGPUBeautifyPlusFilter.png](http://120.132.75.127/download/beautify/v1/KSYGPUBeautifyPlusFilter.png)|![KSYGPUBeautifyProSharpenFilter.png](http://120.132.75.127/download/beautify/v1/KSYBeautifyFaceFilter_half.png)|![KSYGPUBeautifyProWhitenFilter.png](http://120.132.75.127/download/beautify/v1/KSYBeautifyFaceFilter_all.png)|
 
-|KSYGPUBeautifyPlusFilter | 某椒 | 某客 |
-| :---: | :---:| :---:|
-|![KSYGPUBeautifyPlusFilter.png](http://120.132.75.127/download/beautify/KSYGPUBeautifyPlusFilter.png)|![xjiao.png](http://120.132.75.127/download/beautify/xjiao.png)|![xke.png](http://120.132.75.127/download/beautify/xke.png)|
+| 某椒 | 某客 |
+| :---: | :---:|
+|![xjiao.png](http://120.132.75.127/download/beautify/v1/huajiao.png)|![xke.png](http://120.132.75.127/download/beautify/v1/inke.png)|
