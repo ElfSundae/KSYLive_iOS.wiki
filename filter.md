@@ -46,21 +46,21 @@
 | :---: | :---:|
 |![xjiao.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/huajiao.png)|![xke.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/inke.png)|
 
-### 4.1 近景测试
+### 4.2 远景测试
 |KSYGPUBeautifyExtFilter |KSYGPUBeautifyFilter | 
 | :---: | :---:| 
-|![KSYGPUBeautifyExtFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYGPUBeautifyExtFilter.png)|![KSYGPUBeautifyFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYGPUBeautifyFilter.png)|
+|![KSYGPUBeautifyExtFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/far/KSYGPUBeautifyExtFilter.png)|![KSYGPUBeautifyFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/far/KSYGPUBeautifyFilter.png)|
 
 |KSYGPUDnoiseFilter |KSYGPUBeautifyPlusFilter|
 | :---: | :---: | 
-|![KSYGPUDnoiseFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYGPUDnoiseFilter.png)|![KSYGPUBeautifyPlusFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYGPUBeautifyPlusFilter.png)|
+|![KSYGPUDnoiseFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/far/KSYGPUDnoiseFilter.png)|![KSYGPUBeautifyPlusFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/far/KSYGPUBeautifyPlusFilter.png)|
 
 
 
 |KSYBeautifyFaceFilter 50% | KSYBeautifyFaceFilter 100% |
 |:---:|:---:|
-|![KSYGPUBeautifyProSharpenFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYBeautifyFaceFilter_half.png)|![KSYGPUBeautifyProWhitenFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYBeautifyFaceFilter_all.png)|
+|![KSYGPUBeautifyProSharpenFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/far/KSYBeautifyFaceFilter_half.png)|![KSYGPUBeautifyProWhitenFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/far/KSYBeautifyFaceFilter_all.png)|
 
 | 某椒 | 某客 |
 | :---: | :---:|
-|![xjiao.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/huajiao.png)|![xke.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/inke.png)|
+|![xjiao.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/far/huajiao.png)|![xke.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/far/inke.png)|
