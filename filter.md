@@ -28,14 +28,39 @@
 
 ## 4. 效果示例
 ### 4.1 近景测试
-|KSYGPUBeautifyExtFilter |KSYGPUBeautifyFilter | KSYGPUDnoiseFilter |
-| :---: | :---:| :---:|
-|![KSYGPUBeautifyExtFilter.png](http://120.132.75.127/download/beautify/v1/KSYGPUBeautifyExtFilter.png)|![KSYGPUBeautifyFilter.png](http://120.132.75.127/download/beautify/v1/KSYGPUBeautifyFilter.png)|![KSYGPUDnoiseFilter.png](http://120.132.75.127/download/beautify/v1/KSYGPUDnoiseFilter.png)|
+|KSYGPUBeautifyExtFilter |KSYGPUBeautifyFilter | 
+| :---: | :---:| 
+|![KSYGPUBeautifyExtFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYGPUBeautifyExtFilter.png)|![KSYGPUBeautifyFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYGPUBeautifyFilter.png)|
 
-|KSYGPUBeautifyPlusFilter|KSYBeautifyFaceFilter 50% | KSYBeautifyFaceFilter 100% |
-| :---: | :---: | :---:|
-|![KSYGPUBeautifyPlusFilter.png](http://120.132.75.127/download/beautify/v1/KSYGPUBeautifyPlusFilter.png)|![KSYGPUBeautifyProSharpenFilter.png](http://120.132.75.127/download/beautify/v1/KSYBeautifyFaceFilter_half.png)|![KSYGPUBeautifyProWhitenFilter.png](http://120.132.75.127/download/beautify/v1/KSYBeautifyFaceFilter_all.png)|
+|KSYGPUDnoiseFilter |KSYGPUBeautifyPlusFilter|
+| :---: | :---: | 
+|![KSYGPUDnoiseFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYGPUDnoiseFilter.png)|![KSYGPUBeautifyPlusFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYGPUBeautifyPlusFilter.png)|
+
+
+
+|KSYBeautifyFaceFilter 50% | KSYBeautifyFaceFilter 100% |
+|:---:|:---:|
+|![KSYGPUBeautifyProSharpenFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYBeautifyFaceFilter_half.png)|![KSYGPUBeautifyProWhitenFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYBeautifyFaceFilter_all.png)|
 
 | 某椒 | 某客 |
 | :---: | :---:|
-|![xjiao.png](http://120.132.75.127/download/beautify/v1/huajiao.png)|![xke.png](http://120.132.75.127/download/beautify/v1/inke.png)|
+|![xjiao.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/huajiao.png)|![xke.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/inke.png)|
+
+### 4.1 近景测试
+|KSYGPUBeautifyExtFilter |KSYGPUBeautifyFilter | 
+| :---: | :---:| 
+|![KSYGPUBeautifyExtFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYGPUBeautifyExtFilter.png)|![KSYGPUBeautifyFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYGPUBeautifyFilter.png)|
+
+|KSYGPUDnoiseFilter |KSYGPUBeautifyPlusFilter|
+| :---: | :---: | 
+|![KSYGPUDnoiseFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYGPUDnoiseFilter.png)|![KSYGPUBeautifyPlusFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYGPUBeautifyPlusFilter.png)|
+
+
+
+|KSYBeautifyFaceFilter 50% | KSYBeautifyFaceFilter 100% |
+|:---:|:---:|
+|![KSYGPUBeautifyProSharpenFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYBeautifyFaceFilter_half.png)|![KSYGPUBeautifyProWhitenFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYBeautifyFaceFilter_all.png)|
+
+| 某椒 | 某客 |
+| :---: | :---:|
+|![xjiao.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/huajiao.png)|![xke.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/inke.png)|
