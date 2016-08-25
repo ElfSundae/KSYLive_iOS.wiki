@@ -1,6 +1,7 @@
 # 金山云实时通话使用指南
 ##基本原理图
 ![连麦原理图](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/rtc/rtc.png)
+
 ##金山连麦原理介绍
 ```
 1.主播（A）与辅播（B）之间进行实时通信
