@@ -1,5 +1,5 @@
 # 金山云实时通话使用指南
-1##连麦主播模块图
+##连麦主播模块图
 ![主播原理图](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/rtc/rtc.png)
 
 ```
@@ -14,7 +14,7 @@
 
 当前支持一对一连麦，一对多连麦处于开发中。
 
-2：##连麦客户使用流程图
+##连麦客户使用流程图
 ![使用流程图](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/rtc/lianmai.png)
 ##注册
 ### 配置鉴权信息
