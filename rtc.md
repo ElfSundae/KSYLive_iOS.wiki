@@ -16,7 +16,7 @@
 
 2：##连麦客户使用流程图
 ![使用流程图](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/rtc/lianmai.png)
-##主播注册
+##注册
 ### 配置鉴权信息
 具体参见[鉴权逻辑](https://github.com/ksvc/KSYLive_iOS/wiki/%E9%89%B4%E6%9D%83)
 
@@ -30,7 +30,7 @@
 逻辑同2,该步骤需要客户通过APPserver完成。
 如果这时候辅播还在播放器状态，请关闭播放器，切换到streamer，打开预览，不要推流，调用注册。
 
-## 主播发起呼叫（也可以辅播发起）
+## 发起呼叫（也可以辅播发起）
 ### 配置音视频参数
 具体参见[音视频参数](https://github.com/ksvc/KSYLive_iOS/wiki/%E9%9F%B3%E8%A7%86%E9%A2%91%E5%8F%82%E6%95%B0)
 ### 发起呼叫
@@ -38,7 +38,7 @@ remoteid就是对端指定的localid，依然可以在回调中得到错误码�
 ```
 -(int) startCall:(NSString*) remoteid;
 ```
-## 辅播会收到呼叫。
+## 应答呼叫
 ### 配置音视频参数
 具体参见[音视频参数](https://github.com/ksvc/KSYLive_iOS/wiki/%E9%9F%B3%E8%A7%86%E9%A2%91%E5%8F%82%E6%95%B0)
 ### 应答呼叫
@@ -56,11 +56,9 @@ oncallstart回调触发，返回status状态，如果为200则为建立成功。
 kit类会自动发送音视频数据，并对收到的音视频数据进行混音和视频融合处理。为了方便使用，kit类提供默认的融合处理回调。
 
 ###连麦断开
-任何一端发起都行。
 ```
 [_kit.rtcSteamer stopCall];
 ```
-kit类提供默认的断开回调。
 
 ## 反注册
 注意，会销毁掉register时候生成的对象，建议放在dealloc函数。
