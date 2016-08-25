@@ -1,5 +1,5 @@
 # 金山云实时通话使用指南
-##基本原理
+##连麦主播模块图
 ![主播原理图](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/rtc/rtc.png)
 
 ```
