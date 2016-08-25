@@ -13,9 +13,6 @@
 ```
 
 当前支持一对一连麦，一对多连麦处于开发中。
-rtcStreamer类负责底层传输。
-kit类负责渲染。
-所有操作属于异步操作，需要在[回调函数](https://github.com/ksvc/KSYLive_iOS/wiki/%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3)获得。错误码可以参看[错误码](https://github.com/ksvc/KSYLive_iOS/wiki/%E9%94%99%E8%AF%AF%E7%A0%81)
 
 ##1：主播注册
 ### 1.1配置鉴权信息
