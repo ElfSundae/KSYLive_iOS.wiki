@@ -15,7 +15,7 @@
 当前支持一对一连麦，一对多连麦处于开发中。
 
 2：连麦客户使用流程图
-[使用流程图](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/rtc/lianmai.png)
+![使用流程图](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/rtc/lianmai.png)
 ##2：主播注册
 ### 2.1配置鉴权信息
 具体参见[鉴权逻辑](https://github.com/ksvc/KSYLive_iOS/wiki/%E9%89%B4%E6%9D%83)
