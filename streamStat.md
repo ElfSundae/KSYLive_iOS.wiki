@@ -48,6 +48,23 @@
 | KSYStreamErrorCode_CODEC_OPEN_FAILED | 无法打开配置指示的CODEC |
 | KSYStreamErrorCode_CONNECT_FAILED | 连接出错，检查地址 |
 | KSYStreamErrorCode_CONNECT_BREAK | 网络连接中断 |
+|  KSYStreamErrorCode_KSYAUTHFAILED | SDK 鉴权失败 (暂时正常推流5~8分钟后终止推流) |
+| KSYStreamErrorCode_ENCODE_FRAMES_FAILED|当前帧编码失败|
+|KSYStreamErrorCode_RTMP_NonExistDomain|rtmp 推流域名不存在 (KSY 自定义)|
+| KSYStreamErrorCode_RTMP_NonExistApplication|rtmp 应用名不存在(KSY 自定义)|
+| KSYStreamErrorCode_RTMP_AlreadyExistStreamName|rtmp 流名已存在(KSY 自定义)|
+| KSYStreamErrorCode_RTMP_ForbiddenByBlacklist|rtmp 被黑名单拒绝(KSY 自定义)|
+| KSYStreamErrorCode_RTMP_InternalError|rtmp 内部错误(KSY 自定义)|
+|KSYStreamErrorCode_RTMP_URLExpired|rtmp URL 地址已过期(KSY 自定义)|
+| KSYStreamErrorCode_RTMP_SignatureDoesNotMatch|rtmp URL 地址签名错误(KSY 自定义)|
+| KSYStreamErrorCode_RTMP_InvalidAccessKeyId|rtmp URL 中AccessKeyId非法(KSY 自定义)|
+| KSYStreamErrorCode_RTMP_BadParams|rtmp URL 中参数错误(KSY 自定义)|
+| KSYStreamErrorCode_RTMP_ForbiddenByRegion|rtmp URL 中的推流不在发布点内（KSY 自定义）|
+| KSYStreamErrorCode_FRAMES_THRESHOLD|SDK 因为鉴权失败停止推流|
+| KSYStreamErrorCode_NO_INPUT_SAMPLE|没有输入的数据，无法开始推流|
+| KSYStreamErrorCode_DNS_Parse_failed| 对于URL中的域名解析失败|
+| KSYStreamErrorCode_Connect_Server_failed|对于URL对应的服务器连接失败(无法建立TCP连接)|
+| KSYStreamErrorCode_RTMP_Publish_failed| 跟RTMP服务器完成握手后,向{appname}/{streamname} 推流失败|
 | 、、、 | 、、、 |
 ```
 
