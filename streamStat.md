@@ -65,7 +65,6 @@
 | KSYStreamErrorCode_DNS_Parse_failed| 对于URL中的域名解析失败|
 | KSYStreamErrorCode_Connect_Server_failed|对于URL对应的服务器连接失败(无法建立TCP连接)|
 | KSYStreamErrorCode_RTMP_Publish_failed| 跟RTMP服务器完成握手后,向{appname}/{streamname} 推流失败|
-| 、、、 | 、、、 |
 ```
 
 - (void) onStreamError {
