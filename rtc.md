@@ -16,7 +16,7 @@
 
 2：##连麦客户使用流程图
 ![使用流程图](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/rtc/lianmai.png)
-##：主播注册
+##主播注册
 ### 配置鉴权信息
 具体参见[鉴权逻辑](https://github.com/ksvc/KSYLive_iOS/wiki/%E9%89%B4%E6%9D%83)
 
