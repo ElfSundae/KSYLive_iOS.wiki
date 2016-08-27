@@ -60,5 +60,5 @@ self.audioCapDev.audioProcessingCallback = ^(CMSampleBufferRef buf){
 
 4. 本模块采集的声音通过回调函数提供出来。
 
-*注意：当使用本模块时，需要禁用KSYGPUCamera中的音频采集。
+注意：当使用本模块时，需要禁用KSYGPUCamera中的音频采集。
 ```
