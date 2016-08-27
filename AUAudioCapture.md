@@ -18,26 +18,15 @@ self.audioCapDev = [[KSYAUAudioCapture alloc] init];
 [self.audioCapDev stopCapture];
 ```
 
+##耳返
 
-* 用户自定义播放完成后回调
+* 是否播放采集的声音
 ```
-_kit.bgmPlayer.bgmFinishBlock = ^{
-  }
-```
-* 开始播放音乐，可以提供单曲循环模式
-```
-[_kit.bgmPlayer startPlayBgm:testMp3 isLoop:NO];
-```
-* 暂停音乐
-```
-[_kit.bgmPlayer pauseBgm];
-```
-* 暂停恢复
-```
-[_kit.bgmPlayer resumeBgm];
+@property(nonatomic, assign) BOOL bPlayCapturedAudio;
 ```
 ##混响场景
-* 类型及取值：
+
+* 取值及效果：
 ```
      reverbType＝ 0;//关闭
      reverbType ＝1;//录音棚
