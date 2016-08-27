@@ -52,7 +52,7 @@ self.audioCapDev.audioProcessingCallback = ^(CMSampleBufferRef buf){
 
 #说明
 ```
-* 1. 本模块是基于AudioUnit实现的低延时音频采集模块；
+1. 本模块是基于AudioUnit实现的低延时音频采集模块；
 
 2. 本模块能够对采集的语音添加混响效果(目前支持4类混响场景)；
 
