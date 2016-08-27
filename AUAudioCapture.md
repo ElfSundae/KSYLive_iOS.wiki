@@ -1,14 +1,24 @@
 #介绍
-  提供本地音乐播放的功能。
+  利用IOS自带的AudioUnit来实现音频采集和混响功能。
 #基本步骤
-* kit类提供
+* Block类提供
 ```
-@property (nonatomic, readonly) KSYBgmPlayer*   bgmPlayer;
+@property (nonatomic, retain) KSYAUAudioCapture* audioCapDev;
 ```
-* 用户自定义本地音乐URL
+* 创建音频采集对象
 ```
-NSString *testMp3 = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/test.mp3"];
+self.audioCapDev = [[KSYAUAudioCapture alloc] init];
 ```
+* 启动音频采集
+```
+[self.audioCapDev startCapture];
+```
+* 停止音频采集
+```
+[self.audioCapDev stopCapture];
+```
+
+
 * 用户自定义播放完成后回调
 ```
 _kit.bgmPlayer.bgmFinishBlock = ^{
@@ -26,32 +36,21 @@ _kit.bgmPlayer.bgmFinishBlock = ^{
 ```
 [_kit.bgmPlayer resumeBgm];
 ```
-* 停止音乐
+##混响场景
+* 类型及取值：
 ```
-[_kit.bgmPlayer stopPlayBgm];
+     reverbType＝ 0;//关闭
+     reverbType ＝1;//录音棚
+     reverbType ＝2;//演唱会
+     reverbType ＝3;//KTV
+     reverbType ＝4;//小舞台
 ```
-##状态监控
-* 通过监听KSYAudioStateDidChangeNotification事件
 ```
-[[NSNotificationCenter defaultCenter] addObserver:self
-                                             selector:@selector(onAudioStateChange:)
-                                                 name:KSYAudioStateDidChangeNotification
-                                               object:nil];
+@property(nonatomic, assign) int reverbType;
 ```
-* bgmPlayerState属性标示当前播放状态
-```
-(void) onAudioStateChange:(NSNotification *)notification {
-    NSLog(@"bgmState:%ld %@", _bgmPlayer.bgmPlayerState, [_bgmPlayer getCurBgmStateName]);
-}
-```
-##播放进度
-* 取值从0.0~1.0;
-```
-@property (nonatomic, readonly) float bgmProcess;
-```
-##音量
+##声音音量
 
 * 取值从0.0~1.0;
 ```
-@property (nonatomic, assign) double bgmVolume;
+@property(nonatomic, assign) Float32 micVolume;
 ```
