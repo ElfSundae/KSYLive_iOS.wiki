@@ -17,14 +17,18 @@ self.audioCapDev = [[KSYAUAudioCapture alloc] init];
 ```
 [self.audioCapDev stopCapture];
 ```
-
-##耳返
+* 用户自定义音频采集后回调
+```
+self.audioCapDev.audioProcessingCallback = ^(CMSampleBufferRef buf){
+}
+```
+#耳返
 
 * 是否播放采集的声音
 ```
 @property(nonatomic, assign) BOOL bPlayCapturedAudio;
 ```
-##混响场景
+#混响场景
 
 * 取值及效果：
 ```
@@ -37,9 +41,18 @@ self.audioCapDev = [[KSYAUAudioCapture alloc] init];
 ```
 @property(nonatomic, assign) int reverbType;
 ```
-##声音音量
+#声音音量
 
 * 取值从0.0~1.0;
 ```
 @property(nonatomic, assign) Float32 micVolume;
+```
+
+#说明
+```
+ 1. 基于 AUdioUnit 实现的低延时音频采集模块;
+ 2. 能够对采集的语音添加混响音效 (目前提供了4种类型的混响场景);
+ 3. 能够将采集的声音低延时播放,帮助主播选择音效 (又称"耳返");
+ 4. 采集的声音通过回调函数提供出来。
+ 注意: 当使用本模块时, 需要禁用KSYGPUCamera中的音频采集。
 ```
