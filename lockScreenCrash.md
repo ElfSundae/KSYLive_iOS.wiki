@@ -11,7 +11,7 @@
   ```
   ```
 3.添加对APP重新开始运行事件的响应：
-   [notiftication addObserver:self selector:@selector(becameActive:) name:UIApplicationWillResignActiveNotification object:nil];
+   [notiftication addObserver:self selector:@selector(becameActive:) UIApplicationDidBecomeActiveNotification object:nil];
   ```
 
    
