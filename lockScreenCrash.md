@@ -27,7 +27,7 @@
   ```
   ```
 5.APP重新开始运行
-    - (void)willResignned:(NSNotification *)not{
+    - (void) becameActive:(NSNotification *)not{
         [_kit setupFilter:self.ksyFilterView.curFilter];
     }
   ```
