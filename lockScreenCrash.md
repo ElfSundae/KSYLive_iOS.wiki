@@ -4,9 +4,14 @@
   ```
 手动注册切后台通知：
     NSNotificationCenter *notiftication = [NSNotificationCenter defaultCenter];
+  ```
+  ```
 添加对APP将要暂停运行事件的响应：
    [notiftication addObserver:self selector:@selector(willResignned:) name:UIApplicationWillResignActiveNotification object:nil];
+  ```
+  ```
 添加对APP重新开始运行事件的响应：
    [notiftication addObserver:self selector:@selector(becameActive:) name:UIApplicationWillResignActiveNotification object:nil];
   ```
+
    
