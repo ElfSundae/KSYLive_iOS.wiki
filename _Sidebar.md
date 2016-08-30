@@ -29,11 +29,6 @@
 * [[动态库|dylib]]
 * [[分辨率进阶设定|customOutputSize]]
 * [[纯音频推流|pureAudioStream]]
-* 连麦
- * [[基本过程|rtc]]
- * [[鉴权|鉴权]]
- * [[回调接口|回调接口]]
- * [[音视频参数|音视频参数]]
- * [[特色功能|特色功能]]
- * [[错误码|错误码]]
 * [[音频采集|AUAudioCapture]]
+* [[场景编码|liveScene]]
+* [[连麦|https://github.com/ksvc/KSYRTCLive_iOS/wiki]]
