@@ -7,32 +7,32 @@
 #### 3.1 通用场景
 此时KSYLiveScene取值：KSYLiveScene_Default。
 
-|性能档次| 编码速度| 码率变动|
+|性能档次| CPU占用| 码率变动|
 | :---: | :---:| :---:|
-| KSYVideoEncodePer_LowPower|0%| -1.5%|
-| KSYVideoEncodePer_Balance|+8.5%|-5.3%|
-| KSYVideoEncodePer_HighPerformance|+21%|-8.9%|
+| KSYVideoEncodePer_LowPower|-26.6%| -5.5%|
+| KSYVideoEncodePer_Balance|-16.6%|-9.1%|
+| KSYVideoEncodePer_HighPerformance|0%|-12.6%|
 
 在通用场景下，
-* KSYVideoEncodePer_LowPower，低功耗模式，相比v1.6.3，CPU占用无变化，码率节省1.5%.
-* KSYVideoEncodePer_Balance, 均衡模式，相比v1.6.3，CPU占用提升8.5%，码率节省5.3%.
-* KSYVideoEncodePer_HighPerformance, 高性能模式，相比v1.6.3，CPU占用提升21%，码率节省8.9%.
+* KSYVideoEncodePer_LowPower，低功耗模式，相比v1.6.3，CPU占用降低26.6%，码率节省5.5%.
+* KSYVideoEncodePer_Balance, 均衡模式，相比v1.6.3，CPU占用降低16.6%，码率节省9.1%.
+* KSYVideoEncodePer_HighPerformance, 高性能模式，相比v1.6.3，CPU占用无变化，码率节省12.6%.
 
 这里可以看出，在iphone6s/6s plus等机型上使用高性能模式，在保证码率不变的情况下，可以有效提升直播画面画质。
 
 #### 3.2 秀场场景
 此时KSYLiveScene取值：KSYLiveScene_ShowSelf。
 
-|性能档次| 编码速度| 码率变动|
+|性能档次| CPU占用| 码率变动|
 | :---: | :---:| :---:|
-| KSYVideoEncodePer_LowPower|-5.3%| -4.3%|
-| KSYVideoEncodePer_Balance|+13%|-13.5%|
-| KSYVideoEncodePer_HighPerformance|+31%|-22%|
+| KSYVideoEncodePer_LowPower|-28.8%| -5.1%|
+| KSYVideoEncodePer_Balance|-6.1%|-14%|
+| KSYVideoEncodePer_HighPerformance|+16%|-22%|
 
 在秀场场景下，
-* KSYVideoEncodePer_LowPower，低功耗模式，相比v1.6.3，CPU占用降低5.3%，码率节省4.3%.
-* KSYVideoEncodePer_Balance, 均衡模式，相比v1.6.3，CPU占用提升13%，码率节省13.5%.
-* KSYVideoEncodePer_HighPerformance, 高性能模式，相比v1.6.3，CPU占用提升31%，码率节省22%.
+* KSYVideoEncodePer_LowPower，低功耗模式，相比v1.6.3，CPU占用降低28.8%，码率节省5.1%.
+* KSYVideoEncodePer_Balance, 均衡模式，相比v1.6.3，CPU占用降低6.1%，码率节省14%.
+* KSYVideoEncodePer_HighPerformance, 高性能模式，相比v1.6.3，CPU占用提升16%，码率节省22%.
 
 这里可以看出，在iphone6s/6s plus等机型上使用高性能模式，在保证码率不变的情况下，可以有效提升直播画面画质。
 
