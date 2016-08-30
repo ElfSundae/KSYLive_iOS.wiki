@@ -31,4 +31,10 @@
         [_kit setupFilter:self.ksyFilterView.curFilter];
     }
   ```
+  ```
+6.移除通知
+    - (void)viewDidDisappear:(BOOL)animated{
+       [[NSNotificationCenter defaultCenter] removeObserver:self];
+    }
+  ```
    
