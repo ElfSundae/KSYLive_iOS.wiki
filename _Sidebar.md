@@ -11,6 +11,8 @@
 * [[重新连接|retryConnect]]
 * [[声音相关|audiosession]]
 * [[积木类使用说明|diyCamera]]
+* 已知问题
+ * [[锁屏crash|lockScreenCrash]]
 
 ## 特色功能说明
 * [[摄像头相关操作|cameraOperation]]
