@@ -1,7 +1,27 @@
 ### 1.场景编码简介
 场景编码只试用于KSYVideoCodec_X264（视频编码器 - h264 软件编码器），在给定性能和场景参数后，会极大提升直播画面质量和有效降低CPU负载。
-### 2.调用示例
-
+### 2.调用示例(以kit类为例)
+#### 2.1 直播场景展示：
+```
+typedef NS_ENUM(NSUInteger, KSYLiveScene) {
+    /// 默认通用场景(不确定场景时使用)
+    KSYLiveScene_Default = 0,
+    /// 秀场场景, 主播上半身为主
+    KSYLiveScene_Showself,
+    // others comming soon
+};
+```
+#### 2.2 视频编码性能档次
+```
+typedef NS_ENUM(NSUInteger, KSYVideoEncodePerformance) {
+    /// 低功耗:  cpu资源消耗低一些,视频质量差一些
+    KSYVideoEncodePer_LowPower= 0,
+    /// 均衡档次: 性价比比较高
+    KSYVideoEncodePer_Balance,
+    /// 高性能: 画面质量高
+    KSYVideoEncodePer_HighPerformance,
+};
+```
 ### 3.提升数据
 以下数据以v1.6.3 KSYVideoCodec_X264表现为对比，在相同fps、gop、分辨率情况下，保持画质不变的前提下，CPU占用和码率变化对比。
 #### 3.1 通用场景
