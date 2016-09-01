@@ -1,5 +1,5 @@
 ### 1.场景编码简介
-场景编码只试用于KSYVideoCodec_X264（视频编码器 - h264 软件编码器），在给定性能和场景参数后，会极大提升直播画面质量和有效降低CPU负载。
+场景编码只试用于KSYVideoCodec_X264（视频编码器 - h264 软件编码器），在给定性能和场景参数后，会极大提升直播画面质量和有效降低CPU负载。性能和场景开始推流前设置有效，在成功推流后不支持动态修改。
 ### 2.调用示例(以kit类为例)
 #### 2.1 直播场景展示：
 ```
@@ -22,6 +22,28 @@ typedef NS_ENUM(NSUInteger, KSYVideoEncodePerformance) {
     KSYVideoEncodePer_HighPerformance,
 };
 ```
+#### 2.2 设置方法
+```
+设置场景和视频编码性能档次（在这里的代码中仅仅是为了提供设置方法）
+- (void) updateStreamCfg: (BOOL) bStart {
+    _kit.streamerBase.liveScene       =  KSYLiveScene_Default;（通用场景）
+    _kit.streamerBase.videoEncodePerf =  KSYVideoEncodePer_LowPower;（低功耗模式）
+}
+推流：
+- (void) onStream{
+    if (_kit.streamerBase.streamState == KSYStreamStateIdle ||
+        _kit.streamerBase.streamState == KSYStreamStateError) {
+        [self updateStreamCfg:YES];
+        [_kit.streamerBase startStream:self.hostURL];
+    }
+    else {
+        [self updateStreamCfg:NO];
+        [_kit.streamerBase stopStream];
+    }
+}
+```
+
+
 ### 3.提升数据
 以下数据以v1.6.3 KSYVideoCodec_X264表现为对比，在相同fps、gop、分辨率情况下，保持画质不变的前提下，CPU占用和码率变化对比。
 #### 3.1 通用场景
