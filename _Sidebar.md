@@ -32,4 +32,3 @@
 * [[音频采集|AUAudioCapture]]
 * [[场景编码|liveScene]]
 * [[连麦|https://github.com/ksvc/KSYRTCLive_iOS/wiki]]
-* [[短视频录制|shrotWriter]]
