@@ -11,6 +11,7 @@
 * [[重新连接|retryConnect]]
 * [[声音相关|audiosession]]
 * [[积木类使用说明|diyCamera]]
+* [[接口变动历史|apiAdjust]]
 * 已知问题
  * [[锁屏crash|lockScreenCrash]]
 
