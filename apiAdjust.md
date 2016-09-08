@@ -1,5 +1,5 @@
 ## 接口变动历史
-### 2. v1.7.1
+###  v1.7.1
 * release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.7.1  
 
 #### 2.1 删除接口  
@@ -68,7 +68,7 @@
     开始采集
     [_audioCapDev startCapture];
 ```
-### 1. v1.7.0
+###  v1.7.0
 * release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.7.0  
 
 #### 1.1 新增接口  
