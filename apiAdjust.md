@@ -2,7 +2,7 @@
 ###  v1.7.1
 * release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.7.1  
 
-#### 2.1 删除接口  
+####  删除接口  
 ```
 /**
  @abstract   是否将视频数据送入streamer (默认为NO)
@@ -19,7 +19,7 @@
 @property BOOL  bStreamAudio;
 
 ```
-#### 2.2 调整接口  
+####  调整接口  
 * 在V1.7.1之前采集接口
 ```
 /**
@@ -71,7 +71,7 @@
 ###  v1.7.0
 * release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.7.0  
 
-#### 1.1 新增接口  
+####  新增接口  
 ```
 /**
  @abstract   本次直播的目标场景 (默认为KSYLiveScene_Default)
