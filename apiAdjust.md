@@ -17,18 +17,12 @@
  */
 @property (nonatomic, assign) KSYVideoEncodePerformance videoEncodePerf;
 ```
-* 新增接口使用方法：https://github.com/ksvc/KSYLive_iOS/wiki/liveScene
-
-#### 1.2 删除接口  
-
-
-#### 1.3 调整接口  
+* 新增接口使用方法：https://github.com/ksvc/KSYLive_iOS/wiki/liveScene 
 
 ### 2. v1.7.1
 * release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.7.1  
 
-#### 2.1 新增接口  
-#### 2.2 删除接口  
+#### 2.1 删除接口  
 ```
 /**
  @abstract   是否将视频数据送入streamer (默认为NO)
@@ -45,7 +39,7 @@
 @property BOOL  bStreamAudio;
 
 ```
-#### 2.3 调整接口  
+#### 2.2 调整接口  
 * 在V1.7.1之前采集接口
 ```
 /**
