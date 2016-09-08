@@ -15,7 +15,7 @@ KSYStreamer 主要提供了在iOS设备上音视频从采集，处理，压缩�
 其中，KSYGPUStreamerKit类为提供的组装好的Kit类，内部实现了各个组件的创建和链接，但是仍然可以获取到内部的各个组件进行控制。
 以下先列出各个类的简单说明，详细介绍请参考API引用手册。
 * 数据源
-  * KSYGPUCamera: 封装了对摄像头和麦克风的操作，能够将采集到的原始音/视频数据回调给用户
+  * KSYGPUCamera: 封装了对摄像头的操作，能够将采集到的原始视频数据回调给用户
   * KSYAUAudioCapture: 提供纯音频采集的操作，能够将采集到的原始音或者将原始音经过混响后的数据回调给用户
   * KSYBgmPlayer: 提供了对背景音乐播放的操作，并将被播放的音频数据通过回调送出来
   * KSYMoviePlayer: 金山云的播放器, 可以播放本地的视频文件, 将声音和图像跟采集的进行混合
@@ -64,3 +64,6 @@ KSYGPUStreamerKit 能够满足一般直播应用场景的需求，主要的使�
 * [[美声|reverb]]
 * [[分辨率进阶设定|customOutputSize]]
 * [[纯音频推流|pureAudioStream]]
+* [[音频采集|AUAudioCapture]]
+* [[场景编码|liveScene]]
+* [[连麦|https://github.com/ksvc/KSYRTCLive_iOS/wiki]]
