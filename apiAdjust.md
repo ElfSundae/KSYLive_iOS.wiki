@@ -38,7 +38,14 @@
 ```
 
 #### 1.3 调整接口  
-* 在V1.7.0之前采集接口
+
+### 2. v1.7.1
+* release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.7.1  
+
+#### 2.1 新增接口  
+#### 2.2 删除接口  
+#### 2.3 调整接口  
+* 在V1.7.1之前采集接口
 ```
 /**
  @abstract   获取开始推流后的采集设备
@@ -47,7 +54,7 @@
  */
 @property (nonatomic, readonly) KSYGPUCamera*   capDev;
 ```
-* 在1.7.0调整为
+* 在1.7.1调整为
 ```
 /**
  @abstract   视频采集设备
@@ -87,11 +94,3 @@
     开始采集
     [_aCapDev startCapture];
 ```
-
-### 2. v1.7.1
-* release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.7.1  
-
-#### 2.1 新增接口  
-#### 2.2 删除接口  
-#### 2.3 调整接口  
-  
