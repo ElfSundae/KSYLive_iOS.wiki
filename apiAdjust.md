@@ -3,7 +3,6 @@
 * release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.7.0  
 
 #### 1.1 新增接口  
-* V1.7.0 and Later
 ```
 /**
  @abstract   本次直播的目标场景 (默认为KSYLiveScene_Default)
@@ -19,7 +18,6 @@
 @property (nonatomic, assign) KSYVideoEncodePerformance videoEncodePerf;
 ```
 #### 1.2 删除接口  
-* V1.6.3 or early
 ```
 /**
  @abstract   是否将视频数据送入streamer (默认为NO)
