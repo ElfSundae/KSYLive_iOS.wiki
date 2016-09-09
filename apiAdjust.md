@@ -1,0 +1,89 @@
+## 接口变动历史
+###  v1.7.1
+* release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.7.1  
+
+####  删除接口  
+```
+/**
+ @abstract   是否将视频数据送入streamer (默认为NO)
+
+ @see streamer
+ */
+@property BOOL  bStreamVideo;
+
+/**
+ @abstract   是否将音频数据送入streamer (默认为YES)
+ 
+ @see streamer
+ */
+@property BOOL  bStreamAudio;
+
+```
+####  调整接口  
+* 在V1.7.1之前采集接口
+```
+/**
+ @abstract   获取开始推流后的采集设备
+
+ @discussion 通过该指针可以对摄像头进行操作
+ */
+@property (nonatomic, readonly) KSYGPUCamera*   capDev;
+```
+* 在1.7.1调整为
+```
+/**
+ @abstract   视频采集设备
+
+ @discussion 通过该指针可以对摄像头进行操作 (操作接口参见GPUImage)
+ */
+@property (nonatomic, readonly) KSYGPUCamera       *capDev;
+
+使用方法：
+    初始化：
+    _capDev = [[KSYGPUCamera alloc] initWithSessionPreset:_capPreset
+                                            cameraPosition:_cameraPosition];
+    视图输出方向
+    _capDev.outputImageOrientation = UIInterfaceOrientationPortrait;
+    开始采集
+    [_capDev startCameraCapture];
+    摄像头原始数据回调
+    _capDev.videoProcessingCallback = ^(CMSampleBufferRef but){
+
+    };
+    停止采集
+    [_capDev      stopCameraCapture];
+
+/**
+ @abstract  音频采集设备 Audio Unit 音频采集
+ */
+@property (nonatomic, readonly) KSYAUAudioCapture      *audioCapDev;
+
+使用方法：
+    初始化音频采集模块
+    _audioCapDev = [[KSYAUAudioCapture alloc] init];
+    音频采集, 语音数据送入混音器
+    _audioCapDev.audioProcessingCallback = ^(CMSampleBufferRef buf){
+        [kit mixAudio:buf to:KSYMicTrack];
+    };
+    开始采集
+    [_audioCapDev startCapture];
+```
+###  v1.7.0
+* release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.7.0  
+
+####  新增接口  
+```
+/**
+ @abstract   本次直播的目标场景 (默认为KSYLiveScene_Default)
+
+ @discussion KSY内部会根据场景的特征进行参数调优,开始推流前设置有效
+ */
+@property (nonatomic, assign) KSYLiveScene              liveScene;
+/**
+ @abstract   视频编码性能档次 ( 默认为 KSYVideoEncodePer_LowPower)
+
+ @discussion 视频质量和设备资源之间的权衡,开始推流前设置有效
+ */
+@property (nonatomic, assign) KSYVideoEncodePerformance videoEncodePerf;
+```
+* 新增接口使用方法：https://github.com/ksvc/KSYLive_iOS/wiki/liveScene 

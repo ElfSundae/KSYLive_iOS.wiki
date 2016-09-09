@@ -1,14 +1,54 @@
 ## 1. 介绍
-  美颜是指对主播图片进行美白，磨皮等效果，目前SDK内置了7种美颜，部分美白磨皮效果都是默认的，不能进行动态修改。
+  美颜是指对主播图片进行美白，磨皮等效果，目前SDK内置了5种美颜，部分美白磨皮效果都是默认的，不能进行动态修改。
 
 ## 2. 使用示例
-* 用户选择一个中意的美白滤镜，如果设置为nil，则为关闭滤镜
+初始化滤镜
+* 美颜滤镜
 ```
- _filter = [[KSYGPUBeautifyPlusFilter alloc] init];
+  //初始化滤镜
+ _filter = [[KSYGPUBeautifyExtFilter alloc] init];
 ```
-* 设置滤镜
+* 滤镜组合
 ```
-[_kit setupFilter:_filter];
+ //初始化美颜滤镜
+ KSYGPUBeautifyExtFilter * bf = [[KSYGPUBeautifyExtFilter alloc] init];
+ //初始化褐色(怀旧)滤镜
+ GPUImageSepiaFilter * pf =[[GPUImageSepiaFilter alloc] init];
+ //组装滤镜
+ [bf addTarget:pf];
+ //初始化滤镜组
+ GPUImageFilterGroup * fg = [[GPUImageFilterGroup alloc] init];
+ //将滤镜添加到滤镜组
+ [fg addFilter:bf];
+ [fg addFilter:pf];
+ //组装滤镜
+ [fg setInitialFilters:[NSArray arrayWithObject:bf]];
+ [fg setTerminalFilter:pf];
+ _filter = fg;                
+```
+* 美白滤镜
+```
+//初始化美颜滤镜
+ _filter = [[KSYBeautifyFaceFilter alloc] init];
+```
+设置滤镜
+```
+[_kit setupFilter: _filter];
+```
+调整滤镜参数
+```
+对于美颜滤镜可以调节美颜等级
+[(KSYGPUBeautifyExtFilter *)_filter setBeautylevel: level];//level 1.0 ~ 5.0
+
+对于美白滤镜可以调节磨皮、白皙的等级
+(KSYBeautifyFaceFilter *)_filter.grindRatio = level;//0.0 ~ 0.8 0.7为默认等级
+(KSYBeautifyFaceFilter *)_filter.whitenRatio = level;//0.0 ~ 1.0 0.5为默认等级
+```
+
+取消滤镜
+```
+_filter = nil;
+[_kit setupFilter: _filter];//取消滤镜只要将_filter置为nil就行
 ```
 ## 3. 性能说明
 测试说明
@@ -22,7 +62,7 @@
 |KSYGPUBeautifyFilter|美白|21.85%|27.15%|20.4%|22.1%|30|30.1|
 |KSYGPUDnoiseFilter|无磨皮美白|21.85%|25.7%|20.4%|25.4%|30|32.9|
 |KSYGPUBeautifyPlusFilter|美白加强|21.85%|31.6%|20.4%|21.2%|30|32.7|
-|KSYBeautifyFaceFilter |新美颜|N/A|N/A|N/A|N/A|N/A|N/A|
+|KSYBeautifyFaceFilter |新美颜|21.85%|25.1%|20.4%|23.7%|30|32.5|
 
 ## 4. 效果示例
 ### 4.1 近景测试
