@@ -38,7 +38,7 @@
 取消滤镜
 ```
 _filter = nil;
-[_kit setupFilter: _filter];//取消滤镜只要将_filter只为nil就行
+[_kit setupFilter: _filter];//取消滤镜只要将_filter置为nil就行
 ```
 ## 3. 性能说明
 测试说明
