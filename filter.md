@@ -34,6 +34,15 @@
 设置滤镜
 ```
 [_kit setupFilter: _filter];
+调整滤镜参数
+```
+对于美颜滤镜可以调节美颜等级
+[(KSYGPUBeautifyExtFilter *)_filter setBeautylevel: level];//level 1.0 ~ 5.0
+
+对于美白滤镜可以调节磨皮、白皙的等级
+(KSYBeautifyFaceFilter *)_filter.grindRatio = level;//0.0 ~ 0.8 0.7为默认等级
+(KSYBeautifyFaceFilter *)_filter.whitenRatio = level;//0.0 ~ 1.0 0.5为默认等级
+```
 ```
 取消滤镜
 ```
