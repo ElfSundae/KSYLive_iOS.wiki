@@ -52,7 +52,7 @@ _filter = nil;
 |KSYGPUBeautifyFilter|美白|21.85%|27.15%|20.4%|22.1%|30|30.1|
 |KSYGPUDnoiseFilter|无磨皮美白|21.85%|25.7%|20.4%|25.4%|30|32.9|
 |KSYGPUBeautifyPlusFilter|美白加强|21.85%|31.6%|20.4%|21.2%|30|32.7|
-|KSYBeautifyFaceFilter |新美颜|N/A|N/A|N/A|N/A|N/A|N/A|
+|KSYBeautifyFaceFilter |新美颜|21.85%|25.1%|20.4%|23.7%|30|32.5|
 
 ## 4. 效果示例
 ### 4.1 近景测试
