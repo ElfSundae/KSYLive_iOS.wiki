@@ -30,6 +30,7 @@
 * [[动态库|dylib]]
 * [[分辨率进阶设定|customOutputSize]]
 * [[纯音频推流|pureAudioStream]]
+* [[后台推流|backgroupStream]]
 * [[音频采集|AUAudioCapture]]
 * [[场景编码|liveScene]]
 * [[连麦|https://github.com/ksvc/KSYRTCLive_iOS/wiki]]
