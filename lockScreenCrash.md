@@ -8,8 +8,8 @@
   ```
 2.添加对APP将要暂停运行事件的响应：
     [notiftication addObserver:self
-                      selector:@selector(willResignned:)
-                          name:UIApplicationWillResignActiveNotification
+                      selector:@selector(enterBack:)
+                          name:UIApplicationDidEnterBackgroundNotification
                         object:nil];
   ```
   ```
@@ -21,7 +21,7 @@
   ```
   ```
 4.APP将要暂停运行：
-    - (void)willResignned:(NSNotification *)not{
+    - (void) enterBack:(NSNotification *)not{
         [_kit.capDev removeAllTargets];
     }
   ```
