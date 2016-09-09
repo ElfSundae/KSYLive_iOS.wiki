@@ -2,13 +2,42 @@
   美颜是指对主播图片进行美白，磨皮等效果，目前SDK内置了5种美颜，部分美白磨皮效果都是默认的，不能进行动态修改。
 
 ## 2. 使用示例
-* 用户选择一个中意的美白滤镜，如果设置为nil，则为关闭滤镜
+* 美颜滤镜
 ```
- _filter = [[KSYGPUBeautifyPlusFilter alloc] init];
+  //初始化滤镜
+ _filter = [[KSYGPUBeautifyExtFilter alloc] init];
 ```
-* 设置滤镜
+* 滤镜组合
 ```
-[_kit setupFilter:_filter];
+ //初始化美颜滤镜
+ KSYGPUBeautifyExtFilter * bf = [[KSYGPUBeautifyExtFilter alloc] init];
+ //初始化褐色(怀旧)滤镜
+ GPUImageSepiaFilter * pf =[[GPUImageSepiaFilter alloc] init];
+ //组装滤镜
+ [bf addTarget:pf];
+ //初始化滤镜组
+ GPUImageFilterGroup * fg = [[GPUImageFilterGroup alloc] init];
+ //将滤镜添加到滤镜组
+ [fg addFilter:bf];
+ [fg addFilter:pf];
+ //组装滤镜
+ [fg setInitialFilters:[NSArray arrayWithObject:bf]];
+ [fg setTerminalFilter:pf];
+ _filter = fg;                
+```
+* 美白滤镜
+```
+//初始化美颜滤镜
+ _filter = [[KSYBeautifyFaceFilter alloc] init];
+```
+设置滤镜
+```
+[_kit setupFilter: _filter];
+```
+取消滤镜
+```
+_filter = nil;
+[_kit setupFilter: _filter];//取消滤镜只要将_filter只为nil就行
 ```
 ## 3. 性能说明
 测试说明
