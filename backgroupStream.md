@@ -14,7 +14,7 @@ _kit.capDev.bPauseCaptureOnNotice = NO;
 |配置类型 |音视频推流| 纯音频推流|机型|
 | :---: | :---:| :---:|:---:|
 |CPU占用|![SEQ](../wiki/images/normalCPU.png)|![SEQ](../wiki/images/pureCpu.png)|IPhone 5s|
-GPU占用对比（音视频推流／ 纯音频推流）机型：iPhone 5s![Diagram](../wiki/images/pureCpu.png)
+GPU占用对比（音视频推流／ 纯音频推流）机型：iPhone 5s![Diagram](../wiki/images/normalGPU.png)
 在纯音频推流时，视频将不会渲染到屏幕上，这样就不会使用GPU，这里就不再贴出图片了。
 
 #### 4. 效果对比
