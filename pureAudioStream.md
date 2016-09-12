@@ -10,11 +10,12 @@ _kit.streamerBase.bWithVideo = YES;
 主播手动关闭纯音频推流
 _kit.streamerBase.bWithVideo = YES;
 ```
+
 #### 3. 资源占用
 |配置类型 |音视频推流| 纯音频推流|机型|
 | :---: | :---:| :---:|:---:|
-|CPU占用|![SEQ](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/picture/normalCPU.png)|![SEQ](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/picture/pureAudioCPU.png)|IPhone 5s|
-GPU占用对比（音视频推流／ 纯音频推流）机型：iPhone 5s![SEQ](http://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/picture/normalGPU.png)
+|CPU占用|![SEQ](../wiki/images/normalCPU.png)|![SEQ](../wiki/images/pureCpu.png)|IPhone 5s|
+GPU占用对比（音视频推流／ 纯音频推流）机型：iPhone 5s![Diagram](../wiki/images/normalGPU.png)
 在纯音频推流时，视频将不会渲染到屏幕上，这样就不会使用GPU，这里就不再贴出图片了。
 
 #### 4. 效果对比
