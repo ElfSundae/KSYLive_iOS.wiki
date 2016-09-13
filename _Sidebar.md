@@ -10,6 +10,8 @@
 * [[启停推流和消息通知|streamStat]]
 * [[重新连接|retryConnect]]
 * [[声音相关|audiosession]]
+* [[混音|mixer]]
+* [[混图|picMixer]]
 * [[积木类使用说明|diyCamera]]
 * [[接口变动历史|apiAdjust]]
 * 已知问题
@@ -21,7 +23,6 @@
 * [[水印|logomark]]
 * [[美颜|filter]]
 * [[画中画|pip]]
-* [[混音|mixer]]
 * [[镜像|mirrored]]
 * [[预览截图|snapshoted]]
 * [[客户数据回调|dataforuser]]
