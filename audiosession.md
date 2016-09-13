@@ -54,3 +54,22 @@ _bAllowBluetooth = YES;
 _bDefaultToSpeaker = YES;
 _bAllowBluetooth = YES;
 </pre>
+
+## AVAudioSession属性
+### 是否打断属性
+<pre>
+@property (nonatomic, assign) BOOL  bInterruptOtherAudio;
+</pre>
+说明：是否打断其他后台的音乐播放，将该属性设为NO，可以与其他后台播放共存，相互之间不会被打断；将该属性设为YES，开始采集时，会打断其他的后台播放音乐，也会被其他音乐打断（采集过程中，启动其他音乐播放，音频采集被中止）。
+
+### 是否扬声器播放属性
+<pre>
+@property (nonatomic, assign) BOOL bDefaultToSpeaker;
+</pre>
+说明：启动采集后，是否从扬声器播放声音，将该属性设为YES，则为默认从扬声器播放；将该属性设为NO，则为默认从听筒播放。
+
+### 是否启用蓝牙设备属性
+<pre>
+@property (nonatomic, assign) BOOL bAllowBluetooth;
+</pre>
+说明：将该属性设为YES，启用蓝牙设备；将该属性设为NO，则为不启用蓝牙设备。
