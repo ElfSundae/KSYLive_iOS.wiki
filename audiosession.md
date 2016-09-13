@@ -73,3 +73,30 @@ _bAllowBluetooth = YES;
 @property (nonatomic, assign) BOOL bAllowBluetooth;
 </pre>
 说明：将该属性设为YES，启用蓝牙设备；将该属性设为NO，则为不启用蓝牙设备。
+
+## AVAudioSession对外接口函数
+### 设置AVAudioSession参数
+<pre>
+- (void) setAVAudioSessionOption;
+</pre>
+说明：按照属性的设置值刷新AVAudioSession的配置，设置声音采集需要的AVAudioSession的参数。
+
+### 蓝牙麦克风可用性
+<pre>
++ (BOOL)isBluetoothInputAvaible;
+</pre>
+
+### 选择是否使用蓝牙麦克风
+<pre>
+- (BOOL)switchBluetoothInput:(BOOL)onOrOff;
+</pre>
+
+### 耳机麦克风可用性
+<pre>
++ (BOOL)isHeadsetInputAvaible;
+</pre>
+
+### 查询当前是否有耳机(包括蓝牙耳机)
+<pre>
++ (BOOL) isHeadsetPluggedIn;
+</pre>
