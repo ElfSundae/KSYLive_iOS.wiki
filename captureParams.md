@@ -25,35 +25,24 @@ kit的cameraPosition属性，在开始采集前有效。
    [kit switchCamera];
 ```
 ## 分辨率
-视频分辨率，也就是图像的宽高或者说尺寸，在kit类中提供了KSYVideoDimension类型来指定分辨率的大小.
+视频分辨率，也就是图像的宽高或者说尺寸，在kit类中存在如下三中类型的分辨率:
 
 * 采集分辨率: 是指摄像头采集到的画面的分辨率, 作为数据的源头决定了, 后续画面质量的上限
-* 预览分辨率: 是指将采集的画面放到主播预览视图的分辨率, kit类中预览分辨率与采集分辨率一致
+* 预览分辨率: 是指将采集的画面渲染到主播预览视图的分辨率
 * 推流分辨率: 是指送入到视频压缩并发送到服务器上去的视频的分辨率, 也就是其他观众能看到的画面的分辨率
 
-在启动预览前，给kit.videoDimension赋值, 来设置采集分辨率。
-KSYVideoDimension 提供了两类尺寸：
-* 常用分辨率，比如，KSYVideoDimension_16_9__960x540和KSYVideoDimension_16_9__640x360。
-* 自定义分辨率， KSYVideoDimension_UserDefine_Scale/Crop.
+在启动采集前, 需要设定采集分辨率, 采集分辨率与设备相关, SDK中是直接使用Apple的API定义的分辨率接口来设定的.
+可以直接参考Apple的[官方文档](https://developer.apple.com/library/ios/documentation/AVFoundation/Reference/AVCaptureSession_Class/#//apple_ref/doc/constant_group/Video_Input_Presets)
+kit类的capPreset属性和 KSYGPUCamera类的captureSessionPreset属性, 都是使用Apple的定义的类型.
 
-如果指定自定义分辨率，则还要通过 kit.videoDimensionUserDefine 说明需要的自定义分辨率的具体数值。例如：
-```
-    kit.videoDimension = KSYVideoDimension_UserDefine_Crop;
-    kit.videoDimensionUserDefine = CGSizeMake(640, 360);
-```
-注意： 如果尺寸的宽高比例与屏幕宽高比例不一致，会出现填黑边的情况。
+开始预览前, 需要设定预览分辨率, 一般预览分辨率和采集分辨率都可以尽量配置成一致的, 除非宽高比不同.
+kit类中, 添加了cropFilter 用来修正宽高比, 比如采集的分辨率为  480x640(3:4), 但是手机的比例为(9:16), 需要先裁剪掉两边的黑边, 预览才比较正常. 在kit类中, 提供了previewDimension属性, 指定尺寸后, 会自动计算好需要裁剪的区域. 详细计算过程请参考kit类的代码.
 
-### 采集/推流 分辨率 **一致** (主播和观众看到的画面质量一致)
-* 将 kit的 bCustomStreamDimension 属性置为NO
-* 此时仅仅videoDimension有效, 而 streamDimension无效
-* 则观众端的画面质量损失仅仅是因为视频压缩
-
-### 采集/推流 分辨率 **不一致** (主播和观众看到的画面质量不同)
-* 将 kit的 bCustomStreamDimension 属性置为YES
-* videoDimension和streamDimension分别设置为不同的值
-* 则屏幕上预览的为videoDimension指定的分辨率
-* 观众看到的是streamDimension指定的分辨率
-* 注意: 如果streamDimension大于videoDimension, 观众看到的画面质量并不一定更好,因为数据源的尺寸决定了质量的上限
+开始推流前, 需要设定推流分辨率, kit类提供了streamDimension属性进行设置.
+如果预览和推流的分辨率**一致**, 那么主播和观众看到的画面质量一致(streamDimension == previewDimension).
+当两个属性不相同时, streamDimension会直接对预览的视图进行缩放, 得到推流的画面.
+* 注意: 需要用户自行保证streamDimension和previewDimension的宽高比, 如果两者宽高比不同, 观众看到的画面可能是变形了的
+* 注意: 如果streamDimension大于previewDimension, 观众看到的画面质量并不一定更好,因为数据源的尺寸决定了质量的上限
 
 ## 采集帧率
 采集帧率就是每秒采集和编码的视频帧数，建议软编时，设置为15fps左右，硬编码可以设置为24fps。设置过高容易导致设备发热严重。
@@ -66,9 +55,6 @@ KSYVideoDimension 提供了两类尺寸：
     UIInterfaceOrientation orien = [[UIApplication sharedApplication] statusBarOrientation];
     [kit setVideoOrientationBy:orien];
 ```
-## 音频采集是否被打断
-音频采集是否被打断主要是说，在直播过程中，如果启动了其他音乐播放器，音频采集是停止还是继续。 建议设置为NO。
-
 ## 原始采集数据回调
 kit类的原始音视频数据回调，是直接将KSYGPUCamera类的回调数据转发出来的。   
 ```
