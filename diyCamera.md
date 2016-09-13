@@ -1,12 +1,10 @@
 # 积木类使用说明
-用户可以自己采集音视频数据，使用金山云SDK推流模块，完成推流功能时，可以进行如下配置。
+由于金山云SDK将直播推流的各个环节都拆分为独立的类, 大部分数据都可以用回调的方式进行串联, 用户可以自由选择其中的环节进行使用.
+比如 用户可以自己采集音视频数据，再使用金山云SDK推流模块 KSYStreamerBase，完成推流功能.
 
 ## 用户采集数据
-原始数据：使用AVFoundation框架，提供的基本类AVCaptureDeviceInput，AVCaptureSession，AVCaptureVideoDataOutput，AVCaptureAudioDataOutput完成时音频的采集和输出，通过AVCaptureVideoDataOutputSampleBufferDelegate,AVCaptureAudioDataOutputSampleBufferDelegate代理
-```
--(void) captureOutput:(AVCaptureOutput *)captureOutput didOutputSampleBuffer:(CMSampleBufferRef)sampleBuffer fromConnection:(AVCaptureConnection *)connection {}来完成音视频数据输出;
-```
-当用户输出的音频数据为NSDATA类型时，需要用户自己转换数据类型：
+假设用户使用AVFoundation提供的接口来完成音视频的采集，得到的CMSampleBufferRef 可以直接送入KSYStreamerBase, 完成压缩和推流.
+如果通过其他方式获取到NSDATA类型的音频数据, 则需要通过如下代码转为CMSampleBufferRef类型后, 送入KSYStreamerBase.
 * 获得音频格式
 ```
 -(AudioStreamBasicDescription) getAudioFormat{
@@ -27,8 +25,7 @@
 ```
 - (CMSampleBufferRef)createAudioBuffer:(NSData *)sample_data
                            sampleCount:(size_t)sample_position_
-                          channelCount:(size_t)nchans
-{
+                          channelCount:(size_t)nchans {
     OSStatus status;
     CMBlockBufferRef bbuf = NULL;
     CMSampleBufferRef sbuf = NULL;
@@ -38,8 +35,7 @@
     status = CMBlockBufferCreateWithMemoryBlock(kCFAllocatorDefault, samples, buflen, kCFAllocatorNull, NULL, 0, buflen,
                                                 0, &bbuf);
     
-    if (status != noErr)
-    {
+    if (status != noErr)    {
         NSLog(@"CMBlockBufferCreateWithMemoryBlock error");
         return NULL;
     }
@@ -53,7 +49,6 @@
         return NULL;
     }
     CMTimeShow(timestamp);
-    NSLog(@"aaaaaa");
     CFRelease(bbuf);
     _audioFrames = _audioFrames + buflen/nchans/sizeof(short);
     return sbuf;
@@ -61,32 +56,37 @@
 ```
 ## 推流模块
 推流模块基本配置：
-* 构造推流实例
+* 构造推流实例, 并按照需求配置参数
 ```
-_gpuStreamer = [[KSYGPUStreamer alloc] initWithDefaultCfg];
+    KSYStreamerBase* _streamer = [[KSYStreamerBase alloc] initWithDefaultCfg];
+    _streamer.videoCodec = KSYVideoCodec_X264;//视频编码方式
+    _streamer.videoFPS   = 15;//视频帧率
+    _streamer.audiokBPS  = 48;   // 音频码率
+    _streamer.videoInitBitrate  = 600; // k bit ps//初始码率
+    _streamer.videoMaxBitrate   = 1000; // k bit ps//最大码率
+    _streamer.videoMinBitrate   = 0;  // k bit ps//最小码率
 ```
-* 日志回调
-```
-    _gpuStreamer.streamerBase.logBlock = ^(NSString *string){
-        NSLog(@"logBlock: %@", string);
-};
-```
-* 参数配置
-```
-    _gpuStreamer.streamerBase.videoCodec = KSYVideoCodec_X264;//编码方式
-    _gpuStreamer.streamerBase.videoFPS   = frameRate;//视频帧率
-    _gpuStreamer.streamerBase.audiokBPS  = 48;   // 音频码率
-    _gpuStreamer.streamerBase.enAutoApplyEstimateBW = YES／NO;//是否开启码率自适应
-    _gpuStreamer.streamerBase.videoInitBitrate  = 600; // k bit ps//初始码率
-    _gpuStreamer.streamerBase.videoMaxBitrate   = 1000; // k bit ps//最大码率
-    _gpuStreamer.streamerBase.videoMinBitrate   = 0;  // k bit ps//最小码率
+
 ```
 * 开始推流
 ```
-    [_gpuStreamer.streamerBase startStream: _hostURL];//_hostURL为推流地址
-    [_gpuStreamer.streamerBase stopStream];
+    [_streamer startStream: _hostURL];//_hostURL为推流地址
+    [_streamer stopStream];
+```
+
+* 送入音视频数据
+```
+// 送入音频的数据
+[_streamer processAudioSampleBuffer:buf];
+
+// 送入视频数据 (CVPixelBufferRef + timeinfo)
+[_streamer processVideoPixelBuffer:pixelBuffer
+                          timeInfo:timeInfo];
+// 或者送入视频数据 (CMSampleBufferRef)
+[_streamer processVideoSampleBuffer:buf]
+
 ```
 * 结束推流
 ```
-    [_gpuStreamer.streamerBase stopStream];
+    [_streamer stopStream];
 ```
