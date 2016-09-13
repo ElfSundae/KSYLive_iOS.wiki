@@ -10,8 +10,8 @@
 * [[启停推流和消息通知|streamStat]]
 * [[重新连接|retryConnect]]
 * [[声音相关|audiosession]]
-* [[混音|mixer]]
-* [[混图|picMixer]]
+* [[音轨混合(混音)|mixer]]
+* [[图层混合|picMixer]]
 * [[积木类使用说明|diyCamera]]
 * [[接口变动历史|apiAdjust]]
 * 已知问题
