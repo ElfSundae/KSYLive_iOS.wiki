@@ -67,7 +67,6 @@
     _streamer.videoMinBitrate   = 0;  // k bit ps//最小码率
 ```
 
-```
 * 开始推流
 ```
     [_streamer startStream: _hostURL];//_hostURL为推流地址
