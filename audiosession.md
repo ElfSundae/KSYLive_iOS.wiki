@@ -21,10 +21,10 @@
              withOptions:opts
                    error:nil];
 </pre>
-或者设置
+或者在KSYAVAudioSession中设置
 <pre>
-_kit.bDefaultToSpeaker = YES;
-_kit. bAllowBluetooth = YES;
+_bDefaultToSpeaker = YES;
+_bAllowBluetooth = YES;
 </pre>
 
 ### 第三方音乐播放APP
@@ -35,7 +35,6 @@ _kit. bAllowBluetooth = YES;
 当前APP切后台启动其他音乐播放APP播放音乐后，切回推流APP需要异步overrideOutputAudioPort为外置音乐播放器，才能保证第三方APP音乐声音从speaker输出，不然会从听筒输出。
 
 <pre>
-_kit.bInterruptOtherAudio = NO;
 [[NSNotificationCenter defaultCenter] addObserver:self
                                          selector:@selector(becameActive)
                                              name:UIApplicationDidBecomeActiveNotification
@@ -50,8 +49,8 @@ _kit.bInterruptOtherAudio = NO;
 }
 
 </pre>
-或者设置
+或者在KSYAVAudioSession中设置
 <pre>
-_kit.bDefaultToSpeaker = YES;
-_kit. bAllowBluetooth = YES;
+_bDefaultToSpeaker = YES;
+_bAllowBluetooth = YES;
 </pre>
