@@ -8,9 +8,9 @@
    3. Podspec 名称变更为libksygpulive, 并增加了submodule, 通过指定不同的submodule来满足不同应用场景的需求
 
 - kit类的源代码开放     
-kit类主要作用有两个: 
-   a. 将积木类进行组合, 能够满足简单推流场景的需求, 简单易用
-   b. 作为积木类API使用的范例, 方便用户定制开发
+kit类主要作用有两个:     
+   1. 将积木类进行组合, 能够满足简单推流场景的需求, 简单易用
+   2. 作为积木类API使用的范例, 方便用户定制开发
 
 - 新增图像混合类 [KSYGPUPicMixer](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUPicMixer.html)
 - 新增AVAudioSession工具类 [KSYAVAudioSession](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYAVAudioSession.html)
