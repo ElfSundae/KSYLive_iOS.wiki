@@ -45,30 +45,3 @@ KSYGPUStreamerKit 能够满足一般直播应用场景的需求，主要的使�
 
 在主干环节中， 推流的开始和结束需要被包括在采集的开始和结束内，就是说必须先开启采集，才能开启推流。
 采集和推流的参数大部分需要在启动前设置完毕，少部分参数可以在推流过程中改变，详细情况请参阅采集和推流参数的说明。
-
-## 直播推流各个环节的说明
-* [[kit类使用说明|KSYGPUStreamerKit_Guide]]
-* [[配置采集相关参数|captureParams]]
-* [[配置推流相关参数|streamerParams]]
-* [[启停采集和消息通知|cameraStat]]
-* [[启停推流和消息通知|streamStat]]
-* [[推流重试|retry]]
-* [[积木类使用说明|diyCamera]]
-
-## 直播过程中的其他功能说明
-* [[摄像头相关操作|cameraOperation]]
-* [[背景音乐播放，及相关消息通知和回调|BGM]]
-* [[水印|logomark]]
-* [[美颜|filter]]
-* [[画中画|pip]]
-* [[混音|mixer]]
-* [[镜像|mirrored]]
-* [[预览截图|snapshoted]]
-* [[客户数据回调|dataforuser]]
-* [[耳返|micMonitor]]
-* [[美声|reverb]]
-* [[分辨率进阶设定|customOutputSize]]
-* [[纯音频推流|pureAudioStream]]
-* [[音频采集|AUAudioCapture]]
-* [[场景编码|liveScene]]
-* [[连麦|https://github.com/ksvc/KSYRTCLive_iOS/wiki]]
