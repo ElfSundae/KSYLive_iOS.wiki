@@ -1,7 +1,5 @@
 # [[Home|Home]]
 
-## [[推流SDK使用指南|KSYStreamerSDKUserManual]]
-
 ## 推流环节说明
 * [[kit类使用说明|KSYGPUStreamerKit_Guide]]
 * [[配置采集相关参数|captureParams]]
