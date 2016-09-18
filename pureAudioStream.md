@@ -8,7 +8,7 @@
 主播手动开启纯音频推流
 _kit.streamerBase.bWithVideo = YES;
 主播手动关闭纯音频推流
-_kit.streamerBase.bWithVideo = YES;
+_kit.streamerBase.bWithVideo = NO;
 ```
 
 #### 3. 资源占用
