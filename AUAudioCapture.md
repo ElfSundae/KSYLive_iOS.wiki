@@ -1,25 +1,26 @@
 #介绍
   利用IOS自带的AudioUnit来实现音频采集和混响功能。
 #基本步骤
-* Block类提供
+* Kit类提供
 ```
-@property (nonatomic, retain) KSYAUAudioCapture* audioCapDev;
+@property (nonatomic, readonly) KSYAUAudioCapture  *aCapDev;
+
 ```
 * 创建音频采集对象
 ```
-self.audioCapDev = [[KSYAUAudioCapture alloc] init];
+_aCapDev = [[KSYAUAudioCapture alloc] init];
 ```
 * 启动音频采集
 ```
-[self.audioCapDev startCapture];
+[_aCapDev startCapture];
 ```
 * 停止音频采集
 ```
-[self.audioCapDev stopCapture];
+[_aCapDev stopCapture];
 ```
 * 用户自定义音频采集后回调
 ```
-self.audioCapDev.audioProcessingCallback = ^(CMSampleBufferRef buf){
+_aCapDev.audioProcessingCallback = ^(CMSampleBufferRef buf){
 }
 ```
 #混响场景

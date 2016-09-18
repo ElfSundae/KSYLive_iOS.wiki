@@ -21,10 +21,10 @@
              withOptions:opts
                    error:nil];
 </pre>
-或者设置
+或者在KSYAVAudioSession中设置
 <pre>
-_kit.bDefaultToSpeaker = YES;
-_kit. bAllowBluetooth = YES;
+_bDefaultToSpeaker = YES;
+_bAllowBluetooth = YES;
 </pre>
 
 ### 第三方音乐播放APP
@@ -35,7 +35,6 @@ _kit. bAllowBluetooth = YES;
 当前APP切后台启动其他音乐播放APP播放音乐后，切回推流APP需要异步overrideOutputAudioPort为外置音乐播放器，才能保证第三方APP音乐声音从speaker输出，不然会从听筒输出。
 
 <pre>
-_kit.bInterruptOtherAudio = NO;
 [[NSNotificationCenter defaultCenter] addObserver:self
                                          selector:@selector(becameActive)
                                              name:UIApplicationDidBecomeActiveNotification
@@ -50,8 +49,54 @@ _kit.bInterruptOtherAudio = NO;
 }
 
 </pre>
-或者设置
+或者在KSYAVAudioSession中设置
 <pre>
-_kit.bDefaultToSpeaker = YES;
-_kit. bAllowBluetooth = YES;
+_bDefaultToSpeaker = YES;
+_bAllowBluetooth = YES;
+</pre>
+
+## AVAudioSession属性
+### 是否打断属性
+<pre>
+@property (nonatomic, assign) BOOL  bInterruptOtherAudio;
+</pre>
+说明：是否打断其他后台的音乐播放，将该属性设为NO，可以与其他后台播放共存，相互之间不会被打断；将该属性设为YES，开始采集时，会打断其他的后台播放音乐，也会被其他音乐打断（采集过程中，启动其他音乐播放，音频采集被中止）。
+
+### 是否扬声器播放属性
+<pre>
+@property (nonatomic, assign) BOOL bDefaultToSpeaker;
+</pre>
+说明：启动采集后，是否从扬声器播放声音，将该属性设为YES，则为默认从扬声器播放；将该属性设为NO，则为默认从听筒播放。
+
+### 是否启用蓝牙设备属性
+<pre>
+@property (nonatomic, assign) BOOL bAllowBluetooth;
+</pre>
+说明：将该属性设为YES，启用蓝牙设备；将该属性设为NO，则为不启用蓝牙设备。
+
+## AVAudioSession对外接口函数
+### 设置AVAudioSession参数
+<pre>
+- (void) setAVAudioSessionOption;
+</pre>
+说明：按照属性的设置值刷新AVAudioSession的配置，设置声音采集需要的AVAudioSession的参数。
+
+### 蓝牙麦克风可用性
+<pre>
++ (BOOL)isBluetoothInputAvaible;
+</pre>
+
+### 选择是否使用蓝牙麦克风
+<pre>
+- (BOOL)switchBluetoothInput:(BOOL)onOrOff;
+</pre>
+
+### 耳机麦克风可用性
+<pre>
++ (BOOL)isHeadsetInputAvaible;
+</pre>
+
+### 查询当前是否有耳机(包括蓝牙耳机)
+<pre>
++ (BOOL) isHeadsetPluggedIn;
 </pre>

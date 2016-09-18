@@ -1,97 +1,47 @@
-# [KSY Live iOS SDK](http://ksvc.github.io/KSYLive_iOS/index.html)
-## 功能特性
-金山SDK支持bitcode。
-### 推流功能
-- [x] AAC 音频编码
-- [x] H.264 视频编码（软硬编同时支持）
-- [x] 多分辨率编码支持
-- [x] 摄像头控制（朝向,闪光灯,前后摄像头）
-- [x] 摄像头控制（可以调用原生的系统api）
-- [x] 用户可自由设定音视频码率
-- [x] 根据网络带宽自适应调整视频的码率
-- [x] 支持 RTMP 协议直播推流
-- [x] 提供两种层次的API：简单易用的的kit类API 和 灵活的组件化API
-- [x] 能够与GPUImage无缝集成
-- [x] 提供GPU实现的美颜滤镜
-- [x] 支持背景音乐播放和混音
-- [x] [在线API 文档支持](http://ksvc.github.io/KSYLive_iOS/html/index.html)
-- [x] Apple Doc 文档支持
+# 推流SDK使用指南
+## 基本概念介绍
+KSYStreamer 主要提供了在iOS设备上音视频从采集，处理，压缩，到推流和预览等各个环节的功能。
 
-### 播放特点
-- [x] 与系统播放器MPMoviePlayerController接口一致，可以无缝快速切换至KSYMediaPlayer；
-- [x] 本地全媒体格式支持, 并对主流的媒体格式(mp4, avi, wmv, flv, mkv, mov, rmvb 等 )进行优化；
-- [x] 支持广泛的流式视频格式, HLS, RTMP, HTTP Rseudo-Streaming 等；
-- [x] 低延时直播体验，配合金山云推流sdk，可以达到全程直播稳定的4秒内延时；
-- [x] 实现快速满屏播放，为用户带来更快捷优质的播放体验；
-- [x] 版本适配支持iOS 7.0以上版本；
-- [x] 业内一流的H.265解码；
-- [x] 小于2M大小的超轻量级直播sdk；
+* 采集: 对摄像头和麦克风的配置和操作，将视频和音频数据的提供给后续的环节;
+* 处理: 对音视频数据的处理，包括对图像的美颜处理，和音频的混音，美音等，为可选环节;
+* 压缩: 对音视频数据的压缩(编码);
+* 推流: 通过RTMP协议发送到媒体服务器;
+* 预览: 使用GPUImageView将处理后的图像显示在UI上
 
-## SDK集成方法介绍   
-### 系统要求    
-* 最低支持iOS版本：iOS 7.0
-* 最低支持iPhone型号：iPhone 4
-* 支持CPU架构： armv7,armv7s,arm64(和i386,x86_64模拟器)
-* 含有i386和x86_64模拟器版本的库文件，推流功能无法在模拟器上工作，播放功能完全支持模拟器。
+以上每个环节都提供了独立的组件化的API，可由用户单独使用或者自由组合    
+(压缩和推流目前作为核心功能,打包在KSYStreamerBase类中)
 
-### 下载工程
-本SDK 提供如下两种获取方式:   
-* 从[github](https://github.com/ksvc/KSYLive_iOS.git) clone或下载zip格式的压缩包，目录结构如下所示:  
-  - demo        : demo工程为KSYLive ，演示本SDK的主要接口的使用
-  - doc/docset  : appleDoc风格的接口文档，安装后可在xcode中直接看到方法和属性的文档
-  - doc/html    : appleDoc风格的网页版接口文档，也可查看[在线版](http://ksvc.github.io/KSYLive_iOS/html/index.html)
-  - framework/livegpu/libksygpulive.framework : 本SDK的静态库framework，集成时需要将该framework加入到项目中
-```
-$ git clone https://github.com/ksvc/KSYLive_iOS.git KSYLive_iOS
-```
+还提供了将所有组件API拼装串联后的[[kit类API|KSYGPUStreamerKit_Guide]], 可以快速上手使用, 也可以参考kit类的源码, 依据自己的需要进行组装。
 
-* 使用Cocoapods进行安装    
-通过Cocoapods 能将本SDK的静态库framework下载到本地，只需要将如下语句加入你的Podfile：   
-```
-pod 'KSYGPULive_iOS', :git => 'https://github.com/ksvc/KSYLive_iOS.git'
-```
+## 系统框图
+一个完整的推流功能的系统框图如下：  
+![Diagram](../wiki/images/diagram.png)
 
-执行 pod install 或者 pod update后，将SDK加入工程。
+其中，KSYGPUStreamerKit类为提供的组装好的帮助类，内部实现了各个组件的创建和链接，但是仍然可以获取到内部的各个组件进行控制。
+以下先列出各个类的简单说明，详细介绍请参考API引用手册。
+* 数据源
+  * KSYGPUCamera: 封装了对摄像头的操作，能够将采集到的原始视频图像数据回调给用户
+  * KSYAUAudioCapture: 提供纯音频采集的操作，能够将采集到的原始音或者经过混响处理后的数据回调给用户
+  * KSYBgmPlayer: 提供了对背景音乐播放的操作，并将被播放的音频数据通过回调送出来
+  * KSYMoviePlayer: 金山云的播放器, 可以播放本地的视频文件, 将声音和图像跟采集的进行混合
+  * KSYGPUYUVInput: 起衔接作用,将YUV格式的图像数据上传到GPU中
+  * GPUImagePicture: 读取本地图像,上传GPU的类
+* 数据处理
+  * KSYGPUXXXFilter: 为一组接口类，提供不同的美颜处理效果
+  * GPUImageFilter: 为第三方库GPUImage提供的滤镜，可根据需要选择，多个滤镜可以串联使用
+* 数据混合叠加
+  * KSYGPUPicMixer: 提供图像混合功能, 主要用于将不同的图层叠加成一幅图像
+  * KSYAudioMixer: 提供混音功能，主要用于将不同来源的音频混合成一路，通过回调将混合后的音频送出
+  * KSYGPUPicOutput:为适配GPUImage到推流的类，负责将GPU上的图像送入KSYStreamerBase进行压缩和推流 
+* **KSYStreamerBase**: 为基础推流类，封装了压缩和RTMP推流的功能，将送入的图像和音频压缩好之后
+* GPUImageView:  第三方库GPUImage提供的预览视图
+* **KSYGPUStreamerKit**: 作为简易接口，封装了以上各个组件的创建和连接工作，屏蔽了组合的细节，但是稍微牺牲了一些灵活性。
 
-###添加framework到工程中
-* SDK压缩包
-将压缩包中framework下的libksygpulive.framework添加到XCode的工程，具体步骤为：
-1. 选中应用的Target，进入项目配置页面
-2. 切换到 Build Phases标签页
-3. 在Link Binary With Libraries 一栏中加入 libksygpulive.framework和第三方依赖库GPUImage.framework
+## 简易接口使用流程说明
+KSYGPUStreamerKit 能够满足一般直播应用场景的需求，主要的使用过程如下图所示：   
+![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/API_seq.png)
 
-* SDK Cocoapods
-在Podfile中本SDK的条目，并执行了 pod install 之后， 本SDK就已经加入工程中，打开工程的workspace即可。
+上图中，左侧的部分为直播推流的主干环节，右侧的部分为在推流过程中，本SDK提供的一些特色功能。
 
-### 添加头文件到需要使用本SDK的文件中
-```
-#import <GPUImage/GPUImage.h>
-#import <libksygpulive/libksygpulive.h>
-#import <libksygpulive/libksygpuimage.h>
-```
-以上三个头文件都是需要引入的：   
-* GPUImage.h是因为依赖第三方framework需要引入的
-* libksygpulive.h 是本SDK中不依赖 GPUImage部分的头文件
-* libksygpuimage.h 是依赖GPUImage部分的头文件
-
-### SDK版本号查询
-本SDK的版本号 主要通过核心类查询
-```
-NSLog(@"version: %@", [streamerBase getKSYVersion]);
-NSLog(@"version: %@", [kit getKSYVersion]);
-```
-
-### 集成时的注意事项
-* 本framework已经包含[播放SDK](https://github.com/ksvc/KSYMediaPlayer_iOS.git)   
-且会跟播放SDK产生冲突，在集成前，请先保证将之前集成的KSY播放SDK移除
-* 本framework可能与其他使用了FFmpeg的静态库冲突
-* 本framework为静态库，虽然库的大小为20M+，但是最后链接后，对app的增量只有4M+
-* 播放功能支持虚拟机运行
-* 采集推流功能不支持虚拟机运行，会出现异常crash，请使用真机调试
-
-## 参考文档
-* [[iOS直播推流SDK使用指南|KSYStreamerSDKUserManual]]
-* [[iOS直播推流SDK常见问题|FAQ]]
-
-## 播放器使用示例
-请见github库：https://github.com/ksvc/KSYMediaPlayer_iOS.git
+在主干环节中， 推流的开始和结束需要被包括在采集的开始和结束内，就是说必须先开启采集，才能开启推流。
+采集和推流的参数大部分需要在启动前设置完毕，少部分参数可以在推流过程中改变，详细情况请参阅采集和推流参数的说明。
