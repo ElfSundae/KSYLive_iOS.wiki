@@ -12,7 +12,8 @@
 * [[图层混合|picMixer]]
 * [[积木类使用说明|diyCamera]]
 * [[接口变动历史|apiAdjust]]
-* [*在线API文档*](http://ksvc.github.io/KSYLive_iOS/doc/html/index.html)
+
+## [在线API文档](http://ksvc.github.io/KSYLive_iOS/doc/html/index.html)
 
 ## 已知问题
  * [[锁屏crash|lockScreenCrash]]
