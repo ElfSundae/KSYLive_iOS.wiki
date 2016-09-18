@@ -2,7 +2,7 @@
 #### 1. 目的
 当主播在用手机直播的过程中不可避免的会收到通知、信息，或需要点击home键回到桌面的情况，或需要有锁屏的需求，即后台继续推流；
 #### 2. 配置方法
-![SEQ](../wiki/images/normalCPU.png)
+![SEQ](../wiki/images/setAudioAuth.png)
 #### 3. 使用说明
 快速集成，KSYGPUStreamerKit是我们已经通过长时间调试的一个封装类，性能优化、线程安全，使用它可得到本SDK提供全部功能。
 ```
