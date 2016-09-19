@@ -40,4 +40,5 @@
 ![SEQ](../wiki/images/releaseFramework.png)
 
 3.编译frameWork ./release-libKSYLive.sh 
+eg:./release-libKSYLive.sh libksygpulive 265 编译一个名为libksygpulive.framework的静态推流库，其支持H265编码
 ![SEQ](../wiki/images/bulidCode.png)
