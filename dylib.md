@@ -34,4 +34,5 @@
 
 ## release-libKSYLive.sh编译脚本使用方法如下：
 1.pod install之后，KSYLive_iOS的目录结构如下图所示：
-![KSYLive_iOS](../images/KSYLive_iOS.png)
+
+![SEQ](../wiki/images/KSYLive_iOS.png)
