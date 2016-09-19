@@ -33,3 +33,4 @@
 如果不执行上述操作，那么在提交app store的时候，可能会出现ITMS-90087, ITMS-90209, ITMS-90125错误。
 
 ## release-libKSYLive.sh编译脚本使用方法如下：
+1.pod install之后，KSYLive_iOS的目录结构如下图所示：
