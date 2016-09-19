@@ -1,3 +1,15 @@
+## release-libKSYLive.sh编译脚本使用方法如下：
+1.pod install之后，KSYLive_iOS的目录结构如下图所示：
+![SEQ](../wiki/images/KSYLive_iOS.png)
+
+2.cd 进入releaseFramework
+![SEQ](../wiki/images/releaseFramework.png)
+
+3.编译frameWork ./release-libKSYLive.sh 
+```
+例:./release-libKSYLive.sh libksygpulive 265 编译一个名为libksygpulive.framework的静态推流库，其支持H265编码
+```
+![SEQ](../wiki/images/bulidCode.png)
 ## 如何使用动态库?
 ### 下载framework
 直播SDK位于framework/livegpu/目录下，ipa size是支持bitcode时的demo size，包含GPUImage和Bugly等第三方库。
@@ -31,16 +43,3 @@
 执行完成后可使用lipo -info libksygpulivedylib 命令确认当前的动态库已经移除上面两个平台。
 
 如果不执行上述操作，那么在提交app store的时候，可能会出现ITMS-90087, ITMS-90209, ITMS-90125错误。
-
-## release-libKSYLive.sh编译脚本使用方法如下：
-1.pod install之后，KSYLive_iOS的目录结构如下图所示：
-![SEQ](../wiki/images/KSYLive_iOS.png)
-
-2.cd 进入releaseFramework
-![SEQ](../wiki/images/releaseFramework.png)
-
-3.编译frameWork ./release-libKSYLive.sh 
-```
-例:./release-libKSYLive.sh libksygpulive 265 编译一个名为libksygpulive.framework的静态推流库，其支持H265编码
-```
-![SEQ](../wiki/images/bulidCode.png)
