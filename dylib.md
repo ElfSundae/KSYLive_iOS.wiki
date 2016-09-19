@@ -40,4 +40,4 @@
 ![SEQ](../wiki/images/releaseFramework.png)
 
 3.编译frameWork ./release-libKSYLive.sh 
-![SEQ](../wiki/images/buildCode.png)
+![SEQ](../wiki/images/bulidCode.png)
