@@ -36,3 +36,6 @@
 1.pod install之后，KSYLive_iOS的目录结构如下图所示：
 
 ![SEQ](../wiki/images/KSYLive_iOS.png)
+2.cd 进入releaseFramework
+
+![SEQ](../wiki/images/releaseFramework.png)
