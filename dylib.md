@@ -11,13 +11,13 @@
 ```
 ![SEQ](../wiki/images/bulidCode.png)
 ## 如何使用动态库?
-### 下载framework
-直播SDK位于framework/livegpu/目录下，ipa size是支持bitcode时的demo size，包含GPUImage和Bugly等第三方库。
+### framework
+直播SDK位于framework目录下，ipa size是支持bitcode时的demo size，包含GPUImage和Bugly等第三方库。
 
 |名称|库名称|库size| ipa size|  iOS要求|
 | :---: | :---:|:---:|:---:|:---:|
-|直播SDK静态库| libksygpulive.framework|100M|5.7M| 7.0及以上|
-|直播SDK动态库| libksygpulivedylib.framework|87M|6.9M| 8.0及以上|
+|直播SDK静态库| libksygpulive.framework|105M|5.7M| 7.0及以上|
+|直播SDK动态库| libksygpulivedylib.framework|74M|6.9M| 8.0及以上|
 
 > 为什么framework这么大？
 
