@@ -38,3 +38,6 @@
 
 2.cd 进入releaseFramework
 ![SEQ](../wiki/images/releaseFramework.png)
+
+3.编译frameWork ./release-libKSYLive.sh 
+![SEQ](../wiki/images/buildCode.png)
