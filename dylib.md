@@ -10,6 +10,12 @@
 例:./release-libKSYLive.sh libksygpulive 265 编译一个名为libksygpulive.framework的静态推流库，其支持H265编码
 ```
 ![SEQ](../wiki/images/bulidCode.png)
+4.在build的过程中出现下面的情况
+![SEQ](../wiki/images/buildError.png)
+是因为wget没有安装，请在终端内执行
+```
+brew install wget 或者 sudo brew intall wget
+```
 ## 如何使用动态库?
 ### framework
 直播SDK位于framework目录下，ipa size是支持bitcode时的demo size，包含GPUImage和Bugly等第三方库。
