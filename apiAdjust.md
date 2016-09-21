@@ -14,6 +14,9 @@ kit类主要作用有两个:
 
 - 新增图像混合类 [KSYGPUPicMixer](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUPicMixer.html)
 - 新增AVAudioSession工具类 [KSYAVAudioSession](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYAVAudioSession.html)
+    * 以前与音频的采集播放的接口都挪到这个类中了, 比如
+    * kit.bInterruptOtherAudio 属性挪到了 kit.avAudioSession.bInterruptOtherAudio 中
+    * 另外,kit类提供了initWithInterruptCfg 和initWithDefaultCfg, 对应构造bInterruptOtherAudio属性为YES和NO的kit实例
 
 - kit类分辨率设置接口变更 [参见](https://github.com/ksvc/KSYLive_iOS/wiki/captureParams#%E5%88%86%E8%BE%A8%E7%8E%87)
 
