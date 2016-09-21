@@ -19,6 +19,9 @@ kit类主要作用有两个:
     * 另外,kit类提供了initWithInterruptCfg 和initWithDefaultCfg, 对应构造bInterruptOtherAudio属性为YES和NO的kit实例
 
 - kit类分辨率设置接口变更 [参见](https://github.com/ksvc/KSYLive_iOS/wiki/captureParams#%E5%88%86%E8%BE%A8%E7%8E%87)
+    * 新的设置方法:
+    1. 采集分辨率 直接使用 Apple定义的preset
+    2. 预览和推流分辨率直接通过CGSize指定, 通过GPU进行裁剪和缩放
 
 ###  v1.7.1
 * release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.7.1  
