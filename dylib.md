@@ -1,5 +1,12 @@
-### 动态库
-#### 编译动态库
+## 如何使用动态库?
+### 1. 编译动态库
+当前库中未包含动态库，需要自行编译输出
+* clone KSYLive_iOS.git
+* 进入releaseFramework目录
+* 执行release-libKSYLive.sh脚本
+* framework目录下查找libksygpuliveDy.framework
+
+示例调用脚本如下
 ```
 git clone https://github.com/ksvc/KSYLive_iOS.git KSYLive_iOS --depth 1
 cd KSYLive_iOS/releaseFramework
@@ -8,8 +15,7 @@ ls ../framework
 ```
 将出现libksygpuliveDy.framework
 
-## 如何使用动态库?
-### framework
+### 2. framework说明
 直播SDK位于framework目录下，ipa size是支持bitcode时的demo size，包含GPUImage和Bugly等第三方库。
 
 |名称|库名称|库size| ipa size|  iOS要求|
