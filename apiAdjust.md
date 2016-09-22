@@ -23,6 +23,109 @@ kit类主要作用有两个:
     1. 采集分辨率 直接使用 Apple定义的preset
     2. 预览和推流分辨率直接通过CGSize指定, 通过GPU进行裁剪和缩放
 
+####  新增接口
+```
+/**
+ @abstract 初始化方法
+ @discussion 创建带有默认参数的 kit，会打断其他后台的音乐播放
+ 
+ @warning kit只支持单实例推流，构造多个实例会出现异常
+ */
+- (instancetype) initWithInterruptCfg;
+```
+```
+/**
+ @abstract   图像混合器
+ @discussion 将多图层的内容叠加
+ */
+@property (nonatomic, readonly) KSYGPUPicMixer        *vMixer;
+```
+```
+/**
+ @abstract   获取渲染的图像
+ @discussion 用于衔接GPU和streamer
+ */
+@property (nonatomic, readonly)KSYGPUPicOutput         *gpuToStr;
+```
+```
+/**
+ @abstract  配置管理 AVAudioSession的工具类
+ */
+@property (nonatomic, readonly) KSYAVAudioSession      *avAudioSession;
+```
+```
+/** 摄像头图层 */
+@property (nonatomic, readonly) NSInteger cameraLayer;
+/** logo 图片的图层 */
+@property (nonatomic, readonly) NSInteger logoPicLayer;
+/** logo 文字的图层 */
+@property (nonatomic, readonly) NSInteger logoTxtLayer;
+```
+```
+/**
+ @abstract   采集分辨率 (仅在开始采集前设置有效)
+ @discussion 参见iOS的 AVCaptureSessionPresetXXX的定义
+ @discussion https://developer.apple.com/library/ios/documentation/AVFoundation/Reference/AVCaptureSession_Class/#//apple_ref/doc/constant_group/Video_Input_Presets
+ @discussion 透传到 KSYGPUCamera. 默认值为AVCaptureSessionPreset640x480
+ @discussion 不同设备支持的预设分辨率可能不同, 请尽量与预览分辨率一致
+ */
+@property (nonatomic, assign) NSString * capPreset;
+```
+```
+/**
+ @abstract   查询实际的采集分辨率
+ @discussion 参见iOS的 AVCaptureSessionPresetXXX的定义
+ */
+- (CGSize) captureDimension;
+```
+####  调整接口  
+#####  1.视频采集接口
+```
+V1.8.0 earlyer
+/**
+ @abstract   获取开始推流后的采集设备
+ @discussion 通过该指针可以对摄像头进行操作
+ */
+@property (nonatomic, readonly) KSYGPUCamera*   capDev;
+
+V1.8.0 and later
+/**
+ @abstract   视频采集设备
+ @discussion 通过该指针可以对摄像头进行操作 (操作接口参见GPUImage)
+ */
+@property (nonatomic, readonly) KSYGPUCamera       *vCapDev;
+```
+#####  2.音频采集接口
+```
+V1.8.0 earlier
+
+/**
+ @abstract  Audio Unit 音频采集
+ */
+@property (nonatomic, readonly) KSYAUAudioCapture* audioCapDev;
+
+V1.8.0 and later
+/**
+ @abstract  音频采集设备 Audio Unit 音频采集
+ */
+@property (nonatomic, readonly) KSYAUAudioCapture      *aCapDev;
+```
+
+#####  3.混音调节器
+```
+V1.8.0 earlier
+/**
+ @abstract  混音调节器
+ */
+@property (nonatomic, readonly) KSYAudioMixer * audioMixer;
+
+V1.8.0 and later
+/**
+ @abstract   音频混合器
+ @discussion 用于将多路音频进行混合,将混合后的音频送入streamerBase
+ */
+@property (nonatomic, readonly) KSYAudioMixer          *aMixer;
+```
 ###  v1.7.1
 * release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.7.1  
 
