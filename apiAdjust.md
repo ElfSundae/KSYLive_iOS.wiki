@@ -136,7 +136,7 @@ V1.8.0 and later
  */
 @property (nonatomic, readonly) KSYAudioMixer          *aMixer;
 ```
-####  调整接口  
+####  删除接口  
 ```
 - (void) setVideoOrientationBy: (UIInterfaceOrientation)uiOrien;
 ```
