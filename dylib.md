@@ -1,7 +1,8 @@
 ### 动态库
 #### 编译动态库
 ```
-cd releaseFramework
+git clone https://github.com/ksvc/KSYLive_iOS.git KSYLive_iOS --depth 1
+cd KSYLive_iOS/releaseFramework
 ./release-libKSYLive.sh libksygpulive lite dy
 ls ../framework
 ```
