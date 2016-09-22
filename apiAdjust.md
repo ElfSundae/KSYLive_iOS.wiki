@@ -140,6 +140,13 @@ V1.8.0 and later
 ```
 - (void) setVideoOrientationBy: (UIInterfaceOrientation)uiOrien;
 ```
+```
+/**
+ @abstract   AVCaptureVideoOrientation / UIInterfaceOrientation
+ */
++ (AVCaptureVideoOrientation) getCapOrientation: (UIInterfaceOrientation) orient ;
+
+```
 ###  v1.7.1
 * release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.7.1  
 
