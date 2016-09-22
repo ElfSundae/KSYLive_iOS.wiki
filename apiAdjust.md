@@ -78,6 +78,16 @@ kit类主要作用有两个:
  */
 - (CGSize) captureDimension;
 ```
+```
+/**
+ @abstract  gpu output pixel format (默认:kCVPixelFormatType_32BGRA)
+ @discussion 目前只支持 kCVPixelFormatType_32BGRA 和 kCVPixelFormatType_4444AYpCbCr8
+ @discussion kCVPixelFormatType_4444AYpCbCr8 的排列顺序为 (A Y' Cb Cr)
+ @discussion 其他非法都会被当做 kCVPixelFormatType_32BGRA 处理
+ @discussion 仅在开始推流前设置有效
+ */
+@property(nonatomic, assign) OSType gpuOutputPixelFormat;
+```
 ####  调整接口  
 #####  1.视频采集接口
 ```
@@ -125,6 +135,10 @@ V1.8.0 and later
  @discussion 用于将多路音频进行混合,将混合后的音频送入streamerBase
  */
 @property (nonatomic, readonly) KSYAudioMixer          *aMixer;
+```
+####  调整接口  
+```
+- (void) setVideoOrientationBy: (UIInterfaceOrientation)uiOrien;
 ```
 ###  v1.7.1
 * release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.7.1  
