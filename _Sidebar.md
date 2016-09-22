@@ -16,7 +16,7 @@
 ## [在线API文档](http://ksvc.github.io/KSYLive_iOS/doc/html/index.html)
 
 ## 已知问题
- * [[锁屏crash|lockScreenCrash]]
+ * [[锁屏crash修复方法|lockScreenCrash]]
 
 ## 特色功能说明
 * [[摄像头相关操作|cameraOperation]]
