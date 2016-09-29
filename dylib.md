@@ -15,7 +15,11 @@ ls ../framework
 ```
 将出现libksygpuliveDy.framework
 
-### 2. framework说明
+### 2. 动态库配置
+使用动态库时，配置如下图所示
+![dylib_config.png](https://github.com/ksvc/KSYLive_iOS/wiki/images/dylib_config.png)
+
+### 3. framework说明
 直播SDK位于framework目录下，ipa size是支持bitcode时的demo size，包含GPUImage和Bugly等第三方库。
 
 |名称|库名称|库size| ipa size|  iOS要求|
