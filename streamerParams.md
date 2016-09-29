@@ -4,6 +4,7 @@
 目前开放的接口主要是：   
 * [rtmp服务器地址](#rtmp服务器地址)
 * [视频编码器](#视频编码器)
+* [音频编码器](#音频编码器)
 * [码率自适应开关](#码率自适应开关)
 * [视频码率](#视频码率)
 * [最大关键帧间隔](#最大关键帧间隔)
@@ -18,7 +19,7 @@ demo中请参见setStreamCfg方法
 例如： rtmp://test.uplive.ksyun.com/live/888
 
 ## 视频编码器
-视频编码器是用于选择实际编码的方案，目前提供了两种编码器，和三种配置方法。
+视频编码器是用于选择实际编码的方案，目前提供了两种编码器和三种配置方法。
 
 | 编码器配置 | 编码器名称 | 备注 |
 | -------- | -------- | --- |
@@ -29,6 +30,21 @@ demo中请参见setStreamCfg方法
 ```
 默认参数：
 _kit.streamerBase.videoCodec = KSYVideoCodec_X264;
+```
+
+## 音频编码器
+音频编码器是用于选择实际编码的方案，目前提供了两种编码器和两种配置方法。
+
+| 编码器配置 | 编码器名称 | 备注 |
+| -------- | -------- | --- |
+| KSYAudioCodec_AAC_HE | faac aac软件编码器 |  CPU占用率高一些，但设备兼容性强，视频质量高一些 |
+| KSYAudioCodec_AAC | faac aac软件编码器 | CPU占用率低高一些，但设备兼容性强，视频质量高一些 |
+| KSYAudioCodec_AT_AAC_HE | IOS at_aac编码器 | CPU占用率低一些，部分设备不支持，音频码率设置在64kbps及以上 |
+| KSYAudioCodec_AT_AAC | IOS at_aac编码器 | CPU占用率低一些，音频码率设置在64kbps及以上 |
+
+```
+默认参数：
+_kit.streamerBase.audioCodec = KSYAudioCodec_AAC_HE;
 ```
 
 ## 码率自适应开关
@@ -96,7 +112,7 @@ _kit.streamerBase.enAutoApplyEstimateBW = YES;
 _kit.maxKeyInterval = 3;
 ```
 ## 音频码率
-本SDK采用 AAC进行音频编码，音频码率推荐为48kbps。
+本SDK采用 AAC进行音频编码，faac音频码率推荐为48kbps，at_aac音频码率推荐为64kbps。
 ```
 默认参数：
 _kit.streamerBase.audiokBPS = 48;//kbps
