@@ -18,6 +18,12 @@ ls ../framework
 ### 2. 动态库配置
 使用动态库时，配置如下图所示
 ![dylib_config.png](https://github.com/ksvc/KSYLive_iOS/wiki/images/dylib_config.png)
+如果未进行以上配置，运行时将会出现如下错误
+```
+dyld: Library not loaded: @rpath/...
+  Referenced from: ...
+  Reason: image not found
+```
 
 ### 3. framework说明
 直播SDK位于framework目录下，ipa size是支持bitcode时的demo size，包含GPUImage和Bugly等第三方库。
