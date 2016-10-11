@@ -1,4 +1,4 @@
-# [[Home|Home]]
+# [[推流SDK使用指南|Home]]
 
 ## 推流环节说明
 * [[kit类使用说明|KSYGPUStreamerKit_Guide]]
