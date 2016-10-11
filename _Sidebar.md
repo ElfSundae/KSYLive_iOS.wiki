@@ -13,11 +13,6 @@
 * [[积木类使用说明|diyCamera]]
 * [[接口变动历史|apiAdjust]]
 
-## [在线API文档](http://ksvc.github.io/KSYLive_iOS/doc/html/index.html)
-
-## 已知问题
- * [[锁屏crash修复方法|lockScreenCrash]]
-
 ## 特色功能说明
 * [[摄像头相关操作|cameraOperation]]
 * [[背景音乐播放|BGM]]
@@ -36,3 +31,9 @@
 * [[音频采集|AUAudioCapture]]
 * [[场景编码|liveScene]]
 * [[连麦|https://github.com/ksvc/KSYRTCLive_iOS/wiki]]
+
+## 已知问题
+ * [[锁屏crash修复方法|lockScreenCrash]]
+
+## [在线API文档](http://ksvc.github.io/KSYLive_iOS/doc/html/index.html)
+
