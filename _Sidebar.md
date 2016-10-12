@@ -33,9 +33,10 @@
 * [[连麦|https://github.com/ksvc/KSYRTCLive_iOS/wiki]]
 
 ## 技术专栏
+* [[直播技术框架|liveTechFramework]]
 * [[隐私保护|privacyProtection]]
 * [[画质提升|qulityEnhance]]
-* [[卡顿率提升|fluencyImprove]]
+* [[卡顿率的改善|fluencyImprove]]
 
 ## 已知问题
  * [[锁屏crash修复方法|lockScreenCrash]]
