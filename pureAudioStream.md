@@ -4,6 +4,8 @@
 
 ### 2. 使用说明
 快速集成，KSYGPUStreamerKit是我们已经通过长时间调试的一个封装类，性能优化、线程安全，使用它可得到本SDK提供全部功能。
+请参考下图配置：
+![setAudio](images/setBackgrounAudio.png)
 #### 2.1 开启纯音频推流
 直播过程中，切换至纯音频推流：
 ```
