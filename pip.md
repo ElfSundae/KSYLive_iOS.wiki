@@ -1,6 +1,4 @@
 # 场景
-画中画场景如下图所示：
-![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/pip.png)
 
 ##使用示例
 * 用户自定义背景视频url
