@@ -2,9 +2,7 @@
 #### 1. 目的
 如何让主播愿意用你的直播平台，那就是她(他、它)看起来更美，不是吗？因此我们让主播的手机呈现出来分辨率更高的图像，这样主播就会爱上你的直播平台，但是如果将这样高分辨率的视频推出去，那么对于带宽的要求就比较高，因此我们可以将分辨率稍微低一些的图像推出去，这样可以降低一些带宽的压力。
 #### 2. 使用说明
-快速集成，KSYGPUStreamerKit是我们已经通过长时间调试的一个封装类，性能优化、线程安全，使用它可得到本SDK提供全部功能，其中对于采集和推流分辨率配置代码如下：
-* 配置界面（presetCfgView）
-* ![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/presetCfgView.png)
+快速集成，KSYGPUStreamerKit是我们已经通过长时间调试的一个封装类，性能优化、线程安全，使用它可得到本SDK提供全部功能。
 * 设置采集分辨率
 ```
 设置采集分辨率
@@ -80,12 +78,3 @@ if(_kit.videoDimension != strDim){
     }
 }
 ```
-#### 3. 资源占用
-|配置类型 |预览360P，推流360P| 预览720P，推流360P|机型|
-| :---: | :---:| :---:|:---:|
-|CPU占用|![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/demotion360CpuUse.png)|![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/demotion720CpuUse.png)|iPhone 5s|
-GPU占用对比（预览360P，推流360P／ 预览720P，推流360P／iPhone 5s）![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/demotion360GpuUse.png)![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/demotion720GpuUse.png)
-#### 4. 效果对比
-|预览360P| 预览720P|
-| :---:| :---:|
-|![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/360P.png)|![SEQ](http://ksvc.github.io/KSYLive_iOS/html/img/720P.png)|
