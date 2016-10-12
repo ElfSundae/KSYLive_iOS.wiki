@@ -32,6 +32,10 @@
 * [[场景编码|liveScene]]
 * [[连麦|https://github.com/ksvc/KSYRTCLive_iOS/wiki]]
 
+## 技术专栏
+* [[隐私保护|privacyProtection]]
+* [[画质提升|qulityEnhance]]
+
 ## 已知问题
  * [[锁屏crash修复方法|lockScreenCrash]]
 
