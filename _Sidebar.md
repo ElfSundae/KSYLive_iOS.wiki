@@ -35,6 +35,7 @@
 ## 技术专栏
 * [[隐私保护|privacyProtection]]
 * [[画质提升|qulityEnhance]]
+* [[卡顿率提升|fluencyImprove]]
 
 ## 已知问题
  * [[锁屏crash修复方法|lockScreenCrash]]
