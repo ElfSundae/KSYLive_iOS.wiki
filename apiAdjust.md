@@ -14,9 +14,139 @@ kit类主要作用有两个:
 
 - 新增图像混合类 [KSYGPUPicMixer](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUPicMixer.html)
 - 新增AVAudioSession工具类 [KSYAVAudioSession](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYAVAudioSession.html)
+    * 以前与音频的采集播放相关的接口都挪到这个类中了, 比如
+    * kit.bInterruptOtherAudio 属性挪到了 kit.avAudioSession.bInterruptOtherAudio 中
+    * 另外,kit类提供了initWithInterruptCfg 和initWithDefaultCfg, 对应构造bInterruptOtherAudio属性为YES和NO的kit实例
 
 - kit类分辨率设置接口变更 [参见](https://github.com/ksvc/KSYLive_iOS/wiki/captureParams#%E5%88%86%E8%BE%A8%E7%8E%87)
+    * 新的设置方法:
+    1. 采集分辨率 直接使用 Apple定义的preset
+    2. 预览和推流分辨率直接通过CGSize指定, 通过GPU进行裁剪和缩放
 
+####  新增接口
+```
+/**
+ @abstract 初始化方法
+ @discussion 创建带有默认参数的 kit，会打断其他后台的音乐播放
+ 
+ @warning kit只支持单实例推流，构造多个实例会出现异常
+ */
+- (instancetype) initWithInterruptCfg;
+```
+```
+/**
+ @abstract   图像混合器
+ @discussion 将多图层的内容叠加
+ */
+@property (nonatomic, readonly) KSYGPUPicMixer        *vMixer;
+```
+```
+/**
+ @abstract   获取渲染的图像
+ @discussion 用于衔接GPU和streamer
+ */
+@property (nonatomic, readonly)KSYGPUPicOutput         *gpuToStr;
+```
+```
+/**
+ @abstract  配置管理 AVAudioSession的工具类
+ */
+@property (nonatomic, readonly) KSYAVAudioSession      *avAudioSession;
+```
+```
+/** 摄像头图层 */
+@property (nonatomic, readonly) NSInteger cameraLayer;
+/** logo 图片的图层 */
+@property (nonatomic, readonly) NSInteger logoPicLayer;
+/** logo 文字的图层 */
+@property (nonatomic, readonly) NSInteger logoTxtLayer;
+```
+```
+/**
+ @abstract   采集分辨率 (仅在开始采集前设置有效)
+ @discussion 参见iOS的 AVCaptureSessionPresetXXX的定义
+ @discussion https://developer.apple.com/library/ios/documentation/AVFoundation/Reference/AVCaptureSession_Class/#//apple_ref/doc/constant_group/Video_Input_Presets
+ @discussion 透传到 KSYGPUCamera. 默认值为AVCaptureSessionPreset640x480
+ @discussion 不同设备支持的预设分辨率可能不同, 请尽量与预览分辨率一致
+ */
+@property (nonatomic, assign) NSString * capPreset;
+```
+```
+/**
+ @abstract   查询实际的采集分辨率
+ @discussion 参见iOS的 AVCaptureSessionPresetXXX的定义
+ */
+- (CGSize) captureDimension;
+```
+```
+/**
+ @abstract  gpu output pixel format (默认:kCVPixelFormatType_32BGRA)
+ @discussion 目前只支持 kCVPixelFormatType_32BGRA 和 kCVPixelFormatType_4444AYpCbCr8
+ @discussion kCVPixelFormatType_4444AYpCbCr8 的排列顺序为 (A Y' Cb Cr)
+ @discussion 其他非法都会被当做 kCVPixelFormatType_32BGRA 处理
+ @discussion 仅在开始推流前设置有效
+ */
+@property(nonatomic, assign) OSType gpuOutputPixelFormat;
+```
+####  调整接口  
+#####  1.视频采集接口
+```
+V1.8.0 earlyer
+/**
+ @abstract   获取开始推流后的采集设备
+ @discussion 通过该指针可以对摄像头进行操作
+ */
+@property (nonatomic, readonly) KSYGPUCamera*   capDev;
+
+V1.8.0 and later
+/**
+ @abstract   视频采集设备
+ @discussion 通过该指针可以对摄像头进行操作 (操作接口参见GPUImage)
+ */
+@property (nonatomic, readonly) KSYGPUCamera       *vCapDev;
+```
+#####  2.音频采集接口
+```
+V1.8.0 earlier
+
+/**
+ @abstract  Audio Unit 音频采集
+ */
+@property (nonatomic, readonly) KSYAUAudioCapture* audioCapDev;
+
+V1.8.0 and later
+/**
+ @abstract  音频采集设备 Audio Unit 音频采集
+ */
+@property (nonatomic, readonly) KSYAUAudioCapture      *aCapDev;
+```
+
+#####  3.混音调节器
+```
+V1.8.0 earlier
+/**
+ @abstract  混音调节器
+ */
+@property (nonatomic, readonly) KSYAudioMixer * audioMixer;
+
+V1.8.0 and later
+/**
+ @abstract   音频混合器
+ @discussion 用于将多路音频进行混合,将混合后的音频送入streamerBase
+ */
+@property (nonatomic, readonly) KSYAudioMixer          *aMixer;
+```
+####  删除接口  
+```
+- (void) setVideoOrientationBy: (UIInterfaceOrientation)uiOrien;
+```
+```
+/**
+ @abstract   AVCaptureVideoOrientation / UIInterfaceOrientation
+ */
++ (AVCaptureVideoOrientation) getCapOrientation: (UIInterfaceOrientation) orient ;
+
+```
 ###  v1.7.1
 * release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.7.1  
 

@@ -1,5 +1,5 @@
 #场景
-  目前支持的混音包括主播声音/[背景音乐声](https://github.com/fpzeng/KSYLive_iOS/wiki/BGM)/[画中画背景声](https://github.com/fpzeng/KSYLive_iOS/wiki/pip)，混音的目的在于给观众侧更好的音效体验，我们的优势是可定制化高，开发者可以自己选择各种模式：（主播声音+背景音），（主播声音+画中画背景音），（主播声音+背景音+画中画背景音）等等。
+  目前支持的混音包括主播声音/[背景音乐声](https://github.com/ksvc/KSYLive_iOS/wiki/BGM)/[画中画背景声](https://github.com/ksvc/KSYLive_iOS/wiki/pip)，混音的目的在于给观众侧更好的音效体验，我们的优势是可定制化高，开发者可以自己选择各种模式：（主播声音+背景音），（主播声音+画中画背景音），（主播声音+背景音+画中画背景音）等等。
 
 ##sdk接口
 * kit类提供

@@ -1,21 +1,8 @@
 ### 后台推流
-#### 1. 目的
-当主播在用手机直播的过程中不可避免的会收到通知、信息，或需要点击home键回到桌面的情况，或需要有锁屏的需求，即后台继续推流；
-#### 2. 配置方法
-想要后台保持音频继续推流，要在进行如下图配置：
-![SEQ](../wiki/images/setAudioAuth.png)
-#### 3. 使用说明
-快速集成，KSYGPUStreamerKit是我们已经通过长时间调试的一个封装类，性能优化、线程安全，使用它可得到本SDK提供全部功能。
-```
-进入后台纯音频推流开关
-开启后台纯音频推流：
-_kit.capDev.bPauseCaptureOnNotice = YES；(默认开启YES)
-关闭后台纯音频推流：
-_kit.capDev.bPauseCaptureOnNotice = NO;
-```
-#### 4. 资源占用
-|配置类型 |音视频推流| 纯音频推流|机型|
-| :---: | :---:| :---:|:---:|
-|CPU占用|![SEQ](../wiki/images/normalCPU.png)|![SEQ](../wiki/images/pureCpu.png)|IPhone 5s|
-GPU占用对比（音视频推流／ 纯音频推流）机型：iPhone 5s![Diagram](../wiki/images/normalGPU.png)
-在纯音频推流时，视频将不会渲染到屏幕上，这样就不会使用GPU，这里就不再贴出图片了。
+#### 简介
+开启后,再SDK切到后台时会触发推纯音频流,观看端可获得连续的拉流体验;
+#### 约束
+该功能在v1.7.2(含)支持。
+#### 调用
+在工程的 Capability 中开启Backgroud Modes,并勾选Audio,AirPlay,and Picture in Picture.
+#### 效果

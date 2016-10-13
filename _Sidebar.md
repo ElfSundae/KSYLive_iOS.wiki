@@ -1,4 +1,4 @@
-# [[Home|Home]]
+# [[推流SDK使用指南|Home]]
 
 ## 推流环节说明
 * [[kit类使用说明|KSYGPUStreamerKit_Guide]]
@@ -12,11 +12,6 @@
 * [[图层混合|picMixer]]
 * [[积木类使用说明|diyCamera]]
 * [[接口变动历史|apiAdjust]]
-
-## [在线API文档](http://ksvc.github.io/KSYLive_iOS/doc/html/index.html)
-
-## 已知问题
- * [[锁屏crash|lockScreenCrash]]
 
 ## 特色功能说明
 * [[摄像头相关操作|cameraOperation]]
@@ -36,3 +31,15 @@
 * [[音频采集|AUAudioCapture]]
 * [[场景编码|liveScene]]
 * [[连麦|https://github.com/ksvc/KSYRTCLive_iOS/wiki]]
+
+## 技术专栏
+* [[直播技术框架|liveTechFramework]]
+* [[隐私保护|privacyProtection]]
+* [[画质提升|qulityEnhance]]
+* [[卡顿率的改善|fluencyImprove]]
+
+## 已知问题
+ * [[锁屏crash修复方法|lockScreenCrash]]
+
+## [在线API文档](http://ksvc.github.io/KSYLive_iOS/doc/html/index.html)
+

@@ -1,6 +1,19 @@
 ### 1.场景编码简介
-场景编码只适用于KSYVideoCodec_X264（视频编码器 - h264 软件编码器），在给定性能和场景参数后，会极大提升直播画面质量和有效降低CPU负载。  
+#### 1.1 软编
+* **适用性说明**  
+**v1.7.0**版本支持该功能，请更新至v1.7.0后调用。
+
+场景编码适用于KSYVideoCodec_X264（视频编码器 - h264 软件编码器），在给定性能和场景参数后，会极大提升直播画面质量和有效降低CPU负载。  
 性能和场景开始推流前设置有效，在成功推流后不支持动态修改。  
+
+#### 1.2 硬编
+* **适用性说明**  
+**v1.8.2**版本支持该功能，请更新至v1.8.2后调用。
+
+场景编码适用于KSYVideoCodec_VT264（视频编码器 - 硬件编码器），不支持场景参数设置，只支持性能参数设置。
+性能参数开始推流前设置有效，在成功推流后不支持动态修改。  
+
+
 ### 2.调用示例(以kit类为例)
 #### 2.1 直播场景展示：
 ```
@@ -12,6 +25,8 @@ typedef NS_ENUM(NSUInteger, KSYLiveScene) {
     // others comming soon
 };
 ```
+> 只支持KSYVideoCodec_X264
+
 #### 2.2 视频编码性能档次
 ```
 typedef NS_ENUM(NSUInteger, KSYVideoEncodePerformance) {
@@ -23,6 +38,14 @@ typedef NS_ENUM(NSUInteger, KSYVideoEncodePerformance) {
     KSYVideoEncodePer_HighPerformance,
 };
 ```
+> 只支持KSYVideoCodec_X264 和 KSYVideoCodec_VT264
+
+* **特别说明**
+   * KSYVideoEncodePer_LowPower 对应Video Toolbox H.265 baseline profile编码；
+   * KSYVideoEncodePer_Balance对应Video Toolbox H.265 main profile编码；
+   * KSYVideoEncodePer_HighPerformance对应Video Toolbox H.265 high profile编码；
+希望提升硬编情况下压缩性能，请使用KSYVideoEncodePer_HighPerformance档
+
 #### 2.2 设置方法
 ```
 设置场景和视频编码性能档次（在这里的代码中仅仅是为了展示设置方法，客户可以根据实际情况来配置）
