@@ -1,4 +1,9 @@
 ## 接口变动历史
+###  v1.8.1
+* release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.8.1
+- 新增资源文件KSYGPUResource.bundle
+- 新增特效滤镜KSYBuildInSpecialEffects, 包括6种内置特效和自定义特效接口, 内置特效需要依赖
+
 ###  v1.8.0
 * release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.8.0
 
