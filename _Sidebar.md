@@ -26,6 +26,7 @@
 * [[美声|reverb]]
 * [[动态库|dylib]]
 * [[分辨率进阶设定|customOutputSize]]
+* [[预览画面设定|customPreviewSize]]
 * [[纯音频推流|pureAudioStream]]
 * [[后台推流|backgroupStream]]
 * [[音频采集|AUAudioCapture]]
