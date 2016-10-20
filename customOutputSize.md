@@ -81,6 +81,10 @@ _kit.streamDimension  = [self.presetCfgView strResolutionSize];
 ```
 ```
 #### 3. demo示例
-我想将我的preview的viewSize设置为（200 * 200）
-
+preview的viewSize设置为（200*200）
+推流分辨率：(200*200）
+推流分辨率：(200*200）
+_preview.frame = CGRectMake(0, 100, 200, 200);
+_kit.previewDimension = CGSizeMake(200, 200);
+_kit.streamDimension  = CGSizeMake(200, 200);
 ```
