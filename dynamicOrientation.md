@@ -33,7 +33,7 @@
                                  completion:^(id<UIViewControllerTransitionCoordinatorContext> context) {
          if(SYSTEM_VERSION_GE_TO(@"8.0")) {
             [_kit rotatePreview];
-            [_kit rotateStream];
+            [_kit rotateStream];  // 可选
          }
      }];
     [super viewWillTransitionToSize:size withTransitionCoordinator:coordinator];
