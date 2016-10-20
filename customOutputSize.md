@@ -90,4 +90,4 @@ _kit.streamDimension  = CGSizeMake(200, 200);
 ```
 |推流端| 播放端|
 |:---:|:---:|
-|![streamer](wiki/images/streamer.png)|![player](wiki/images/player.png)|
+|![streamer](https://github.com/ksvc/KSYLive_iOS/wiki/images/streamer.png)|![player](https://github.com/ksvc/KSYLive_iOS/wiki/images/player.png)|
