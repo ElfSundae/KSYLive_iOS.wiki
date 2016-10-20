@@ -1,4 +1,14 @@
 ## 接口变动历史
+###  v1.8.2
+* release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.8.2
+
+- 增加AudioToolbox的音频编码器, 参见KSYAudioCodec定义 和 KSYStreamerBase的audioCodec属性
+- 增加输入数据音视频不同步错误类型 KSYStreamErrorCode_AV_SYNC_ERROR, 参见KSYStreamerBase的streamErrorCode属性
+- KSYGPUPicOutput 中添加outputPixelFormat 属性, 支持 4444AYpCbCr8 和 32BGRA两种像素格式
+- 视频编码器 VT264 增加对 KSYVideoEncodePerformance 的支持, 参见KSYStreamerBase的videoEncodePerf属性
+- KSYStreamerBase 中增加 bwEstimateMode属性, 用于设置网络自适应带宽估计模式，具体配置模式请参考KSYBWEstimateMode
+- 移除 KSYGPUCamera 中的bPauseCaptureOnNotice属性
+
 ###  v1.8.1
 * release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.8.1
 - 新增资源文件KSYGPUResource.bundle
