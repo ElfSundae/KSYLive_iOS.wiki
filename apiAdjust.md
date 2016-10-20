@@ -1,4 +1,13 @@
 ## 接口变动历史
+###  v1.8.4
+* release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.8.4
+- kit类中添加了rotatePreview 和 rotateStream 方法
+
+###  v1.8.3
+* release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.8.3
+- KSYGPUPicMixer 的每个图层添加了 GPUImageRotationMode的属性, 可用于镜像属性设置 (90°或270°的旋转暂时不支持)
+- kit类中 将原本的vMixer 拆分为 预览和推流的两个mixer
+
 ###  v1.8.2
 * release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.8.2
 
