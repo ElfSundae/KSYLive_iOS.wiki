@@ -88,3 +88,6 @@ _preview.frame = CGRectMake(0, 100, 200, 200);
 _kit.previewDimension = CGSizeMake(200, 200);
 _kit.streamDimension  = CGSizeMake(200, 200);
 ```
+|推流端| 播放端|
+|:---:|:---:|
+|![streamer.PNG](wiki/images/streamer.PNG)|![player.PNG](wiki/images/player.PNG)|
