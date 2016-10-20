@@ -90,4 +90,4 @@ _kit.streamDimension  = CGSizeMake(200, 200);
 ```
 |推流端| 播放端|
 |:---:|:---:|
-|![streamer.PNG](wiki/images/streamer.PNG)|![player.PNG](wiki/images/player.PNG)|
+|![streamer](wiki/images/streamer.PNG)|![player](wiki/images/player.PNG)|
