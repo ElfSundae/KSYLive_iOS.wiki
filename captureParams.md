@@ -8,7 +8,7 @@
 ## 通过kit类配置采集相关参数
 与采集相关的参数，目前开放的接口主要是：
 * [前后摄像头](#前后摄像头)：一般iOS设备有前后两个摄像头，kit类可以设定启动采集时的默认摄像头，默认值为前置摄像头；
-* [采集分辨率/推流分辨率](#分辨率)：kit类的采集分辨率和推流分辨率可以分别进行设置，默认值都为KSYVideoDimension_4_3__640x360；
+* [采集分辨率/推流分辨率](#分辨率)：kit类的采集分辨率和推流分辨率可以分别进行设置，默认值都为avcapturesessionpreset640x480；
 * [采集帧率](#采集帧率) ：采集n帧每秒，默认值为15帧；
 * [画面朝向](#画面朝向) ：横屏还是竖屏，请保证与界面的朝向一致，默认为竖直方向；
 * [音频采集是否被打断](#音频采集是否被打断)，默认为YES；
@@ -34,6 +34,8 @@ kit的cameraPosition属性，在开始采集前有效。
 在启动采集前, 需要设定采集分辨率, 采集分辨率与设备相关, SDK中是直接使用Apple的API定义的分辨率接口来设定的.
 可以直接参考Apple的[官方文档](https://developer.apple.com/library/ios/documentation/AVFoundation/Reference/AVCaptureSession_Class/#//apple_ref/doc/constant_group/Video_Input_Presets)
 kit类的capPreset属性和 KSYGPUCamera类的captureSessionPreset属性, 都是使用Apple的定义的类型.
+
+kit类的capPreset属性可配置取值，请参考：[Video Input Presets 一览表](https://developer.apple.com/reference/avfoundation/avcapturesession/1669314-video_input_presets)
 
 开始预览前, 需要设定预览分辨率, 一般预览分辨率和采集分辨率都可以尽量配置成一致的, 除非宽高比不同.
 kit类中, 添加了cropFilter 用来修正宽高比, 比如采集的分辨率为  480x640(3:4), 但是手机的比例为(9:16), 需要先裁剪掉两边的黑边, 预览才比较正常. 在kit类中, 提供了previewDimension属性, 指定尺寸后, 会自动计算好需要裁剪的区域. 详细计算过程请参考kit类的代码.

@@ -1,80 +1,90 @@
 ### 分辨率进阶设定
 #### 1. 目的
-如何让主播愿意用你的直播平台，那就是她(他、它)看起来更美，不是吗？因此我们让主播的手机呈现出来分辨率更高的图像，这样主播就会爱上你的直播平台，但是如果将这样高分辨率的视频推出去，那么对于带宽的要求就比较高，因此我们可以将分辨率稍微低一些的图像推出去，这样可以降低一些带宽的压力。
+预览分辨率和编码推流分辨率可以不一致，这时候，较高的预览分辨率可以让主播预览时画质更清晰。
 #### 2. 使用说明
-快速集成，KSYGPUStreamerKit是我们已经通过长时间调试的一个封装类，性能优化、线程安全，使用它可得到本SDK提供全部功能。
+设置较高的采集分辨率，该分辨率图像将用于预览。
+kit类的capPreset属性可配置取值，请参考：[Video Input Presets 一览表](https://developer.apple.com/reference/avfoundation/avcapturesession/1669314-video_input_presets)。
+
+* API介绍
+```
+/**
+ @abstract   预览分辨率 (仅在开始采集前设置有效)
+ @discussion 内部始终将较大的值作为宽度 (若需要竖屏，请设置 videoOrientation）
+ @discussion 宽高都会向上取整为4的整数倍
+ @discussion 有效范围: 宽度[160, 1920] 高度[ 90,  1080], 超出范围会取边界有效值
+ @discussion 当预览分辨率与采集分辨率不一致时:
+  若宽高比不同, 先进行裁剪, 再进行缩放
+  若宽高比相同, 直接进行缩放
+ @discussion 默认值为(640, 360)
+ */
+@property (nonatomic, assign)   CGSize previewDimension;
+
+/**
+ @abstract   用户定义的视频 **推流** 分辨率
+ @discussion 有效范围: 宽度[160, 1280] 高度[ 90,  720], 超出范围会取边界有效值
+ @discussion 其他与previewDimension限定一致,
+ @discussion 当与previewDimension不一致时, 仅仅进行缩放
+ @discussion 默认值为(640, 360)
+ @see previewDimension
+ */
+@property (nonatomic, assign)   CGSize streamDimension;
+```
+
 * 设置采集分辨率
 ```
-设置采集分辨率
-_kit.videoDimension = [self.presetCfgView capResolution];
+设置预览分辨率
+_kit.previewDimension = [self.presetCfgView capResolutionSize];
 //采集分辨率
-- (KSYVideoDimension) capResolution {
-    return [self resolution: _resolutionUI.selectedSegmentIndex];//_resolutionUI指的是上图中的采集分辨率分段控制器
+- (CGSize) capResolutionSize {
+    NSInteger idx = _resolutionUI.selectedSegmentIndex;//_resolutionUI指的是上图中的采集分辨率分段控制器
+    return [self dimensionToSize:idx];
 }
 //分辨率
-- (KSYVideoDimension) resolution: (NSInteger)idx {
-    //@"360p",@"540p",@"720p"
-    switch ( idx) {
+- (CGSize) dimensionToSize:(NSInteger)idx {
+    switch (idx) {
         case 0:
-            return  KSYVideoDimension_16_9__640x360;
+            return  CGSizeMake(640, 360);
         case 1:
-            return  KSYVideoDimension_16_9__960x540;
+            return  CGSizeMake(960, 540);
         case 2:
-            return  KSYVideoDimension_16_9__1280x720;
+            return  CGSizeMake(1280, 720);
         case 3:
-            return  KSYVideoDimension_4_3__640x480;
+            return  CGSizeMake(640, 480);
         default:
-            return  KSYVideoDimension_16_9__640x360;
+            return  CGSizeMake(640, 360);
     }
 }
 ```
 * 设置推流分辨率
 ```
 //设置推流分辨率
-KSYVideoDimension strDim = [self.presetCfgView strResolution];
+_kit.streamDimension  = [self.presetCfgView strResolutionSize];
 //推流分辨率
-- (KSYVideoDimension) strResolution {
-    return [self resolution: _streamResoUI.selectedSegmentIndex];//_streamResoUI视图中的推流分辨率分段控制器
-}
-//分辨率
-- (KSYVideoDimension) resolution: (NSInteger)idx {
-    //@"360p",@"540p",@"720p"
-    switch ( idx) {
-        case 0:
-            return  KSYVideoDimension_16_9__640x360;
-        case 1:
-            return  KSYVideoDimension_16_9__960x540;
-        case 2:
-            return  KSYVideoDimension_16_9__1280x720;
-        case 3:
-            return  KSYVideoDimension_4_3__640x480;
-        default:
-            return  KSYVideoDimension_16_9__640x360;
-    }
-}
-//如果采集分辨率 不等于 推流分辨率 
-if(_kit.videoDimension != strDim){
-    //开启分辨率自定义开关
-    _kit.bCustomStreamDimension = YES;
-    //根据分辨率类型获得实际的宽度和高度
-    _kit.streamDimension = [self.presetCfgView strResolutionSize ];
-}
 - (CGSize) strResolutionSize {
     NSInteger idx = _streamResoUI.selectedSegmentIndex;
-    return [self dimensionToSize:[self resolution:idx ]];
+    return [self dimensionToSize:idx];
 }
-- (CGSize) dimensionToSize:(KSYVideoDimension) dim {
-    switch ( dim) {
-        case KSYVideoDimension_16_9__640x360:
+- (CGSize) dimensionToSize:(NSInteger)idx {
+    switch (idx) {
+        case 0:
             return  CGSizeMake(640, 360);
-        case KSYVideoDimension_16_9__960x540:
+        case 1:
             return  CGSizeMake(960, 540);
-        case KSYVideoDimension_16_9__1280x720:
+        case 2:
             return  CGSizeMake(1280, 720);
-        case KSYVideoDimension_4_3__640x480:
+        case 3:
             return  CGSizeMake(640, 480);
         default:
             return  CGSizeMake(640, 360);
     }
 }
+```
+```
+#### 3. demo示例
+preview的viewSize设置为（200*200）
+推流分辨率：(200*200）
+推流分辨率：(200*200）
+_preview.frame = CGRectMake(0, 100, 200, 200);
+_kit.previewDimension = CGSizeMake(200, 200);
+_kit.streamDimension  = CGSizeMake(200, 200);
 ```

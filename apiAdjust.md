@@ -1,4 +1,28 @@
 ## 接口变动历史
+###  v1.8.4
+* release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.8.4
+- kit类中添加了rotatePreview 和 rotateStream 方法
+
+###  v1.8.3
+* release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.8.3
+- KSYGPUPicMixer 的每个图层添加了 GPUImageRotationMode的属性, 可用于镜像属性设置 (90°或270°的旋转暂时不支持)
+- kit类中 将原本的vMixer 拆分为 预览和推流的两个mixer
+
+###  v1.8.2
+* release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.8.2
+
+- 增加AudioToolbox的音频编码器, 参见KSYAudioCodec定义 和 KSYStreamerBase的audioCodec属性
+- 增加输入数据音视频不同步错误类型 KSYStreamErrorCode_AV_SYNC_ERROR, 参见KSYStreamerBase的streamErrorCode属性
+- KSYGPUPicOutput 中添加outputPixelFormat 属性, 支持 4444AYpCbCr8 和 32BGRA两种像素格式
+- 视频编码器 VT264 增加对 KSYVideoEncodePerformance 的支持, 参见KSYStreamerBase的videoEncodePerf属性
+- KSYStreamerBase 中增加 bwEstimateMode属性, 用于设置网络自适应带宽估计模式，具体配置模式请参考KSYBWEstimateMode
+- 移除 KSYGPUCamera 中的bPauseCaptureOnNotice属性
+
+###  v1.8.1
+* release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.8.1
+- 新增资源文件KSYGPUResource.bundle
+- 新增特效滤镜KSYBuildInSpecialEffects, 包括6种内置特效和自定义特效接口, 内置特效需要依赖
+
 ###  v1.8.0
 * release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.8.0
 
