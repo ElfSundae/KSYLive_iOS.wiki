@@ -35,6 +35,8 @@ kit的cameraPosition属性，在开始采集前有效。
 可以直接参考Apple的[官方文档](https://developer.apple.com/library/ios/documentation/AVFoundation/Reference/AVCaptureSession_Class/#//apple_ref/doc/constant_group/Video_Input_Presets)
 kit类的capPreset属性和 KSYGPUCamera类的captureSessionPreset属性, 都是使用Apple的定义的类型.
 
+kit类的capPreset属性可配置取值，请参考：[Video Input Presets 一览表](https://developer.apple.com/reference/avfoundation/avcapturesession/1669314-video_input_presets)
+
 开始预览前, 需要设定预览分辨率, 一般预览分辨率和采集分辨率都可以尽量配置成一致的, 除非宽高比不同.
 kit类中, 添加了cropFilter 用来修正宽高比, 比如采集的分辨率为  480x640(3:4), 但是手机的比例为(9:16), 需要先裁剪掉两边的黑边, 预览才比较正常. 在kit类中, 提供了previewDimension属性, 指定尺寸后, 会自动计算好需要裁剪的区域. 详细计算过程请参考kit类的代码.
 
