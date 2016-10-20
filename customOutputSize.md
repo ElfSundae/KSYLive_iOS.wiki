@@ -5,6 +5,30 @@
 设置较高的采集分辨率，该分辨率图像将用于预览。
 kit类的capPreset属性可配置取值，请参考：[Video Input Presets 一览表](https://developer.apple.com/reference/avfoundation/avcapturesession/1669314-video_input_presets)。
 
+* API介绍
+```
+/**
+ @abstract   预览分辨率 (仅在开始采集前设置有效)
+ @discussion 内部始终将较大的值作为宽度 (若需要竖屏，请设置 videoOrientation）
+ @discussion 宽高都会向上取整为4的整数倍
+ @discussion 有效范围: 宽度[160, 1920] 高度[ 90,  1080], 超出范围会取边界有效值
+ @discussion 当预览分辨率与采集分辨率不一致时:
+  若宽高比不同, 先进行裁剪, 再进行缩放
+  若宽高比相同, 直接进行缩放
+ @discussion 默认值为(640, 360)
+ */
+@property (nonatomic, assign)   CGSize previewDimension;
+
+/**
+ @abstract   用户定义的视频 **推流** 分辨率
+ @discussion 有效范围: 宽度[160, 1280] 高度[ 90,  720], 超出范围会取边界有效值
+ @discussion 其他与previewDimension限定一致,
+ @discussion 当与previewDimension不一致时, 仅仅进行缩放
+ @discussion 默认值为(640, 360)
+ @see previewDimension
+ */
+@property (nonatomic, assign)   CGSize streamDimension;
+```
 
 * 设置采集分辨率
 ```
@@ -54,4 +78,9 @@ _kit.streamDimension  = [self.presetCfgView strResolutionSize];
             return  CGSizeMake(640, 360);
     }
 }
+```
+```
+#### 3. demo示例
+我想将我的preview的viewSize设置为（200 * 200）
+
 ```
