@@ -83,15 +83,3 @@ _kit.streamDimension  = [self.presetCfgView strResolutionSize];
     }
 }
 ```
-```
-#### 3. demo示例
-preview的viewSize设置为（200*200）
-推流分辨率：(200*200）
-推流分辨率：(200*200）
-_preview.frame = CGRectMake(0, 100, 200, 200);
-_kit.previewDimension = CGSizeMake(200, 200);
-_kit.streamDimension  = CGSizeMake(200, 200);
-```
-|推流端| 播放端|
-|:---:|:---:|
-|![streamer](images/streamer.png)|![player](images/player.png)|
