@@ -1,11 +1,15 @@
 ### 分辨率进阶设定
 #### 1. 目的
-预览分辨率和编码推流分辨率可以不一致，这时候，较高的预览分辨率可以让主播预览时画质更清晰。
+* 预览分辨率和编码推流分辨率可以不一致，这时候，较高的预览分辨率可以让主播预览时画质更清晰。
+* 预览frame可以任意尺寸，无需全屏预览。
+
 #### 2. 使用说明
 设置较高的采集分辨率，该分辨率图像将用于预览。
 kit类的capPreset属性可配置取值，请参考：[Video Input Presets 一览表](https://developer.apple.com/reference/avfoundation/avcapturesession/1669314-video_input_presets)。
 
 * API介绍
+详见开源代码：https://github.com/ksvc/KSYLive_iOS/blob/master/source/KSYGPUStreamerKit.h
+
 ```
 /**
  @abstract   预览分辨率 (仅在开始采集前设置有效)
@@ -90,4 +94,4 @@ _kit.streamDimension  = CGSizeMake(200, 200);
 ```
 |推流端| 播放端|
 |:---:|:---:|
-|![streamer](https://github.com/ksvc/KSYLive_iOS/wiki/images/streamer.png)|![player](https://github.com/ksvc/KSYLive_iOS/wiki/images/player.png)|
+|![streamer](images/streamer.png)|![player](images/player.png)|
