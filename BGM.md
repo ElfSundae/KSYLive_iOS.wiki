@@ -1,6 +1,7 @@
-#介绍
+# 一、介绍
   提供本地音乐播放的功能。
-#基本步骤
+# 二、基本步骤
+## 2.1 kit类接口说明
 * kit类提供
 ```
 @property (nonatomic, readonly) KSYBgmPlayer*   bgmPlayer;
@@ -30,7 +31,7 @@ _kit.bgmPlayer.bgmFinishBlock = ^{
 ```
 [_kit.bgmPlayer stopPlayBgm];
 ```
-##状态监控
+## 2.2 状态监控
 * 通过监听KSYAudioStateDidChangeNotification事件
 ```
 [[NSNotificationCenter defaultCenter] addObserver:self
@@ -44,14 +45,21 @@ _kit.bgmPlayer.bgmFinishBlock = ^{
     NSLog(@"bgmState:%ld %@", _bgmPlayer.bgmPlayerState, [_bgmPlayer getCurBgmStateName]);
 }
 ```
-##播放进度
+## 2.3 播放进度
 * 取值从0.0~1.0;
 ```
 @property (nonatomic, readonly) float bgmProcess;
 ```
-##音量
+## 2.4 音量
 
 * 取值从0.0~1.0;
 ```
 @property (nonatomic, assign) double bgmVolume;
 ```
+
+# FAQ
+* 调用bgm时,传入错误string(比如歌曲地址不存在),返回值是YES;
+答：背景音乐启动的API改成异步启动的了。所以除非特别严重的错误, 开始函数返回的都是YES。要判断歌曲是否播放成功, 可以通过响应事件回调来实现。  
+
+> 文件不存在会转为 KSYBgmPlayerStateError 状态   
+> 播放成功会转为 KSYBgmPlayerStateStarting -> KSYBgmPlayerStatePlaying
