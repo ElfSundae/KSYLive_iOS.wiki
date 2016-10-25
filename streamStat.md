@@ -45,10 +45,10 @@
 | 状态名称 |  状态说明 |
 | -----| -----|
 | KSYStreamErrorCode_NONE | 正常无错误 |
-| KSYStreamErrorCode_CODEC_OPEN_FAILED | 无法打开配置指示的CODEC，当出现该错误的时候需要重试 |
+| KSYStreamErrorCode_CODEC_OPEN_FAILED | 无法打开配置指示的CODEC，一般出现在VT264编码时，当出现该错误的时候需要重试 |
 | KSYStreamErrorCode_CONNECT_FAILED | 连接出错，检查地址 |
-| KSYStreamErrorCode_CONNECT_BREAK | 网络连接中断 |
-|  KSYStreamErrorCode_KSYAUTHFAILED | SDK 鉴权失败 (暂时正常推流5~8分钟后终止推流) |
+| KSYStreamErrorCode_CONNECT_BREAK | 网络连接中断 , 当出现该错误的时候建议重推流 |
+|  KSYStreamErrorCode_KSYAUTHFAILED | SDK 鉴权失败 (暂时正常推流5~8分钟后终止推流)(KSY 自定义，已经不会出现) |
 | KSYStreamErrorCode_ENCODE_FRAMES_FAILED|当前帧编码失败|
 |KSYStreamErrorCode_RTMP_NonExistDomain|rtmp 推流域名不存在 (KSY 自定义)|
 | KSYStreamErrorCode_RTMP_NonExistApplication|rtmp 应用名不存在(KSY 自定义)|
