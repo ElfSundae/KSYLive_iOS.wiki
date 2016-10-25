@@ -45,7 +45,7 @@
 | 状态名称 |  状态说明 |
 | -----| -----|
 | KSYStreamErrorCode_NONE | 正常无错误 |
-| KSYStreamErrorCode_CODEC_OPEN_FAILED | 无法打开配置指示的CODEC |
+| KSYStreamErrorCode_CODEC_OPEN_FAILED | 无法打开配置指示的CODEC，当出现该错误的时候需要重试 |
 | KSYStreamErrorCode_CONNECT_FAILED | 连接出错，检查地址 |
 | KSYStreamErrorCode_CONNECT_BREAK | 网络连接中断 |
 |  KSYStreamErrorCode_KSYAUTHFAILED | SDK 鉴权失败 (暂时正常推流5~8分钟后终止推流) |
