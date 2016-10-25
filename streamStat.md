@@ -41,7 +41,7 @@
                                                     name:KSYStreamStateDidChangeNotification
                                                   object:nil];
 ```
-##错误状态 ([KSYStreamErrorCode](http://ksvc.github.io/KSYLive_iOS/html/Constants/KSYStreamErrorCode.html))
+##错误状态 ([KSYStreamErrorCode](http://ksvc.github.io/KSYLive_iOS/doc/html/Constants/KSYStreamErrorCode.html)
 | 状态名称 |  状态说明 |
 | -----| -----|
 | KSYStreamErrorCode_NONE | 正常无错误 |
