@@ -23,7 +23,7 @@
 ```
 2.监听进入前台事件
 ```
-[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(becameActive:) name:UIApplicationDidEnterBackgroundNotification object:nil];
+[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(becameActive:) name:UIApplicationDidBecomeActiveNotification object:nil];
 - (void)becameActive:(NSNotification *)not{  //app will resigned
     // 回到前台, 重新连接预览
     [_kit setupFilter:self.ksyFilterView.curFilter];
