@@ -5,4 +5,5 @@
 该功能在v1.7.2(含)支持。
 #### 调用
 在工程的 Capability 中开启Backgroud Modes,并勾选Audio,AirPlay,and Picture in Picture.
-#### 效果
+
+![setAudio](images/setBackgrounAudio.png)
