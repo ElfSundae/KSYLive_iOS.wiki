@@ -16,7 +16,7 @@ if(_kit.streamerBase.streamState == KSYStreamStateError) {
 ···    
 
 ### 三、处理逻辑
-只需要调用[_kit.streamerBase startStream:]
+只需要调用[\[KSYStreamerBase  startStream:\]](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/startStream:)
 
 ```
 - (void) onStreamError:(KSYStreamErrorCode) errCode{
