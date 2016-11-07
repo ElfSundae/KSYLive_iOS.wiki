@@ -32,7 +32,11 @@
 * [[场景编码|liveScene]]
 * [[连麦|https://github.com/ksvc/KSYRTCLive_iOS/wiki]]
 * [[动态横竖屏切换|dynamicOrientation]]
-* [ReplayKit录屏直播](https://github.com/ksvc/KSYDiversityLive_iOS/tree/master/KSYReplayKitDemo)
+* [ReplayKit录屏直播](https://github.com/ksvc/KSYDiversityLive_iOS/tree/master/KSYReplayKit)
+
+## 第三方功能
+* [脸萌--FaceUnitySDK动态贴纸](https://github.com/ksvc/KSYDiversityLive_iOS/tree/master/FaceUnitySDK)
+* [美颜--TuSDK美颜](https://github.com/ksvc/KSYDiversityLive_iOS/tree/master/TuSDK)
 
 ## 技术专栏
 * [[直播技术框架|liveTechFramework]]
