@@ -42,9 +42,10 @@ _kit.streamerBase.bypassRecordStateChange = ^(KSYRecordState state) {
  }
 ```
 
-### 录像文件时长查询, 返回结果是单位为秒的浮点数
+### 录像文件时长查
+通过如下接口查询, 返回结果是单位为秒的浮点数
 ```
 _kit.streamerBase.bypassRecordDuration;
 ```
 
-### 由于是将录像的内容保存在本地, 请注意限制时长, 避免手机存储满.
+注意: 由于是将录像的内容保存在本地, 请注意限制时长, 避免手机存储满.
