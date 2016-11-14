@@ -42,6 +42,9 @@ _kit.streamerBase.bypassRecordStateChange = ^(KSYRecordState state) {
  }
 ```
 
+### 错误处理
+当状态通知为 KSYRecordStateError时 , 可以通过错误码查询接口判断具体的错误类型
+
 ### 录像文件时长查
 通过如下接口查询, 返回结果是单位为秒的浮点数
 ```
