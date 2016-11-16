@@ -7,6 +7,7 @@
 
 ```
     [_cfgView.btn0 setTitle:@"开始录制" forState:UIControlStateNormal];
+
     NSString *url = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/RecordAv.mp4"];
     NSURL *hostURL =[[NSURL alloc] initFileURLWithPath:url];
 ```
@@ -23,11 +24,11 @@
 最长时间设置成30s，用户可以自定义；在录制的过程中，用户可以随时启停录制.
 
 ```
-//录制视频的最大时间, 单位s
-#define REC_MAX_TIME 30
+    //录制视频的最大时间, 单位s
+      #define REC_MAX_TIME 30
 
-// 推流持续的时间, 单位s
-int _strSeconds;
+    //录制持续的时间, 单位s
+      int _strSeconds;
 ```
 
 注意: 由于视频的内容保存在本地, 请注意限制时长, 避免手机存储满.
