@@ -34,6 +34,7 @@
 * [[动态横竖屏切换|dynamicOrientation]]
 * [ReplayKit录屏直播](https://github.com/ksvc/KSYDiversityLive_iOS/tree/master/KSYReplayKit)
 * [[边推边录|bypassRecord]] (coming soon)
+* [[短视频录制|shortVideoRecord]]
 
 ## 第三方功能
 * [脸萌--FaceUnitySDK动态贴纸](https://github.com/ksvc/KSYDiversityLive_iOS/tree/master/FaceUnitySDK)
