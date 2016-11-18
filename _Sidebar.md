@@ -33,7 +33,7 @@
 * [[连麦|https://github.com/ksvc/KSYRTCLive_iOS/wiki]]
 * [[动态横竖屏切换|dynamicOrientation]]
 * [ReplayKit录屏直播](https://github.com/ksvc/KSYDiversityLive_iOS/tree/master/KSYReplayKit)
-* [[边推边录|bypassRecord]] (coming soon)
+* [[边推边录|bypassRecord]]
 * [[短视频录制|shortVideoRecord]]
 
 ## 第三方功能
