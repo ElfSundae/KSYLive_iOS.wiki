@@ -35,7 +35,7 @@
 * [ReplayKit录屏直播](https://github.com/ksvc/KSYDiversityLive_iOS/tree/master/KSYReplayKit)
 * [[边推边录|bypassRecord]]
 * [[短视频录制|shortVideoRecord]]
-
+* [[横屏推流| horizontaStream]]
 ## 第三方功能
 * [脸萌--FaceUnitySDK动态贴纸](https://github.com/ksvc/KSYDiversityLive_iOS/tree/master/FaceUnitySDK)
 * [美颜--TuSDK美颜](https://github.com/ksvc/KSYDiversityLive_iOS/tree/master/TuSDK)
