@@ -2,4 +2,4 @@
 
 1.默认横屏推流设置
 
-![horizontaStream](wiki/images/horizontaStream-1.png)
+![horizontaStream-1](wiki/images/horizontaStream-1.png)
