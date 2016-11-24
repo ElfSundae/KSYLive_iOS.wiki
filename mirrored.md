@@ -2,10 +2,14 @@
 镜像分为2种，主播端镜像和观众端镜像，在kit类里面可以设置，可以实现动态的配置。
 * 主播端镜像SDK接口
 ```
+/**
+ @abstract 预览设置成镜像模式，默认为NO
+*/
 @property (nonatomic, assign) BOOL previewMirrored;
-```
-* 播放端镜像SDK接口
-```
+
+/**
+  @abstract 推流设置成镜像模式,默认为NO
+*/
 @property (nonatomic, assign) BOOL streamerMirrored;
 
 ```
