@@ -1,13 +1,15 @@
 #预览和推流分别镜像
 ##场景
 镜像分为2种，预览镜像和推流端镜像，在kit类里面可以设置，可以实现动态的配置。
-* 主播端镜像SDK接口
+* 预览镜像SDK接口
 ```
 /**
  @abstract 预览设置成镜像模式，默认为NO
 */
 @property (nonatomic, assign) BOOL previewMirrored;
-
+```
+* 推流镜像SDK接口
+```
 /**
   @abstract 推流设置成镜像模式,默认为NO
 */
@@ -17,11 +19,11 @@
 
 ##使用示例
 
-* 打开主播端镜像
+* 打开预览镜像
 ```
 _kit.previewMirrored = YES;
 ```
-* 打开播放端镜像
+* 打开推流镜像
 ```
 _kit.streamerMirrored = YES;
 ```
