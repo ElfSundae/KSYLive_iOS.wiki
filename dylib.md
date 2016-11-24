@@ -16,7 +16,8 @@ ls ../framework/dynamic
 将出现libksygpulive.framework
 
 ### 2. 动态库配置
-使用动态库时，配置如下图所示
+使用动态库时，需要将libksygpulive.framework和GPUImage.framework添加至Embed Frameworks选项中，
+具体配置如下图所示
 ![dylib_config.png](https://github.com/ksvc/KSYLive_iOS/wiki/images/dylib_config.png)
 如果未进行以上配置，运行时将会出现如下错误
 ```
@@ -37,7 +38,7 @@ dyld: Library not loaded: @rpath/...
 
 > 因为framework包括了armv7/arm64/i386/x86_64 四个体系结构。
 
-### 优缺点
+#### 优缺点
 * 静态库体积更小，直播SDK对ipa的影响只有5.7M（含GPUImage和Bugly）
 * 静态库iOS版本要求更低，只需要iOS 7.0。
 * 动态库能解决ffmpeg冲突问题。
@@ -45,7 +46,7 @@ dyld: Library not loaded: @rpath/...
   * GPUImage.framework
   * libstdc++.6.tbd
 
-### 动态库提交app store
+#### 动态库提交app store
 为了能够顺利提交app至app store, 需要移除动态库中的x86_64和i386平台，具体操作如下:
 
 进入framework/dynamic/libksygpulive.framework目录，执行命令：
@@ -55,3 +56,32 @@ dyld: Library not loaded: @rpath/...
 执行完成后可使用lipo -info libksygpulive 命令确认当前的动态库已经移除上面两个平台。
 
 如果不执行上述操作，那么在提交app store的时候，可能会出现ITMS-90087, ITMS-90209, ITMS-90125错误。
+
+### 4. release-libKSYLive.sh使用说明
+
+该脚本位于releaseFramework文件夹下面, 使用它可以自行编译出需要的framework文件; 执行该脚本后，会在项目下生成framework文件夹(与releaseFramework平级);不同的编译类型，生成的framework会位于不同的子文件夹(static/dynamic)中
+
+#### 用法
+```
+./release-libKSYLive.sh name format [dy]
+
+参数说明:
+
+name:framework名称
+  KSYMediaPlayer - 只支持播放的framework
+  libksygpulive - 集成播放和推流的framework
+
+format:
+  lite - 适用于KSYMediaPlayer和libksygpulive，支持主流的音视频格式，不支持265推流
+  265 - 只适用于libksygpulive，支持主流的音视频格式，支持265推流
+  vod - 只适用于KSYMediaPlayer，支持绝大多数常见的音视频格式
+
+dy:
+ 可选项，如果不存在该参数，则编译静态的framework；如果存在该参数，则编译动态的framework
+```
+
+#### 举例
+```
+./release-libKSYLive.sh libksygpulive 265 dy
+```
+则在项目的framework/dynamic文件夹下生成libksygpulive.framework，它含有推流和播放功能，且支持265推流。
