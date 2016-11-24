@@ -19,7 +19,7 @@
 * [[水印|logomark]]
 * [[美颜|filter]]
 * [[画中画|pip]]
-* [[镜像|mirrored]]
+* [[预览和推流分别镜像|mirrored]]
 * [[预览截图|snapshoted]]
 * [[客户数据回调|dataforuser]]
 * [[耳返|micMonitor]]
