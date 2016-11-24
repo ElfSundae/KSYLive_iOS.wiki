@@ -36,6 +36,7 @@
 * [[边推边录|bypassRecord]]
 * [[短视频录制|shortVideoRecord]]
 * [[横屏推流| horizontaStream]]
+* [[带宽估计模式|bwEstimateMode]]
 
 ## 第三方功能
 * [脸萌--FaceUnitySDK动态贴纸](https://github.com/ksvc/KSYDiversityLive_iOS/tree/master/FaceUnitySDK)
