@@ -47,15 +47,21 @@ _kit.streamerBase.audioCodec = KSYAudioCodec_AAC_HE;
 ```
 
 ## 码率自适应开关
-如果开启码率自适应（enAutoApplyEstimateBW=YES）， SDK内部会根据推流时网络的状况自动调整视频的码率。
+如果开启码率自适应（[streamerBase.bwEstimateMode](http://ksvc.github.io/KSYLive_iOS/doc/html/Constants/KSYBWEstimateMode.html)）， SDK内部会根据推流时网络的状况自动调整视频的码率。
 
 * 当网络状况差时，自动下调码率，牺牲视频质量，保证视频流畅度。
 * 网络状况变好时，自动上调码率，恢复视频质量。
 ```
-默认参数：
-_kit.streamerBase.enAutoApplyEstimateBW = YES;
+默认参数（默认开启）：
+ _kit.streamerBase.bwEstimateMode   = KSYBWEstMode_Default;
 ```
-当码率调整时，会有相应的事件通知。
+关闭码率自适应
+```
+默认参数：
+ _kit.streamerBase.bwEstimateMode   = KSYBWEstMode_Disable;
+```
+
+当码率调整时，会有相应的事件通知。详情请查看[带宽估计模式](bwEstimateMode)
 ```
 注册通知：
 [[NSNotificationCenter defaultCenter] addObserver:self
