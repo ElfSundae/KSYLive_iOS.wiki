@@ -1,6 +1,8 @@
 ##带宽估计模式（网络自适应）
 金山SDK提供多种网络自适应模型
 
+> 该接口从v1.8.5后提供。
+
 ###1.网络自适应模式类型
 ```
 typedef NS_ENUM(NSUInteger, KSYBWEstimateMode) {
