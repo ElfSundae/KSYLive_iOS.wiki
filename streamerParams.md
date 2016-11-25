@@ -51,13 +51,13 @@ _kit.streamerBase.audioCodec = KSYAudioCodec_AAC_HE;
 
 * 当网络状况差时，自动下调码率，牺牲视频质量，保证视频流畅度。
 * 网络状况变好时，自动上调码率，恢复视频质量。
+开启码率自适应
 ```
-默认参数（默认开启）：
+默认参数（默认开启码率自适应）：
  _kit.streamerBase.bwEstimateMode   = KSYBWEstMode_Default;
 ```
 关闭码率自适应
 ```
-默认参数：
  _kit.streamerBase.bwEstimateMode   = KSYBWEstMode_Disable;
 ```
 
