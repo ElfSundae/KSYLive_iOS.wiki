@@ -1,5 +1,5 @@
 ##带宽估计模式（网络自适应）
-金山SDK提供多种网络自适应模型
+金山SDK提供多种网络自适应模型。
 
 > 该接口从v1.8.5后提供。
 
@@ -27,3 +27,9 @@ typedef NS_ENUM(NSUInteger, KSYBWEstimateMode) {
 ```
  _kit.streamerBase.bwEstimateMode   = KSYBWEstMode_Default;
 ```
+
+|KSYBWEstimateMode|说明|
+| :---:|:--- |
+|KSYBWEstMode_Default|默认码率自适应，会在网络拥塞时下调发送码率，网络状态良好时升高发送码率|
+|KSYBWEstMode_Negtive|相比KSYBWEstMode_Default，当网络状态良好时会消极升高发送码率(更慢速地上调)|
+|KSYBWEstMode_Disable|关闭码率自适应|
