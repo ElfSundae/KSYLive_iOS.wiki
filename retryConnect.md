@@ -8,12 +8,13 @@
 详细说明请见：[http://ksvc.github.io/KSYLive_iOS/doc/html/Constants/KSYStreamErrorCode.html](http://ksvc.github.io/KSYLive_iOS/doc/html/Constants/KSYStreamErrorCode.html)
 
 ### 二、监听回调
-监听KSYStreamStateDidChangeNotification，当回调中查询_kit.streamerBase.streamState状态：
-···
+监听KSYStreamStateDidChangeNotification，当回调中查询_kit.streamerBase.streamState状态，当streamState处于KSYStreamStateError时，处理具体的streamErrorCode错误码。
+
+```
 if(_kit.streamerBase.streamState == KSYStreamStateError) {
     [self onStreamError:_kit.streamerBase.streamErrorCode];
 }
-···    
+```
 
 ### 三、处理逻辑
 只需要调用[\[KSYStreamerBase  startStream:\]](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/startStream:)
