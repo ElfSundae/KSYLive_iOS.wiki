@@ -47,7 +47,7 @@ AVCaptureDevice *dev =[ kit getCurrentCameraDevices];
     }
 }
 ```
-* 通过调用AVCaptureDevice的setFocusPointOfInterest方法，可以改变对焦的位置。
+* 通过调用AVCaptureDevice的setFocusPointOfInterest方法(该方法在kit里面)，可以改变对焦的位置。
 ```
 - (BOOL)focusAtPoint:(CGPoint )point error:(NSError *__autoreleasing* )error{
     AVCaptureDevice *dev = _vCapDev.inputCamera;
@@ -79,7 +79,7 @@ AVCaptureDevice *dev =[ kit getCurrentCameraDevices];
     [_kit setPinchZoomFactor:zoomFactor];
 }
 ```
-* 修改采集设备的pinchZoomFactor属性
+* 修改采集设备的pinchZoomFactor属性（该属性在kit里面)
 ```
 @synthesize pinchZoomFactor =_pinchZoomFactor;
 
