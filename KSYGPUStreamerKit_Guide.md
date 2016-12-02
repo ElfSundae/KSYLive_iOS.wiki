@@ -49,10 +49,10 @@ NSURL* _hostURL = [[NSURL alloc] initWithString:rtmpSrv];
 
 ### 3.5 摄像头自动对焦
 ```
-[_kit focusAtPoint:current error:&error]
+[kit focusAtPoint:current error:&error];
 ```
 
 ### 3.6 摄像头焦距缩放
 ```
-[_kit setPinchZoomFactor:zoomFactor];
+[kit setPinchZoomFactor:zoomFactor];
 ```
