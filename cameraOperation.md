@@ -28,53 +28,80 @@ AVCaptureDevice *dev =[ kit getCurrentCameraDevices];
 下面是一些常用的对摄像头操作的方法
 
 ## 设置摄像头的对焦位置 （对焦）
-* 首先通过[一定的方法](#获取用户点击屏幕位置处坐标的示例代码)获得用户在取景画面上点击的位置。
+* 首先获得用户在取景画面上点击的位置。
+```
+-(void)touchesEnded:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{
+    UITouch *touch = [touches anyObject];
+    CGPoint current = [touch locationInView:self.view];
+    _foucsCursor.center = current;
+    _foucsCursor.transform = CGAffineTransformMakeScale(1.5, 1.5);
+    _foucsCursor.alpha=1.0;
+    NSError __autoreleasing *error;
+    bool ret = [_kit focusAtPoint:current error:&error];
+    if (ret){
+        [UIView animateWithDuration:1.0 animations:^{
+            _foucsCursor.transform=CGAffineTransformIdentity;
+        } completion:^(BOOL finished) {
+            _foucsCursor.alpha=0;       
+        }];
+    }
+}
+```
 * 通过调用AVCaptureDevice的setFocusPointOfInterest方法，可以改变对焦的位置。
 ```
-    AVCaptureDevice *dev = _capDev.inputCamera;
+- (BOOL)focusAtPoint:(CGPoint )point error:(NSError *__autoreleasing* )error{
+    AVCaptureDevice *dev = _vCapDev.inputCamera;
     if ([dev isFocusPointOfInterestSupported] && [dev isFocusModeSupported:AVCaptureFocusModeAutoFocus]) {
         if ([dev lockForConfiguration:error]) {
             [dev setFocusPointOfInterest:point];
             [dev setFocusMode:AVCaptureFocusModeAutoFocus];
-            [UIView animateWithDuration:1.0 animations:^{
-                _foucsCursor.transform=CGAffineTransformIdentity;
-            } completion:^(BOOL finished) {
-                _foucsCursor.alpha=0;
-                
-            }];
             [dev unlockForConfiguration];
             return YES;
         }
     }
     return NO;
+}
 ```
 
 ## 设置摄像头的焦距 （缩放）
 模拟系统相机的双指缩放取景画面内容的操作。
-* 添加双指缩放的动作，[示例代码](#添加缩放手势的响应函数)
-* 修改采集设备的videoZoomFactor属性
-
-
-***
-
-### 获取用户点击屏幕位置处坐标的示例代码
+* 添加双指缩放的动作
 ```
- 方法一：
- -(void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{//得到触摸坐标值}
- -(void)touchesEnded:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{//得到触摸坐标值}
-
- 方法二：
- -(void)addTapGestureRecoginzer{
-    UITapGestureRecognizer *tapGestureRecoginzer = [[UITapGestureRecognizer alloc]initWithTarget:self     action:@selector(tapOnScreen:)];
- }
-
- -(void)tapOnScreen:(UITapGestureRecognizer)recognizer{//得到触摸坐标值}
-```
-
-
-### 添加缩放手势的响应函数 
-```
- -(void)addPinchGestureRecognizer{
+-(void)addPinchGestureRecognizer{
     UIPinchGestureRecognizer *pinch = [[UIPinchGestureRecognizer alloc]initWithTarget:self action:@selector(pinchDetected:)];
- }
+}
+
+- (void)pinchDetected:(UIPinchGestureRecognizer *)recognizer{
+    if (recognizer.state == UIGestureRecognizerStateBegan) {
+        _currentPinchZoomFactor = _kit.pinchZoomFactor;
+    }
+    CGFloat zoomFactor = _currentPinchZoomFactor * recognizer.scale;//当前触摸缩放因子*坐标比例
+    [_kit setPinchZoomFactor:zoomFactor];
+}
+```
+* 修改采集设备的pinchZoomFactor属性
+```
+@synthesize pinchZoomFactor =_pinchZoomFactor;
+
+- (CGFloat) pinchZoomFactor {
+    _pinchZoomFactor = _vCapDev.inputCamera.videoZoomFactor;
+    return _pinchZoomFactor;
+}
+
+//设置新的触摸缩放因子
+- (void)setPinchZoomFactor:(CGFloat)zoomFactor{
+    AVCaptureDevice *captureDevice=_vCapDev.inputCamera;
+    NSError *error = nil;
+    [captureDevice lockForConfiguration:&error];
+    if (!error) {
+        CGFloat videoMaxZoomFactor = captureDevice.activeFormat.videoMaxZoomFactor;
+        if (zoomFactor < 1.0f)
+            zoomFactor = 1.0f;
+        if (zoomFactor > videoMaxZoomFactor)
+            zoomFactor = videoMaxZoomFactor;
+        [captureDevice rampToVideoZoomFactor:zoomFactor withRate:1.0];
+        captureDevice.videoZoomFactor = zoomFactor;
+        [captureDevice unlockForConfiguration];
+    }
+}
 ```
