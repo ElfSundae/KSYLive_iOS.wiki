@@ -29,3 +29,4 @@ _kit.streamDimension = CGSizeMake(360,640);
 
 ![Diagram](images/nozoom_720p.jpg)
 
+> 以上美颜由金山美颜提供，欢迎试用！
