@@ -27,7 +27,7 @@ KSYGPUPicInput 和  KSYGPUOutput 能够支持以上3种格式的输入和输出.
     KSYAVFCapture -> picIn[label="NV12"];
     picIn -> GPUFilters;
     GPUFilters ->  picOut;
-    picOut -> streamer[label="BGRA/NV12/I420"];
+    picOut -> streamer[label="BGRA/\\nNV12/I420"];
     GPUFilters -> preview;
   }
 )   
@@ -47,7 +47,7 @@ KSYGPUPicInput 和  KSYGPUOutput 能够支持以上3种格式的输入和输出.
     CPUFilters->picIn[label="BGRA"];
     picIn -> GPUFilters;
     GPUFilters ->  picOut;
-    picOut -> streamer[label="BGRA/NV12/I420"];
+    picOut -> streamer[label="BGRA/\\nNV12/I420"];
     GPUFilters -> preview;
   }
 )   
