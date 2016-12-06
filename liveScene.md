@@ -41,9 +41,9 @@ typedef NS_ENUM(NSUInteger, KSYVideoEncodePerformance) {
 > 只支持KSYVideoCodec_X264 和 KSYVideoCodec_VT264
 
 * **特别说明**
-   * KSYVideoEncodePer_LowPower 对应Video Toolbox H.265 baseline profile编码；
-   * KSYVideoEncodePer_Balance对应Video Toolbox H.265 main profile编码；
-   * KSYVideoEncodePer_HighPerformance对应Video Toolbox H.265 high profile编码；
+   * KSYVideoEncodePer_LowPower 对应Video Toolbox H.264 baseline profile编码；
+   * KSYVideoEncodePer_Balance对应Video Toolbox H.264 main profile编码；
+   * KSYVideoEncodePer_HighPerformance对应Video Toolbox H.264 high profile编码；
 希望提升硬编情况下压缩性能，请使用KSYVideoEncodePer_HighPerformance档
 
 #### 2.2 设置方法
