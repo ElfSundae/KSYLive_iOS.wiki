@@ -21,11 +21,7 @@ KSYGPUPicInput 和  KSYGPUOutput 能够支持以上3种格式的输入和输出.
 ![basic flow](http://g.gravizo.com/svg?digraph G {
     rankdir = LR;
     node [shape="box"];
-    KSYAVFCapture
-    picIn; 
-    picOut[URL="http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUPicOutput.html"];  
-    preview; 
-    streamer;
+    KSYAVFCapture;picIn;picOut;preview;streamer;
     node [shape="Mrecord"];
     GPUFilters;
     KSYAVFCapture -> picIn[label="NV12"];
@@ -34,4 +30,25 @@ KSYGPUPicInput 和  KSYGPUOutput 能够支持以上3种格式的输入和输出.
     picOut -> streamer[label="BGRA/NV12/I420"];
     GPUFilters -> preview;
   }
-)
+)   
+
+其中, 到streamer选择 NV12 的效率高一些
+
+2. 采集后先用CPU的滤镜或贴纸处理, 处理后通过 picIn 输入到GPU, 经过美颜后送入预览,并通过 picOut 送入streamer 编码推流.
+
+![basic flow](http://g.gravizo.com/svg?digraph G {
+    rankdir = LR;
+    node [shape="box"];
+    KSYAVFCapture;picIn;picOut;preview;streamer;
+    CPUFilters[label="滤镜或贴纸"];
+    node [shape="Mrecord"];
+    GPUFilters;
+    KSYAVFCapture -> CPUFilters[label="BGRA"];
+    CPUFilters->picIn[label="BGRA"];
+    picIn -> GPUFilters;
+    GPUFilters ->  picOut;
+    picOut -> streamer[label="BGRA/NV12/I420"];
+    GPUFilters -> preview;
+  }
+)   
+一般CPU上的滤镜和贴纸比较常用的是BGRA.
