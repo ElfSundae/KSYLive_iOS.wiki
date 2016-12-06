@@ -40,9 +40,9 @@ KSYGPUPicInput 和  KSYGPUOutput 能够支持以上3种格式的输入和输出.
     rankdir = LR;
     node [shape="box"];
     KSYAVFCapture;picIn;picOut;preview;streamer;
-    CPUFilters[label="滤镜或贴纸"];
     node [shape="Mrecord"];
     GPUFilters;
+    CPUFilters[label="滤镜或贴纸"];
     KSYAVFCapture -> CPUFilters[label="BGRA"];
     CPUFilters->picIn[label="BGRA"];
     picIn -> GPUFilters;
