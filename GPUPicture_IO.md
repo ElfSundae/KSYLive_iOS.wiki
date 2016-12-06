@@ -1,0 +1,37 @@
+# 图像到GPU的输入输出
+
+为了支持图像的采集和处理, 我们往往会需要在内存和GPU之间传输图像
+
+本SDK提供了 KSYGPUPicInput和KSYGPUOutput两个类来实现这个传输的过程.
+
+直播过程中我们用到图像的像素格式主要有3种
+
+| 像素格式 | iOS OSType |
+|  -----  | ---  |
+| NV12 | kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange | 
+| I420 | kCVPixelFormatType_420YpCbCr8Planar |
+| BGRA | kCVPixelFormatType_32BGRA |
+
+KSYGPUPicInput 和  KSYGPUOutput 能够支持以上3种格式的输入和输出.
+
+下面列举一些可能的传输情况:  KSYGPUPicInput 和  KSYGPUOutput 下文简称 picIn, picOut.
+
+1. 最基本的纯GPU处理的情况:  摄像头采集得到 NV12 的图像, 直接通过 picIn 输入到GPU, 经过美颜后送入预览,并通过 picOut 送入streamer 编码推流.
+
+![basic flow](http://g.gravizo.com/svg?digraph G {
+    rankdir = LR;
+    node [shape="box"];
+    KSYAVFCapture
+    picIn; 
+    picOut[URL="http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUPicOutput.html"];  
+    preview; 
+    streamer;
+    node [shape="Mrecord"];
+    GPUFilters;
+    KSYAVFCapture -> picIn[label="NV12"];
+    picIn -> GPUFilters;
+    GPUFilters ->  picOut;
+    picOut -> streamer[label="BGRA/NV12/I420"];
+    GPUFilters -> preview;
+  }
+)
