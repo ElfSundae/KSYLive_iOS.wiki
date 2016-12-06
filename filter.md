@@ -65,11 +65,11 @@ _filter = nil;
 
 |Filter Name|名称|CPU占用(开启前)|CPU占用(开启后)|GPU占用(开启前)|GPU占用(开启后)|设备温度（开启前）|设备温度（开启10mins后）|
 | :---:| :---:| :---: | :---:| :---:|:---:| :---:|:---:|
-|KSYGPUBeautifyExtFilter|白皙|21.85%|26.2%|20.4%|21.1%|30|32.4|
-|KSYGPUBeautifyFilter|美白|21.85%|27.15%|20.4%|22.1%|30|30.1|
-|KSYGPUDnoiseFilter|无磨皮美白|21.85%|25.7%|20.4%|25.4%|30|32.9|
-|KSYGPUBeautifyPlusFilter|美白加强|21.85%|31.6%|20.4%|21.2%|30|32.7|
-|KSYBeautifyFaceFilter |新美颜|21.85%|25.1%|20.4%|23.7%|30|32.5|
+|KSYGPUBeautifyExtFilter|嫩肤|21.85%|26.2%|20.4%|21.1%|30|32.4|
+|KSYGPUBeautifyFilter|白肤|21.85%|27.15%|20.4%|22.1%|30|30.1|
+|KSYGPUDnoiseFilter|自然|21.85%|25.7%|20.4%|25.4%|30|32.9|
+|KSYGPUBeautifyPlusFilter|柔肤|21.85%|31.6%|20.4%|21.2%|30|32.7|
+|KSYBeautifyFaceFilter |白皙|21.85%|25.1%|20.4%|23.7%|30|32.5|
 
 ## 4. 效果示例
 ### 4.1 近景测试
