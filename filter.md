@@ -13,7 +13,7 @@
 |KSYGPUBeautifyFilter|白肤|美白（强）+磨皮（中）+红润（低）|
 |KSYGPUDnoiseFilter|自然|美白（中）+磨皮（低）+红润（低）|
 |KSYGPUBeautifyPlusFilter|柔肤|美白（中）+磨皮（中）+红润（中）|
-|KSYBeautifyFaceFilter |白皙|美白（中）+磨皮（强）+红润（低）；可调节红润强度|
+|KSYBeautifyFaceFilter |白皙|美白（中）+磨皮（强）+红润（低）|
 
 **美颜视频效果请见：**  
 [![ScreenShot](https://raw.githubusercontent.com/wiki/ksvc/KSYLive_iOS/images/beauty-bilibili.png)](http://www.bilibili.com/video/av7039845/)
