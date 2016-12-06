@@ -5,6 +5,15 @@
 1. 美颜滤镜新增了红润参数（iOS融合版v1.8.1及其以后版本，红润参数启用需要依赖 KSYGPUResource.bundle中的资源）  
 2. 新增特效滤镜KSYBuildInSpecialEffects, 其中包括6种内置特效和自定义特效接口 (iOS融合版v1.8.1及其以后版本，内置特效也需要依赖 KSYGPUResource.bundle)
 
+**美颜效果描述请见：** 
+|Filter Name|名称|效果描述|
+| :---:| :---:| :---: | 
+|KSYGPUBeautifyExtFilter|嫩肤|美白（中）+磨皮（中）+红润（强）|
+|KSYGPUBeautifyFilter|白肤|美白（强）+磨皮（中）+红润（低）|
+|KSYGPUDnoiseFilter|自然|美白（中）+磨皮（低）+红润（低）|
+|KSYGPUBeautifyPlusFilter|柔肤|美白（中）+磨皮（中）+红润（中）|
+|KSYBeautifyFaceFilter |白皙|美白（中）+磨皮（强）+红润（低）；可调节红润强度|
+
 **美颜视频效果请见：**  
 [![ScreenShot](https://raw.githubusercontent.com/wiki/ksvc/KSYLive_iOS/images/beauty-bilibili.png)](http://www.bilibili.com/video/av7039845/)
 
