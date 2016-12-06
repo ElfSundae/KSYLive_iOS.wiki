@@ -32,13 +32,13 @@ KSYGPUPicInput 和  KSYGPUOutput 能够支持以上3种格式的输入和输出.
 )     
 其中, 到streamer选择 NV12 的效率高一些    
 2. 采集后先用CPU的滤镜或贴纸处理, 处理后通过 picIn 输入到GPU, 经过美颜后送入预览,并通过 picOut 送入streamer 编码推流.    
-![basic flow](http://g.gravizo.com/svg?digraph G {
+![preprocess flow](http://g.gravizo.com/svg?digraph G {
     rankdir = LR;
     node [shape="box"];
     KSYAVFCapture;picIn;picOut;preview;streamer;
     node [shape="Mrecord"];
     GPUFilters;
-    CPUFilters[label="滤镜或贴纸"];
+    CPUFilters[label="CPU滤镜或贴纸"];
     KSYAVFCapture -> CPUFilters[label="BGRA"];
     CPUFilters->picIn[label="BGRA"];
     picIn -> GPUFilters;
@@ -47,4 +47,22 @@ KSYGPUPicInput 和  KSYGPUOutput 能够支持以上3种格式的输入和输出.
     GPUFilters -> preview;
   }
 )     
-一般CPU上的滤镜和贴纸比较常用的是BGRA.
+一般CPU上的滤镜和贴纸比较常用的是BGRA.   
+3. 采集图像通过 picIn 输入到GPU, 经过美颜处理后通过 picOut导出, 送入CPU的贴纸等效果,结果通过 picIn送回GPU预览, 同时送入streamer 编码推流.    
+![middle process flow](http://g.gravizo.com/svg?digraph G {
+    rankdir = LR;
+    node [shape="box"];
+    KSYAVFCapture;picIn;picOut;preview;streamer;
+    picBack;
+    node [shape="Mrecord"];
+    GPUFilters;
+    CPUFilters[label="CPU滤镜或贴纸"];
+    KSYAVFCapture ->picIn[label="NV12"];
+    picIn -> GPUFilters;
+    GPUFilters ->  picOut[label="BGRA"];
+    picOut -> CPUFilters[label="BGRA"];
+    CPUFilters->streamer[label="BGRA"];
+    CPUFilters->picBack[label="BGRA"];
+    picBack -> preview;
+  }
+)     
