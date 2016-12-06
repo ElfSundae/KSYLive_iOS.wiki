@@ -6,6 +6,7 @@
 2. 新增特效滤镜KSYBuildInSpecialEffects, 其中包括6种内置特效和自定义特效接口 (iOS融合版v1.8.1及其以后版本，内置特效也需要依赖 KSYGPUResource.bundle)
 
 **美颜效果描述请见：** 
+
 |Filter Name|名称|效果描述|
 | :---:| :---:| :---: | 
 |KSYGPUBeautifyExtFilter|嫩肤|美白（中）+磨皮（中）+红润（强）|
