@@ -22,13 +22,13 @@
   ```
 4.APP将要暂停运行：
     - (void) enterBack:(NSNotification *)not{
-        [_kit.capDev removeAllTargets];
+        [_kit appEnterBackground:NO];
     }
   ```
   ```
 5.APP重新开始运行
     - (void) becameActive:(NSNotification *)not{
-        [_kit setupFilter:self.ksyFilterView.curFilter];
+        [_kit appBecomeActive];
     }
   ```
   ```
