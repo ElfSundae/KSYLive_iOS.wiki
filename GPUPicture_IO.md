@@ -38,7 +38,7 @@ KSYGPUPicInput 和  KSYGPUOutput 能够支持以上3种格式的输入和输出.
     KSYAVFCapture;picIn;picOut;preview;streamer;
     node [shape="Mrecord"];
     GPUFilters;
-    CPUFilters[label="CPU滤镜或贴纸"];
+    CPUFilters[label="CPU滤镜\\n或贴纸"];
     KSYAVFCapture -> CPUFilters[label="BGRA"];
     CPUFilters->picIn[label="BGRA"];
     picIn -> GPUFilters;
@@ -56,10 +56,10 @@ KSYGPUPicInput 和  KSYGPUOutput 能够支持以上3种格式的输入和输出.
     picBack;
     node [shape="Mrecord"];
     GPUFilters;
-    CPUFilters[label="CPU滤镜或贴纸"];
+    CPUFilters[label="CPU滤镜\\n或贴纸"];
     KSYAVFCapture ->picIn[label="NV12"];
     picIn -> GPUFilters;
-    GPUFilters ->  picOut[label="BGRA"];
+    GPUFilters ->  picOut;
     picOut -> CPUFilters[label="BGRA"];
     CPUFilters->streamer[label="BGRA"];
     CPUFilters->picBack[label="BGRA"];
