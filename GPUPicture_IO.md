@@ -16,8 +16,7 @@ KSYGPUPicInput 和  KSYGPUOutput 能够支持以上3种格式的输入和输出.
 
 下面列举一些可能的传输情况:  KSYGPUPicInput 和  KSYGPUOutput 下文简称 picIn, picOut.
 
-1. 最基本的纯GPU处理的情况:  摄像头采集得到 NV12 的图像, 直接通过 picIn 输入到GPU, 经过美颜后送入预览,并通过 picOut 送入streamer 编码推流.
-
+1. 最基本的纯GPU处理的情况:  摄像头采集得到 NV12 的图像, 直接通过 picIn 输入到GPU, 经过美颜后送入预览,并通过 picOut 送入streamer 编码推流.    
 ![basic flow](http://g.gravizo.com/svg?digraph G {
     rankdir = LR;
     node [shape="box"];
@@ -30,12 +29,9 @@ KSYGPUPicInput 和  KSYGPUOutput 能够支持以上3种格式的输入和输出.
     picOut -> streamer[label="BGRA/\\nNV12/I420"];
     GPUFilters -> preview;
   }
-)   
-
-其中, 到streamer选择 NV12 的效率高一些
-
-2. 采集后先用CPU的滤镜或贴纸处理, 处理后通过 picIn 输入到GPU, 经过美颜后送入预览,并通过 picOut 送入streamer 编码推流.
-
+)     
+其中, 到streamer选择 NV12 的效率高一些    
+2. 采集后先用CPU的滤镜或贴纸处理, 处理后通过 picIn 输入到GPU, 经过美颜后送入预览,并通过 picOut 送入streamer 编码推流.    
 ![basic flow](http://g.gravizo.com/svg?digraph G {
     rankdir = LR;
     node [shape="box"];
@@ -50,5 +46,5 @@ KSYGPUPicInput 和  KSYGPUOutput 能够支持以上3种格式的输入和输出.
     picOut -> streamer[label="BGRA/\\nNV12/I420"];
     GPUFilters -> preview;
   }
-)   
+)     
 一般CPU上的滤镜和贴纸比较常用的是BGRA.
