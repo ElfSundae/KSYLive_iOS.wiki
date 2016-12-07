@@ -34,7 +34,7 @@ kit类中, 以上三种属性作用的位置如下图所示:
     {rank=same;streamDimension->vStreamMixer;}
     vPreviewMixer->preview;
     vStreamMixer -> gpuToStr; 
-    gpuToStr->streamer;
+    {rank=same;gpuToStr->streamer;}
  }
 )
 
