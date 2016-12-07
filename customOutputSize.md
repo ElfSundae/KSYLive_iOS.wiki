@@ -25,9 +25,11 @@ kit类中, 以上三种属性作用的位置如下图所示:
     capPreset[label="capPreset \\n 采集分辨率"];
     previewDimension[label="previewDimension \\n 预览分辨率"];
     streamDimension[label="streamDimension \\n 推流分辨率"];
+    cropRatio[label="根据采集和\\n预览分辨率\\n计算裁剪区"];
     vCapDev -> capToGpu;
-    {rank=source;capPreset->vCapDev;}
+    {rank=same;capPreset->vCapDev;}
     capToGpu -> cropfilter;
+    {rank=same:cropRatio->cropfilter;}
     cropfilter -> filter;
     filter -> {vPreviewMixer vStreamMixer};
     {rank=same;previewDimension->vPreviewMixer;}
