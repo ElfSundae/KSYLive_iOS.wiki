@@ -3,12 +3,44 @@
 * 预览分辨率和编码推流分辨率可以不一致，这时候，较高的预览分辨率可以让主播预览时画质更清晰。
 * 预览frame可以任意尺寸，无需全屏预览。
 
-#### 2. 使用说明
+#### 2. 接口说明
+视频分辨率，也就是图像的宽高或者说尺寸，在kit类中存在如下三中类型的分辨率:
+
+* 采集分辨率: 是指摄像头采集到的画面的分辨率, 作为数据的源头决定了, 后续画面质量的上限
+* 预览分辨率: 是指将采集的画面渲染到主播预览视图的分辨率
+* 推流分辨率: 是指送入到视频压缩并发送到服务器上去的视频的分辨率, 也就是其他观众能看到的画面的分辨率
+
+#### API介绍
+详见开源代码：https://github.com/ksvc/KSYLive_iOS/blob/master/source/KSYGPUStreamerKit.h
+
+kit类中, 以上三种属性作用的位置如下图所示:
+![basic flow](http://g.gravizo.com/svg?digraph G {
+    rankdir = LR;
+    node [shape="box"];
+    vCapDev[label="vCapDev\\n采集"];
+    streamer;
+    node [shape="Mrecord"];
+    capToGpu;cropfilter;filter;vPreviewMixer;vStreamMixer;preview;gpuToStr;
+    node [shape="plaintext"];
+    capPreset[label="capPreset \\n 采集分辨率"];
+    previewDimension[label="previewDimension \\n 预览分辨率"];
+    streamDimension[label="streamDimension \\n 推流分辨率"];
+    vCapDev -> capToGpu;
+    {rank=source;capPreset->vCapDev;}
+    capToGpu -> cropfilter;
+    cropfilter -> filter;
+    filter -> {vPreviewMixer vStreamMixer};
+    {rank=same;previewDimension->vPreviewMixer;}
+    {rank=same;streamDimension->vStreamMixer;}
+    vPreviewMixer->preview;
+    vStreamMixer -> gpuToStr; 
+    gpuToStr->streamer;
+ }
+)
+
+#### 3. 使用说明
 设置较高的采集分辨率，该分辨率图像将用于预览。
 kit类的capPreset属性可配置取值，请参考：[Video Input Presets 一览表](https://developer.apple.com/reference/avfoundation/avcapturesession/1669314-video_input_presets)。
-
-* API介绍
-详见开源代码：https://github.com/ksvc/KSYLive_iOS/blob/master/source/KSYGPUStreamerKit.h
 
 ```
 /**
