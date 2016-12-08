@@ -51,7 +51,7 @@
 ## 已知问题
  * [[锁屏crash修复方法|lockScreenCrash]]
  * [[预览画面放大修复方法|previewLarger]]
- * [[部分设备调试crash|ip5crash]]
+ * [[部分设备调试crash|debugCrash]]
 
 ## [在线API文档](http://ksvc.github.io/KSYLive_iOS/doc/html/index.html)
 
