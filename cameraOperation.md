@@ -31,30 +31,54 @@ AVCaptureDevice *dev =[ kit getCurrentCameraDevices];
 * 首先获得用户在取景画面上点击的位置。
 ```
 -(void)touchesEnded:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{
+    bool ret;
     UITouch *touch = [touches anyObject];
     CGPoint current = [touch locationInView:self.view];
+    CGPoint point = [self convertToPointOfInterestFromViewCoordinates:current];//坐标映射
     _foucsCursor.center = current;
     _foucsCursor.transform = CGAffineTransformMakeScale(1.5, 1.5);
     _foucsCursor.alpha=1.0;
-    NSError __autoreleasing *error;
-    bool ret = [_kit focusAtPoint:current error:&error];
+    ret = [_kit exposureAtPoint:point];
+    if (!ret){
+        NSLog(@"Camera set exposure fail");
+    }
+    ret = [_kit focusAtPoint:point];
     if (ret){
         [UIView animateWithDuration:1.0 animations:^{
             _foucsCursor.transform=CGAffineTransformIdentity;
         } completion:^(BOOL finished) {
-            _foucsCursor.alpha=0;       
+            _foucsCursor.alpha=0;
+            
         }];
     }
 }
 ```
 * 通过调用AVCaptureDevice的setFocusPointOfInterest方法(该方法在kit里面)，可以改变对焦的位置。
 ```
-- (BOOL)focusAtPoint:(CGPoint )point error:(NSError *__autoreleasing* )error{
+- (BOOL)focusAtPoint:(CGPoint )point{
     AVCaptureDevice *dev = _vCapDev.inputCamera;
+    NSError *error;
     if ([dev isFocusPointOfInterestSupported] && [dev isFocusModeSupported:AVCaptureFocusModeAutoFocus]) {
-        if ([dev lockForConfiguration:error]) {
+        if ([dev lockForConfiguration:&error]) {
             [dev setFocusPointOfInterest:point];
             [dev setFocusMode:AVCaptureFocusModeAutoFocus];
+            [dev unlockForConfiguration];
+            return YES;
+        }
+    }
+    return NO;
+}
+```
+
+* 通过调用AVCaptureDevice的setExposurePointOfInterest方法(该方法在kit里面)，可以改变曝光的位置。
+```
+- (BOOL)exposureAtPoint:(CGPoint )point{
+    AVCaptureDevice *dev = _vCapDev.inputCamera;
+    NSError *error;
+    if ([dev isExposurePointOfInterestSupported] && [dev isExposureModeSupported:AVCaptureExposureModeAutoExpose]) {
+        if ([dev lockForConfiguration:&error]) {
+            [dev setExposurePointOfInterest:point];  // 曝光点
+            [dev setExposureMode:AVCaptureExposureModeAutoExpose];
             [dev unlockForConfiguration];
             return YES;
         }
