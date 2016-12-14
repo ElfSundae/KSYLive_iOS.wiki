@@ -24,7 +24,7 @@ kit的cameraPosition属性，在开始采集前有效。
    kit.cameraPosition = AVCaptureDevicePositionBack;（前置／后置）
    [kit switchCamera];
 ```
-## 分辨率  [详解](/wiki/customOutputSize)
+## 分辨率  [[详解|customOutputSize]]
 视频分辨率，也就是图像的宽高或者说尺寸，在kit类中存在如下三中类型的分辨率:
 
 * 采集分辨率: 是指摄像头采集到的画面的分辨率, 作为数据的源头决定了, 后续画面质量的上限
