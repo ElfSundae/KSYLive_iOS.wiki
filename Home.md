@@ -20,7 +20,7 @@ KSYStreamer 主要提供了在iOS设备上音视频从采集，处理，压缩�
     rankdir = LR;
     subgraph videoPath {
         node [shape="box"];
-        vCapDev[label="vCapDe\\n采集"];
+        vCapDev[label="vCapDev\\n采集"];
         logoPic[label="GPUImagePicture\\n水印图片"];
         streamer;
         node [shape="Mrecord"];
