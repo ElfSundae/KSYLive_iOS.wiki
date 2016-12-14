@@ -13,8 +13,9 @@
 #### API介绍
 详见开源代码：https://github.com/ksvc/KSYLive_iOS/blob/master/source/KSYGPUStreamerKit.h
 
-kit类中, 以上三种属性作用的位置如下图所示:
+kit类中, 以上三种属性作用的位置如下图所示:    
 ![basic flow](http://g.gravizo.com/svg?digraph G {
+    label="SDK <= 1.9.2"
     rankdir = LR;
     node [shape="box"];
     vCapDev[label="vCapDev\\n采集"];
@@ -35,6 +36,31 @@ kit类中, 以上三种属性作用的位置如下图所示:
     {rank=same;previewDimension->vPreviewMixer;}
     {rank=same;streamDimension->vStreamMixer;}
     vPreviewMixer->preview;
+    vStreamMixer -> gpuToStr; 
+    {rank=same;gpuToStr->streamer;}
+ }
+)   
+
+----------
+![basic flow new](http://g.gravizo.com/svg?digraph G {
+    label="SDK >= 1.9.3"
+    rankdir = LR;
+    node [shape="box"];
+    vCapDev[label="vCapDev\\n采集"];
+    streamer;
+    node [shape="Mrecord"];
+    capToGpu;filter;vPreviewMixer;vStreamMixer;preview;gpuToStr;
+    node [shape="plaintext"];
+    capPreset[label="capPreset \\n 采集分辨率"];
+    previewDimension[label="裁剪+缩放 \\n 预览分辨率"];
+    streamDimension[label="裁剪+缩放 \\n 推流分辨率"];
+    vCapDev -> capToGpu;
+    {rank=same;capPreset->vCapDev;}
+    capToGpu -> filter;
+    {rank=same:previewDimension->capToGpu;}
+    filter -> {vPreviewMixer vStreamMixer};
+    vPreviewMixer->preview;
+    {rank=same;streamDimension->gpuToStr;}
     vStreamMixer -> gpuToStr; 
     {rank=same;gpuToStr->streamer;}
  }
