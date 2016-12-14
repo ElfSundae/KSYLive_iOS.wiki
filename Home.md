@@ -15,7 +15,6 @@ KSYStreamer 主要提供了在iOS设备上音视频从采集，处理，压缩�
 
 ## 系统框图
 一个完整的推流功能的系统框图如下：  
-![Diagram](wiki/images/diagram.png)
 ![Diagram](http://g.gravizo.com/svg?digraph G {
     splines=line;
     rankdir = LR;
