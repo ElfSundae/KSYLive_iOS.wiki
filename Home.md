@@ -16,6 +16,44 @@ KSYStreamer 主要提供了在iOS设备上音视频从采集，处理，压缩�
 ## 系统框图
 一个完整的推流功能的系统框图如下：  
 ![Diagram](wiki/images/diagram.png)
+![Diagram](http://g.gravizo.com/svg?digraph G {
+    splines=line;
+    rankdir = LR;
+    subgraph videoPath {
+        node [shape="box"];
+        vCapDev[label="vCapDe\\n采集"];
+        logoPic[label="GPUImagePicture\\n水印图片"];
+        streamer;
+        node [shape="Mrecord"];
+        capToGpu;filter;vPreviewMixer;vStreamMixer;preview;gpuToStr;
+        vCapDev -> capToGpu[label="采集视频"];
+        capToGpu -> filter;
+        filter -> {vStreamMixer vPreviewMixer};
+        vPreviewMixer->preview;
+        vStreamMixer -> gpuToStr;
+        {rank=same;gpuToStr->streamer;}
+        logoPic -> {vStreamMixer vPreviewMixer};
+        logoPic -> vPreviewMixer[label="本地图片"];
+        {rank=same;logoPic->filter[style=invis];}
+        {rank=same;vPreviewMixer->vStreamMixer[style=invis];}
+    }
+    subgraph audioPath {
+        node [shape="box"];
+        aCapDev[label="aCapDev\\n采集"];
+        KSYBgmPlayer;
+        node [shape="Mrecord"];
+        aMixer;
+        aCapDev -> aMixer[label="采集音频"];
+        KSYBgmPlayer -> aMixer[label="背景音乐"];
+        aMixer->streamer[headport=s];
+    }
+    node [shape="plaintext"];
+    pathLabel [label="视频通道\\n\\n音频通道"];
+    pathLabel -> streamer[style="dashed", arrowhead="none", headport=w ];
+    {rank=same;vCapDev->pathLabel->aCapDev->KSYBgmPlayer[style=invis]; }
+    {rank=same;aMixer; vStreamMixer; }
+}
+)
 
 其中，KSYGPUStreamerKit类为提供的组装好的帮助类，内部实现了各个组件的创建和链接，但是仍然可以获取到内部的各个组件进行控制。
 以下先列出各个类的简单说明，详细介绍请参考API引用手册。
