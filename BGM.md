@@ -56,6 +56,9 @@ _kit.bgmPlayer.bgmFinishBlock = ^{
 ```
 @property (nonatomic, assign) double bgmVolume;
 ```
+注意: 此音量为本地播放的音量, 比如主播听到的音量.
+
+要调整推流后观众端听到的音量,请调整audiomixer的音量.
 
 # FAQ
 * 调用bgm时,传入错误string(比如歌曲地址不存在),返回值是YES;
