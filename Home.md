@@ -20,22 +20,34 @@ KSYStreamer 主要提供了在iOS设备上音视频从采集，处理，压缩�
 其中，KSYGPUStreamerKit类为提供的组装好的帮助类，内部实现了各个组件的创建和链接，但是仍然可以获取到内部的各个组件进行控制。
 以下先列出各个类的简单说明，详细介绍请参考API引用手册。
 * 数据源
-  * KSYGPUCamera: 封装了对摄像头的操作，能够将采集到的原始视频图像数据回调给用户
-  * KSYAUAudioCapture: 提供纯音频采集的操作，能够将采集到的原始音或者经过混响处理后的数据回调给用户
-  * KSYBgmPlayer: 提供了对背景音乐播放的操作，并将被播放的音频数据通过回调送出来
-  * KSYMoviePlayer: 金山云的播放器, 可以播放本地的视频文件, 将声音和图像跟采集的进行混合
-  * KSYGPUYUVInput: 起衔接作用,将YUV格式的图像数据上传到GPU中
+  * [KSYAVFCapture][1]: 封装了对摄像头的操作，能够将采集到的原始视频图像数据回调给用户
+  * [KSYAUAudioCapture][2]: 提供纯音频采集的操作，能够将采集到的原始音或者经过混响处理后的数据回调给用户
+  * [KSYBgmPlayer][3]: 简单的背景音乐播放器,将背景音乐的音频数据通过回调送出来, 插着耳机也能将背景音乐送到观众端
+  * [KSYMoviePlayer][4]: 金山云的播放器, 可以播放本地或在线音视频文件, 将声音和图像跟采集到的进行混合
+  * [KSYGPUPicInput][5]: 起衔接作用,将BGRA/NV12/I420格式的图像数据上传到GPU中, 支持裁剪和缩放
   * GPUImagePicture: 读取本地图像,上传GPU的类
 * 数据处理
-  * KSYGPUXXXFilter: 为一组接口类，提供不同的美颜处理效果
+  * [KSYGPUXXXFilter][6]: 为金山云内置的一组滤镜，提供不同的美颜和特效处理
   * GPUImageFilter: 为第三方库GPUImage提供的滤镜，可根据需要选择，多个滤镜可以串联使用
 * 数据混合叠加
-  * KSYGPUPicMixer: 提供图像混合功能, 主要用于将不同的图层叠加成一幅图像
-  * KSYAudioMixer: 提供混音功能，主要用于将不同来源的音频混合成一路，通过回调将混合后的音频送出
-  * KSYGPUPicOutput:为适配GPUImage到推流的类，负责将GPU上的图像送入KSYStreamerBase进行压缩和推流 
-* **KSYStreamerBase**: 为基础推流类，封装了压缩和RTMP推流的功能，将送入的图像和音频压缩好之后
+  * [KSYGPUPicMixer][7]: 提供图像混合功能, 主要用于将不同的图层叠加成一幅图像, 可用于添加水印图片,文字等
+  * [KSYAudioMixer][8]: 提供混音功能，主要用于将不同来源的音频混合成一路，通过回调将混合后的音频送出
+  * [KSYGPUPicOutput][9]:为适配GPUImage到推流的类，负责将GPU上的图像导出到内存中, 支持BGRA/NV12/I420等常见格式, 支持裁剪和缩放
+* **[KSYStreamerBase][10]**: 为基础推流类，封装了压缩和RTMP推流的功能，将送入的图像和音频压缩好之后,完成推流
 * GPUImageView:  第三方库GPUImage提供的预览视图
-* **KSYGPUStreamerKit**: 作为简易接口，封装了以上各个组件的创建和连接工作，屏蔽了组合的细节，但是稍微牺牲了一些灵活性。
+* **[KSYGPUStreamerKit][11]**: 作为简易接口，封装了以上各个组件的创建和连接工作，屏蔽了组合的细节，但是稍微牺牲了一些灵活性。
+
+[1]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYAVFCapture.html
+[2]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYAUAudioCapture.html
+[3]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYBgmPlayer.html
+[4]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYMoviePlayer.html
+[5]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUPicInput.html
+[6]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUXXXFilter.html
+[7]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUPicMixer.html
+[8]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYAudioMixer.html
+[9]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUPicOutput.html
+[10]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html
+[11]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUStreamerKit.html
 
 ## 简易接口使用流程说明
 KSYGPUStreamerKit 能够满足一般直播应用场景的需求，主要的使用过程如下：   
