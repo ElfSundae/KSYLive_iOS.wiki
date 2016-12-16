@@ -40,9 +40,9 @@ KSYStreamer 主要提供了在iOS设备上音视频从采集，处理，压缩�
 [1]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYAVFCapture.html
 [2]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYAUAudioCapture.html
 [3]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYBgmPlayer.html
-[4]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYMoviePlayer.html
+[4]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYMoviePlayerController.html
 [5]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUPicInput.html
-[6]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUXXXFilter.html
+[6]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUBeautifyFilter.html
 [7]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUPicMixer.html
 [8]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYAudioMixer.html
 [9]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUPicOutput.html
