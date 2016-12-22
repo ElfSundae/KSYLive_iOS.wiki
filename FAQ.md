@@ -27,3 +27,9 @@
 包含进去了，还有模拟器的内容 ，最后生成APP的时候，还有一个链接的环节, 把真正用的内容放到app里去
 时，模拟器之类的内容都被去掉了，所以集成到APP的增量只有几兆。
 </pre>
+
+**7. 为什么我推流过程中，iPhone会自动锁屏？**
+<pre>
+请在开始预览前配置idleTimerDisabled为YES，在推出推流后设置为NO：
+[UIApplication sharedApplication].idleTimerDisabled=YES;
+</pre>
