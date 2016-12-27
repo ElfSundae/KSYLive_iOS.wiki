@@ -2,6 +2,7 @@
 
 ## 推流环节说明
 * [[kit类使用说明|KSYGPUStreamerKit_Guide]]
+* [[预设等级相关参数|LevelParams]]
 * [[配置采集相关参数|captureParams]]
 * [[配置推流相关参数|streamerParams]]
 * [[启停采集和消息通知|cameraStat]]
