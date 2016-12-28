@@ -29,6 +29,7 @@ KSYGPUStreamerKit * kit = [[KSYGPUStreamerKit alloc] initWithDefaultCfg];
 ```
 [kit startPreview:self.view];
 ```
+传入的视图作为预览视图的容器, 预览视图会填满self.view并置于底部.
 
 ### 3.2 启动推流
 ```
