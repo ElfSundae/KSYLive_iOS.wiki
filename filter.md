@@ -2,11 +2,11 @@
 美颜是指对主播图片进行美白、磨皮、红润等效果，目前SDK内置了6种美颜，部分美白磨皮效果都是默认的，不能进行动态修改。  
 
 需要注意的是：  
-1. 美颜滤镜新增了红润参数（iOS融合版v1.8.1及其以后版本，红润参数启用需要依赖 KSYGPUResource.bundle中的资源）
+1.美颜滤镜新增了红润参数（iOS融合版v1.8.1及其以后版本，红润参数启用需要依赖 KSYGPUResource.bundle中的资源）
  
-2. 新增特效滤镜KSYBuildInSpecialEffects, 其中包括6种内置特效和自定义特效接口 (iOS融合版v1.8.1及其以后版本，内置特效也需要依赖 KSYGPUResource.bundle)
+2.新增特效滤镜KSYBuildInSpecialEffects, 其中包括6种内置特效和自定义特效接口 (iOS融合版v1.8.1及其以后版本，内置特效也需要依赖 KSYGPUResource.bundle)
 
-3. 新增美颜KSYBeautifyProFilter，iOS融合版v1.9.3及其以后版本提供支持，本次主要针对之前美颜存在肤色不自然、偏色等问题，以及针对我们的使用场景，对美颜进行了优化。
+3.新增美颜KSYBeautifyProFilter，iOS融合版v1.9.3及其以后版本提供支持，本次主要针对之前美颜存在肤色不自然、偏色等问题，以及针对我们的使用场景，对美颜进行了优化。
 
 
 **美颜效果描述请见：** 
