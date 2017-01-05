@@ -1,7 +1,8 @@
 ### 常见问题
-**0. 常见的问题,推荐到github的issue中搜索答案
+** 0. 常见的问题,推荐到github的issue中搜索答案 **
    * [进行中的问题](https://github.com/ksvc/KSYLive_iOS/issues?q=is%3Aopen+is%3Aissue)
    * [已解决的问题](https://github.com/ksvc/KSYLive_iOS/issues?q=is%3Aissue+is%3Aclosed) 
+
 **1. SDK是否需要鉴权？**
 <pre>
 不需要鉴权。
