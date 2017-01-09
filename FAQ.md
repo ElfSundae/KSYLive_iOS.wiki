@@ -37,3 +37,11 @@
 请在开始预览前配置idleTimerDisabled为YES，在推出推流后设置为NO：
 [UIApplication sharedApplication].idleTimerDisabled=YES;
 </pre>
+
+**8. 直接运行demo就会内存泄露，请问SDK是否存在严重的内存泄露问题**
+<pre>
+部分xcode版本上，直接运行demo，会看到整个APP运行过程中内存持续增长，能增长到200MB多。
+出现该情况时，请在xcode中选中KSYLiveDemo，编辑scheme。
+在Scheme编辑页面，选中Run->Options->Queue Debugging，将Enable backtrace recording的勾去除掉。
+此时重新运行demo，会发现内存不再持续增长。如果仍然出现，请将SDK版本、设备型号信息通过issue方式告知我们。
+</pre>
