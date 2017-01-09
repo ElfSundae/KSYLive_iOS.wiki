@@ -39,6 +39,8 @@
 </pre>
 
 **8. 直接运行demo就会内存泄露，请问SDK是否存在严重的内存泄露问题**
+
+请参考[xcode-shows-memory-leak-but-instruments-does-not](http://stackoverflow.com/questions/33087439/xcode-shows-memory-leak-but-instruments-does-not)
 <pre>
 部分xcode版本上，直接运行demo，会看到整个APP运行过程中内存持续增长，能增长到200MB多。
 出现该情况时，请在xcode中选中KSYLiveDemo，编辑scheme。
