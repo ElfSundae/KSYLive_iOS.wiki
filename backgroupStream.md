@@ -16,9 +16,7 @@
 [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(enterBg:) name:UIApplicationDidEnterBackgroundNotification object:nil];
 - (void)enterBg:(NSNotification *)not{  //app will resigned
     // 进入后台时, 将预览从图像混合器中脱离, 避免后台OpenGL渲染崩溃
-    [_kit.vPreviewMixer removeAllTargets];
-    [_kit.vStreamMixer removeAllTargets];
-    [_kit.aCapDev stopCapture];
+    [_kit.streamKit.aCapDev stopCapture];
 }
 ```
 2.监听进入前台事件
@@ -26,7 +24,6 @@
 [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(becameActive:) name:UIApplicationDidBecomeActiveNotification object:nil];
 - (void)becameActive:(NSNotification *)not{  //app will resigned
     // 回到前台, 重新连接预览
-    [_kit setupFilter:self.ksyFilterView.curFilter];
-    [_kit.aCapDev startCapture];
+    [_kit.streamKit.aCapDev startCapture];
 }
 ```
