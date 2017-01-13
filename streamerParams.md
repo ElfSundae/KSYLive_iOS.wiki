@@ -26,6 +26,7 @@ demo中请参见setStreamCfg方法
 | KSYVideoCodec_X264 | h264 软件编码器 |  CPU占用率高一些，但设备兼容性强，视频质量高一些 |
 | KSYVideoCodec_VT264 | iOS VT264硬件编码器 | CPU占用率低一些，部分设备不支持 |
 | KSYVideoCodec_AUTO | 由SDK自动选择 | 优先选择VT264，当不可用时，自动改为使用软件编码器 |
+| KSYVideoCodec_QY265 | h265 软件编码器 |  CPU占用率高一些，但设备兼容性强，视频质量高一些 |
 
 ```
 默认参数：
