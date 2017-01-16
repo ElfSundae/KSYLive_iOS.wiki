@@ -49,8 +49,8 @@
 </pre>
 
 **9. 以下两个属性设置有区别吗?
+```
 self.KSYKit.videoFPS = 15;
 self.KSYKit.streamerBase.videoFPS = 15;
-
-
+````
 第一个是外层的, 同时对采集和推流生效; 第二个是只对推流生效的;建议用第一个
