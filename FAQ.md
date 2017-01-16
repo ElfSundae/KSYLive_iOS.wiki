@@ -48,7 +48,8 @@
 此时重新运行demo，会发现内存不再持续增长。如果仍然出现，请将SDK版本、设备型号信息通过issue方式告知我们。
 </pre>
 
-** 9. 以下两个属性设置有区别吗?
+**9. 以下两个属性设置有区别吗?**
+
 ```
 self.KSYKit.videoFPS = 15;
 self.KSYKit.streamerBase.videoFPS = 15;
