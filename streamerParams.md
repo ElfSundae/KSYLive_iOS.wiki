@@ -40,7 +40,7 @@ _kit.streamerBase.videoCodec = KSYVideoCodec_X264;
 | -------- | -------- | --- |
 | KSYAudioCodec_AAC_HE | faac音频软件编码器 |  CPU占用率高一些，但设备兼容性强，视频质量高一些 |
 | KSYAudioCodec_AAC | faac音频软件编码器 | CPU占用率低高一些，但设备兼容性强，视频质量高一些 |
-| KSYAudioCodec_AT_AAC | iOS自带audiotoolbox音频编码器 | CPU占用率低一些，音频码率设置在48kbps及以上，否则会有吱吱声 |
+| KSYAudioCodec_AT_AAC | iOS自带audiotoolbox音频编码器 | **CPU占用率低一些，音频码率设置在48kbps及以上，否则会有吱吱声** |
 
 ```
 默认参数：
