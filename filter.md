@@ -4,7 +4,25 @@
 需要注意的是：  
 1.美颜滤镜新增了红润参数（iOS融合版v1.8.1及其以后版本，红润参数启用需要依赖 KSYGPUResource.bundle中的资源）
  
-2.新增特效滤镜KSYBuildInSpecialEffects, 其中包括6种内置特效和自定义特效接口 (iOS融合版v1.8.1及其以后版本，内置特效也需要依赖 KSYGPUResource.bundle)
+2.新增特效滤镜KSYBuildInSpecialEffects, 其中包括6种内置特效和自定义特效接口 (iOS融合版v1.8.1及其以后版本，内置特效也需要依赖 KSYGPUResource.bundle)，内置特效采用setSpecialEffectsId来进行设置
+```
+//初始化并指定 1~6 的index来创建对应效果
+KSYBuildInSpecialEffects * sf = [[KSYBuildInSpecialEffects alloc] initWithIdx:1];
+
+//指定 1~6 的index来创建对应效果
+[sf setSpecialEffectsIdx: effectIdx];
+```
+
+**内置特效描述请见：** 
+
+| effectIdx |名称及效果|
+| :---:| :---:| 
+|1|小清新|
+|2|靓丽|
+|3|甜美可人|
+|4|怀旧|
+|5 |蓝调|
+|6|老照片|
 
 3.新增美颜KSYBeautifyProFilter，iOS融合版v1.9.3及其以后版本提供支持，本次主要针对之前美颜存在肤色不自然、偏色等问题，以及针对我们的使用场景，对美颜进行了优化。
 
