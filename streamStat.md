@@ -48,8 +48,9 @@
                                                     name:KSYStreamStateDidChangeNotification
                                                   object:nil];
 ```
-##错误状态 ([KSYStreamErrorCode](http://ksvc.github.io/KSYLive_iOS/doc/html/Constants/KSYStreamErrorCode.html))
-通过查询
+##错误状态
+请通过[KSYStreamErrorCode](http://ksvc.github.io/KSYLive_iOS/doc/html/Constants/KSYStreamErrorCode.html) 查询定义。
+代码通过以下属性获取推流errorCode:
 ```
 _kit.streamerBase.streamErrorCode
 ```
