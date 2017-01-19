@@ -55,6 +55,7 @@
 _kit.streamerBase.streamErrorCode
 ```
 
+错误码详细说明请见wiki: [errorCode](https://github.com/ksvc/KSYLive_iOS/wiki/errorCode)
 
 ## 错误处理和重连
 请见 [错误处理中的，自动重连实现](retryConnect)
