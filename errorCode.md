@@ -37,7 +37,7 @@ _kit.streamerBase.streamErrorCode
 
 ### 2.5 KSYStreamErrorCode_ENCODE_FRAMES_FAILED
 当前视频帧编码失败，会进行该通知。
-建议：推流方无需做任何处理，改错误是内部错误。编码工作仍然会继续下去。
+建议：推流方无需做任何处理，该错误是内部错误。编码工作仍然会继续下去。
 
 ### 
 
