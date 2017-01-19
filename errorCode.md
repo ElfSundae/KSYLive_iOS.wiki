@@ -1,6 +1,10 @@
 # 错误码说明
 ## 错误码获取
 
+```
+_kit.streamerBase.streamErrorCode
+```
+
 ## 错误码定义
 * 请通过[api速查查询KSYStreamErrorCode](http://ksvc.github.io/KSYLive_iOS/doc/html/Constants/KSYStreamErrorCode.html)
 
