@@ -7,6 +7,7 @@
 * [[配置推流相关参数|streamerParams]]
 * [[启停采集和消息通知|cameraStat]]
 * [[启停推流和消息通知|streamStat]]
+* [[错误码说明|errorCode]]
 * [[重新连接|retryConnect]]
 * [[声音相关|audiosession]]
 * [[音轨混合(混音)|mixer]]
