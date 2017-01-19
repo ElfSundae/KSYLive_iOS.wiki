@@ -1,9 +1,46 @@
 # 错误码说明
-## 错误码获取
+## 1. 错误码获取
 
 ```
 _kit.streamerBase.streamErrorCode
 ```
+## 2. 错误码出现场景说明
+### 2,1 重连
+详细重连请见wiki: [retryConnect](https://github.com/ksvc/KSYLive_iOS/wiki/retryConnect)
+需要考虑的重连错误码：
+* KSYStreamErrorCode_CONNECT_BREAK，网络连接断开(服务器关闭或者网络切换失败)
+* KSYStreamErrorCode_AV_SYNC_ERROR，音视频同步失败
+* KSYStreamErrorCode_CODEC_OPEN_FAILED
+
+### 2.2 KSYStreamErrorCode_DNS_Parse_failed
+出现DNS解析错误，大致有以下几种场景：
+
+1. 手机没有连接网络(3G/4G/WiFi)
+1. 当前连接的WiFi没有网络权限
+1. 设置的url没有成功解析出ip，此时有可能domain错误，或者dns解析异常
+
+建议：主播调整网络环境后重新发起推流。
+
+### 2.3 KSYStreamErrorCode_Connect_Server_failed
+
+1. 提供的url，域名解析成功(避免了KSYStreamErrorCode_DNS_Parse_failed)。.
+2. 与对应的ip连接失败，比如对方1935端口关闭。
+
+建议：确认填写的url是否正确。或者主播网络是否封禁了1935端口。
+
+### 2.4 KSYStreamErrorCode_CONNECT_FAILED 
+1. 提供的url，域名解析成功，避免了KSYStreamErrorCode_DNS_Parse_failed。.
+2. 与对应的ip连接成功，避免了KSYStreamErrorCode_CONNECT_FAILED 
+3. 填入的url不是rtmp协议，或者对端服务不支持rtmp协议
+
+建议：出现在联调阶段，请确保url下发正确。
+
+### 2.5 KSYStreamErrorCode_ENCODE_FRAMES_FAILED
+当前视频帧编码失败，会进行该通知。
+建议：推流方无需做任何处理，改错误是内部错误。编码工作仍然会继续下去。
+
+### 
+
 
 ## 错误码定义
 * 请通过[api速查查询KSYStreamErrorCode](http://ksvc.github.io/KSYLive_iOS/doc/html/Constants/KSYStreamErrorCode.html)
