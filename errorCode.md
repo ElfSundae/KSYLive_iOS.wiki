@@ -59,14 +59,14 @@ _kit.streamerBase.streamErrorCode
 | KSYStreamErrorCode_RTMP_ForbiddenByBlacklist|9|rtmp 被黑名单拒绝(KSY 自定义)|
 | KSYStreamErrorCode_RTMP_InternalError|10|rtmp 内部错误(KSY 自定义)|
 |KSYStreamErrorCode_RTMP_URLExpired|11|rtmp URL 地址已过期(KSY 自定义)|
-| KSYStreamErrorCode_RTMP_SignatureDoesNotMatch|12|rtmp URL 地址签名错误(KSY 自定义)|
+| KSYStreamErrorCode_<br>RTMP_SignatureDoesNotMatch|12|rtmp URL 地址签名错误(KSY 自定义)|
 | KSYStreamErrorCode_RTMP_InvalidAccessKeyId|13|rtmp URL 中AccessKeyId非法(KSY 自定义)|
 | KSYStreamErrorCode_RTMP_BadParams|14|rtmp URL 中参数错误(KSY 自定义)|
 | KSYStreamErrorCode_RTMP_ForbiddenByRegion|15|rtmp URL 中的推流不在发布点内（KSY 自定义）|
 | KSYStreamErrorCode_FRAMES_THRESHOLD|16|SDK 因为鉴权失败停止推流|
 | KSYStreamErrorCode_NO_INPUT_SAMPLE|17|没有输入的数据，无法开始推流|
 | KSYStreamErrorCode_DNS_Parse_failed|18| 对于URL中的域名解析失败|
-| KSYStreamErrorCode_Connect_Server_failed|19|对于URL对应的服务器连接失败(无法建立TCP连接)|
+| KSYStreamErrorCode_<br>Connect_Server_failed|19|对于URL对应的服务器连接失败(无法建立TCP连接)|
 | KSYStreamErrorCode_RTMP_Publish_failed|20| 跟RTMP服务器完成握手后,向{appname}/{streamname} 推流失败|
 |KSYStreamErrorCode_AV_SYNC_ERROR| 21|音视频同步失败 (输入的音频和视频的时间戳的差值超过5s)|
 |KSYStreamErrorCode_INVALID_ADDRESS| 22|非法地址(地址为空或url中的协议或本地文件的后缀SDK不支持, 请检查)|
