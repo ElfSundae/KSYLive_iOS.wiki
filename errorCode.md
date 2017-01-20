@@ -23,10 +23,13 @@ _kit.streamerBase.streamErrorCode
 
 ### 2.3 KSYStreamErrorCode_Connect_Server_failed
 
-1. 提供的url，域名解析成功(避免了KSYStreamErrorCode_DNS_Parse_failed)。.
+1. 提供的url，域名解析成功(避免了KSYStreamErrorCode_DNS_Parse_failed)。
 2. 与对应的ip连接失败，比如对方1935端口关闭。
 
-建议：确认填写的url是否正确。或者主播网络是否封禁了1935端口。
+建议：
+1. 确认填写的url是否正确.
+2. 主播网络是否封禁了1935端口.
+3. RTMP服务提供方（源站）无法访问.
 
 ### 2.4 KSYStreamErrorCode_CONNECT_FAILED 
 1. 提供的url，域名解析成功，避免了KSYStreamErrorCode_DNS_Parse_failed。.
