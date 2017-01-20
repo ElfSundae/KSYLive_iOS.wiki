@@ -54,6 +54,10 @@
 ```
 _kit.streamerBase.streamErrorCode
 ```
+通过[getKSYStreamErrorCodeName](https://github.com/ksvc/KSYLive_iOS/blob/master/prebuilt/include/KSYStreamer/KSYStreamerBase.h)可以查询到错误码对应的字符串描述
+```
+- (NSString*) getKSYStreamErrorCodeName:(KSYStreamErrorCode)code;
+```
 
 错误码详细说明请见wiki: [errorCode](https://github.com/ksvc/KSYLive_iOS/wiki/errorCode)
 
