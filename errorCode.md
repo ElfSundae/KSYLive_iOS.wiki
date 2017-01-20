@@ -1,9 +1,14 @@
 # 错误码说明
 ## 1. 错误码获取
-
+代码通过以下属性获取推流errorCode:
 ```
 _kit.streamerBase.streamErrorCode
 ```
+通过[getKSYStreamErrorCodeName](https://github.com/ksvc/KSYLive_iOS/blob/master/prebuilt/include/KSYStreamer/KSYStreamerBase.h)可以查询到错误码对应的字符串描述
+```
+- (NSString*) getKSYStreamErrorCodeName:(KSYStreamErrorCode)code;
+```
+
 ## 2. 错误码出现场景说明
 ### 2,1 重连
 详细重连请见wiki: [retryConnect](https://github.com/ksvc/KSYLive_iOS/wiki/retryConnect)
