@@ -9,4 +9,4 @@
 ![ExecutableFileRow](images/execFileRow.png)
 
 ## 解决方法2
-升级到1.9.5 (coming soon)
+升级到v1.9.5及以上版本
