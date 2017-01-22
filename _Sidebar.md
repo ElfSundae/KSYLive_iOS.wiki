@@ -39,7 +39,7 @@
 * [[短视频录制|shortVideoRecord]]
 * [[横屏推流| horizontaStream]]
 * [[带宽估计模式|bwEstimateMode]]
-* [[网络状况探测](https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/nettracker)]
+* [网络状况探测](https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/nettracker)
 
 ## 第三方功能
 * [脸萌--FaceUnitySDK动态贴纸](https://github.com/ksvc/KSYDiversityLive_iOS/tree/master/FaceUnitySDK)
