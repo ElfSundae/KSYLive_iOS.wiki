@@ -15,7 +15,7 @@ iPhone4s上预览效果如下所示，左右出现黑边：
 #### 1. 问题分析
 * 摄像头输出分辨率
 
-当前摄像头输出分辨率是640x480，宽高比为6:4。
+当前摄像头输出分辨率是640x480，宽高比为12:9。
 * 预览分辨率
 
 当前设置的预览分辨率是640x360，宽高比为16:9。
@@ -61,7 +61,7 @@ _kit.preview.fillMode = kGPUImageFillModePreserveAspectRatio;
 ![540x360](images/ip4s/ip4spreview-540x360.png)
 
 此时预览填充方式仍用默认值kGPUImageFillModePreserveAspectRatio。
-该过程中不会再出现两次裁剪，预览画面将不会出现放大的效果。
+该过程中预览前会进行小幅度裁剪，预览画面将不会出现较强比例放大的效果。
 
 #### 4. 结论
 * 方法一
@@ -70,5 +70,5 @@ _kit.preview.fillMode = kGPUImageFillModePreserveAspectRatio;
 
 * 方法二
 
-如果所有预览分辨率都固定为16:9，建议更改预览填充比例方式为kGPUImageFillModePreserveAspectRatioAndFill。
+如果所有预览分辨率都固定为16:9，建议更改预览填充比例方式为kGPUImageFillModePreserveAspectRatioAndFill，仍然会避免黑边。推荐使用方法一。
 
