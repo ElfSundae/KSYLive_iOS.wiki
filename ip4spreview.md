@@ -64,6 +64,11 @@ _kit.preview.fillMode = kGPUImageFillModePreserveAspectRatio;
 该过程中不会再出现两次裁剪，预览画面将不会出现放大的效果。
 
 #### 4. 结论
+* 方法一
 
-建议预览分辨率和推流分辨率，都保持和屏幕宽高比一致，可以避免主播预览黑边问题。
+建议预览分辨率和推流分辨率，都根据屏幕宽高比来计算。从而保证两者宽高比比例一致，可以避免主播预览黑边问题。
+
+* 方法二
+
+如果所有预览分辨率都固定为16:9，建议更改预览填充比例方式为kGPUImageFillModePreserveAspectRatioAndFill。
 
