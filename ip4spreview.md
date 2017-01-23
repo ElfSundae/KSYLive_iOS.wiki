@@ -36,7 +36,7 @@ iPhone4s屏幕分辨率960x640，宽高比为6:4。
    - kGPUImageFillModePreserveAspectRatio, 保持宽高比填充，会出现黑边情况(如果背景色是黑色的话)
    - kGPUImageFillModePreserveAspectRatioAndFill，保持宽高比，通过裁剪保持全view填充
 
-当前默认使用kGPUImageFillModePreserveAspectRatio，此时预览分辨率和屏幕分辨率不一致，保持宽高比后一定会出现拉伸。
+当前默认使用kGPUImageFillModePreserveAspectRatio，此时预览分辨率和屏幕分辨率不一致，保持宽高比后一定会出现黑边。
 
 #### 2. 预览填充的改进
 在预览时，更改填充方式：
