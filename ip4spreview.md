@@ -9,7 +9,9 @@ _kit.streamDimension = CGSizeMake(640, 360);
 ```
 
 iPhone4s上预览效果如下所示，左右出现黑边：
+
 ![640x360](images/ip4s/ip4spreview-640x360.png)
+
 #### 1. 问题分析
 * 摄像头输出分辨率
 
@@ -42,6 +44,7 @@ iPhone4s屏幕分辨率960x640，宽高比为6:4。
     _kit.preview.fillMode = kGPUImageFillModePreserveAspectRatioAndFill;
 ```
 效果如下，不再有黑边：
+
 ![640x360fill](images/ip4s/ip4spreview-640x360fill.png)
 
 此时，摄像头的输出画面经过了预览分辨率、预览填充两次裁剪，导致预览画面大于实际摄像头预览画面。
@@ -56,6 +59,7 @@ _kit.preview.fillMode = kGPUImageFillModePreserveAspectRatio;
 根据当前iPhone4s屏幕宽高比6:4的比例关系，更改预览分辨率为540-360，效果如下：
 
 ![540x360](images/ip4s/ip4spreview-640x360.png)
+
 此时预览填充方式仍用默认值kGPUImageFillModePreserveAspectRatio。
 该过程中不会再出现两次裁剪，预览画面将不会出现放大的效果。
 
