@@ -58,7 +58,7 @@ _kit.preview.fillMode = kGPUImageFillModePreserveAspectRatio;
 ```
 根据当前iPhone4s屏幕宽高比6:4的比例关系，更改预览分辨率为540-360，效果如下：
 
-![540x360](images/ip4s/ip4spreview-640x360.png)
+![540x360](images/ip4s/ip4spreview-540x360.png)
 
 此时预览填充方式仍用默认值kGPUImageFillModePreserveAspectRatio。
 该过程中不会再出现两次裁剪，预览画面将不会出现放大的效果。
