@@ -57,6 +57,7 @@
  * [[部分设备调试crash|debugCrash]]
  * [[预览很卡|stalePreview]]
  * [[ipa打包错误|ipaError001]]
+ * [[iPhone4s预览黑边|ip4spreview]]
 
 ## [在线API文档](http://ksvc.github.io/KSYLive_iOS/doc/html/index.html)
 
