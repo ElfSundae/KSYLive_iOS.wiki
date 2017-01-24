@@ -129,7 +129,7 @@ AVCaptureDevice *dev =[ kit getCurrentCameraDevices];
     }
 }
 ```
-## 设置摄像头的白平衡
+## 设置摄像头的白平衡模式
 通过setWhiteBalanceMode:设置摄像头的白平衡模式
 * 需要使用isWhiteBalanceModeSupported:方法判断摄像头是否支持该白平衡模式
 ```
