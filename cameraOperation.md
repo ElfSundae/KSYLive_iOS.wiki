@@ -129,3 +129,24 @@ AVCaptureDevice *dev =[ kit getCurrentCameraDevices];
     }
 }
 ```
+## 设置摄像头的白平衡
+通过setWhiteBalanceMode:设置摄像头的白平衡模式
+```
+- (BOOL)setDeviceBalanceMode:(AVCaptureWhiteBalanceMode)mode{
+    AVCaptureDevice *device = [_kit getCurrentCameraDevices];
+    
+    if ([device isExposurePointOfInterestSupported] && [device isExposureModeSupported:AVCaptureExposureModeAutoExpose]){
+        if ([device isWhiteBalanceModeSupported:mode]){
+            NSError *error;
+            if ([device lockForConfiguration:&error]) {
+                [device setWhiteBalanceMode:mode];
+                [device unlockForConfiguration];
+                return YES;
+            }
+        }else{
+            NSLog(@"not support current mode");
+        }
+    }
+    return NO;
+}
+```
