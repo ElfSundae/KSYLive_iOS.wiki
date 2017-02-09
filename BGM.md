@@ -1,8 +1,8 @@
 # 一、介绍
   提供本地音乐播放的功能。
-# 二、基本步骤
-## 2.1 kit类接口说明
-* kit类提供
+# 二、bgmPlayer基本步骤
+## 2.1 Kit类接口说明
+* Kit类提供
 ```
 @property (nonatomic, readonly) KSYBgmPlayer*   bgmPlayer;
 ```
@@ -62,10 +62,61 @@ _kit.bgmPlayer.bgmFinishBlock = ^{
 ```
 [_kit.audioMixer setMixVolume:_bgmVolS.value of:_kit.bgmTrack];
 ```
-
-# FAQ
+## 2.5 FAQ
 * 调用bgm时,传入错误string(比如歌曲地址不存在),返回值是YES;
 答：背景音乐启动的API改成异步启动的了。所以除非特别严重的错误, 开始函数返回的都是YES。要判断歌曲是否播放成功, 可以通过响应事件回调来实现。  
 
 > 文件不存在会转为 KSYBgmPlayerStateError 状态   
 > 播放成功会转为 KSYBgmPlayerStateStarting -> KSYBgmPlayerStatePlaying
+
+# 三、ksyPlayer基本步骤
+## 3.1 bgmKit类接口说明
+* bgmKit类提供
+```
+@property (nonatomic, strong) KSYMoviePlayerController *ksyBgmPlayer;
+```
+* 用户自定义本地音乐URL
+```
+NSString *testMp3 = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/test.mp3"];
+```
+* 开始播放音乐，可以提供单曲循环模式
+```
+[_bgmKit startPlayBgm:testMp3];
+```
+* 暂停音乐
+```
+[_bgmKit.ksyBgmPlayer pause];
+```
+* 暂停恢复
+```
+[_bgmKit.ksyBgmPlayer play];
+```
+* 停止音乐
+```
+[_bgmKit stopPlayBgm];
+```
+## 3.2 状态监控
+* 通过监听MPMoviePlayerPlaybackStateDidChangeNotification事件
+```
+[[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(onKsyBgmPlayerStateChange:)
+                                                 name:MPMoviePlayerPlaybackStateDidChangeNotification
+                                               object:nil];
+```
+* 当前播放状态
+```
+(void) onKsyBgmPlayerStateChange:(NSNotification *)notification {
+    NSLog(@"bgmStates:%@", [_bgmKit getCurBgmStateName]);
+}
+```
+## 3.3 播放进度
+* 取值从0.0~1.0;
+```
+@property (nonatomic, readonly) float bgmProcess;
+```
+## 3.4 音量
+
+* 取值从0.0~1.0;
+```
+ [_bgmKit.ksyBgmPlayer setVolume:vol rigthVolume:vol];
+```
