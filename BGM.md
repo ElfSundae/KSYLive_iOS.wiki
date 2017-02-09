@@ -79,7 +79,7 @@ _kit.bgmPlayer.bgmFinishBlock = ^{
 ```
 NSString *testMp3 = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/test.mp3"];
 ```
-* 开始播放音乐，可以提供单曲循环模式
+* 开始播放音乐
 ```
 [_bgmKit startPlayBgm:testMp3];
 ```
