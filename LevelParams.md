@@ -3,18 +3,18 @@
 
 | Profile | capPre | preDim | strDim | FPS | videoCodec | videoBitrate (kbps) | audioCodec | audiokBPS (kbps) | bwEstimateMode |
 | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | --- |
+| 360p_auto | AVCaptureSessionPreset640x480 | 640x360 | 640x360 | 15 | KSYVideoCodec_AUTO | 512 | KSYAudioCodec_AT_AAC | 48 | KSYBWEstMode_Default |
 | 360p_1 | AVCaptureSessionPreset640x480 | 640x360 | 640x360 | 15 | KSYVideoCodec_AUTO | 512 | KSYAudioCodec_AT_AAC | 48 | KSYBWEstMode_Default |
 | 360p_2 | AVCaptureSessionPresetiFrame960x540 | 960x540 | 640x360 | 15 | KSYVideoCodec_AUTO | 512 | KSYAudioCodec_AT_AAC | 48 | KSYBWEstMode_Default |
 | 360p_3 | AVCaptureSessionPreset1280x720 | 1280x720 | 640x360 | 20 | KSYVideoCodec_AUTO | 768 | KSYAudioCodec_AT_AAC | 48 | KSYBWEstMode_Default |
-| 360p_auto | AVCaptureSessionPreset640x480 | 640x360 | 640x360 | 15 | KSYVideoCodec_AUTO | 512 | KSYAudioCodec_AT_AAC | 48 | KSYBWEstMode_Default |
+| 540p_auto | AVCaptureSessionPresetiFrame960x540 | 960x540 | 960x540 | 15 | KSYVideoCodec_AUTO | 768 | KSYAudioCodec_AT_AAC | 64 | KSYBWEstMode_Default |
 | 540p_1 | AVCaptureSessionPresetiFrame960x540 | 960x540 | 960x540 | 15 | KSYVideoCodec_AUTO | 768 | KSYAudioCodec_AT_AAC | 64 | KSYBWEstMode_Default |
 | 540p_2 | AVCaptureSessionPreset1280x720 | 1280x720 | 960x540 | 15 | KSYVideoCodec_AUTO | 768 | KSYAudioCodec_AT_AAC | 64 | KSYBWEstMode_Default |
 | 540p_3 | AVCaptureSessionPreset1280x720 | 1280x720 | 960x540 | 20 | KSYVideoCodec_AUTO | 1024 | KSYAudioCodec_AT_AAC | 64 | KSYBWEstMode_Default |
-| 540p_auto | AVCaptureSessionPresetiFrame960x540 | 960x540 | 960x540 | 15 | KSYVideoCodec_AUTO | 768 | KSYAudioCodec_AT_AAC | 64 | KSYBWEstMode_Default |
+| 720p_auto | AVCaptureSessionPreset1280x720 | 1280x720 | 1280x720 | 15 | KSYVideoCodec_AUTO | 1024 | KSYAudioCodec_AT_AAC | 128 | KSYBWEstMode_Default |
 | 720p_1 | AVCaptureSessionPreset1280x720 | 1280x720 | 1280x720 | 15 | KSYVideoCodec_AUTO | 1024 | KSYAudioCodec_AT_AAC | 128 | KSYBWEstMode_Default |
 | 720p_2 | AVCaptureSessionPreset1280x720 | 1280x720 | 1280x720 | 20 | KSYVideoCodec_AUTO | 1280 | KSYAudioCodec_AT_AAC | 128 | KSYBWEstMode_Default |
 | 720p_3 | AVCaptureSessionPreset1280x720 | 1280x720 | 1280x720 | 24 | KSYVideoCodec_AUTO | 1536 | KSYAudioCodec_AT_AAC | 128 | KSYBWEstMode_Default |
-| 720p_auto | AVCaptureSessionPreset1280x720 | 1280x720 | 1280x720 | 15 | KSYVideoCodec_AUTO | 1024 | KSYAudioCodec_AT_AAC | 128 | KSYBWEstMode_Default |
 
 Profile(KSYStreamerProfile) 预设等级
 
@@ -59,4 +59,3 @@ bwEstimateMode 带宽估计模式
 
 # 说明
 预设等级配置是12种默认配置，用户如有进一步需求，可切换到自定义配置进行更加精细配置。
-
