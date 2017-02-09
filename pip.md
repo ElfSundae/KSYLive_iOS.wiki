@@ -12,23 +12,23 @@
 NSString *testjpg = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/c.jpg"];
 NSURL* bgUrl = [NSURL fileURLWithPath:testjpg];
 ```
-* 开启画中画功能，最后参数为主播图像的显示位置，注意此时背景视频并没有播放
+* 开启画中画
 ```
-[_kit startPipWithPlayerUrl:videoUrl bgPic:bgUrl capRect:CGRectMake(0.6, 0.6, 0.3, 0.3)];
-```
-* 播放背景视频
-```
-[_kit.player play];
+[_pipKit startPipWithPlayerUrl:videoUrl bgPic:bgUrl];
 ```
 * 暂停背景视频
 ```
-[_kit.player pause];
+[_pipKit.player pause];
+```
+* 恢复背景视频
+```
+[_pipKit.player play];
 ```
 * 停止背景视频
 ```
-[_kit.player stop];
+[_pipKit.player stop];
 ```
 * 停止画中画
 ```
-[_kit stopPip];
+[_pipKit stopPip];
 ```
