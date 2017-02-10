@@ -58,6 +58,7 @@
  * [[预览很卡|stalePreview]]
  * [[ipa打包错误|ipaError001]]
  * [[iPhone4s预览黑边|ip4spreview]]
+ * [[hls直播频繁卡顿|https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/hlsStalledd]]
 
 ## [在线API文档](http://ksvc.github.io/KSYLive_iOS/doc/html/index.html)
 
