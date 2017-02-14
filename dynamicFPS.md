@@ -34,6 +34,9 @@ _kit.streamerBase.videoMaxFPS = 25;
 
 ### 三、说明
 
-* 该功能从v2.0.0后提供  
+* 该功能从v2.0.0后提供 
+* 该功能只在硬编时生效，软编无效 
 * 使用该功能必须打开网络自适应模式，即streamerBase的[bwEstimateMode](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/bwEstimateMode)属性不为[KSYBWEstMode_Disable](http://ksvc.github.io/KSYLive_iOS/doc/html/Constants/KSYBWEstimateMode.html)
-* 该功能只在硬编时生效，软编无效
+* videoMinFPS和videoMaxFPS的参数值，应结合实际情况来设定，建议：
+  - 在运动场景下，建议videoMinFPS/videoMaxFPS可以设置偏高些，以保证画面的流畅性
+  - 在静止场景下，建议videoMinFPS/videoMaxFPS可以设置偏低些，以保证画面质量，提供更清晰的细节
