@@ -39,6 +39,7 @@
 * [[短视频录制|shortVideoRecord]]
 * [[横屏推流| horizontaStream]]
 * [[带宽估计模式|bwEstimateMode]]
+* [[动态帧率|dynamicFPS]]
 * [网络状况探测](https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/nettracker)
 
 ## 第三方功能
