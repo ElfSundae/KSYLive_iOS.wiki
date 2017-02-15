@@ -61,6 +61,8 @@
  * [[iPhone4s预览黑边|ip4spreview]]
  * [[hls直播频繁卡顿|https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/hlsStalledd]]
 
+## [DEBUG信息说明](debugInfo)
+
 ## [在线API文档](http://ksvc.github.io/KSYLive_iOS/doc/html/index.html)
 
 ## [[FAQ|FAQ]]
