@@ -1,2 +1,33 @@
-###
-相关debug信息说明
+## 推流端调试信息
+
+### 1. 获取版本号
+
+* 使用KSYGPUStreamerKit类集成时可直接调用[getKSYVersion](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUStreamerKit.html#//api/name/getKSYVersion)方法获取当前版本信息
+
+```
+[_kit getKSYVersion]
+```
+
+* 自定义集成时可调用KSYStreamerBase类的[getKSYVersion](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/getKSYVersion)方法获取当前版本信息
+
+```
+[_streamerBase getKSYVersion];
+```
+
+### 2. 推流参数相关（用户设置）
+
+### 3. 推流状态相关
+
+#### （1）当前推流状态
+
+* 获取当前的推流状态[streamState](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/streamState)
+
+```
+_kit.streamerBase.streamState
+```
+
+* 获取当前推流状态对应的字符串[getCurStreamStateName](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/getCurStreamStateName)
+
+```
+[_kit.streamerBase getCurStreamStateName]
+```
