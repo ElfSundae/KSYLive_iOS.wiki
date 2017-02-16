@@ -67,3 +67,27 @@ _kit.streamerBase.encodeAKbps
 ```
 _kit.streamerBase.encodingFPS
 ```
+
+#### （5）本次推流编码的视频总帧数
+
+通过KSYStreamerBase类的[encodedFrames](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/encodedFrames)可获取本次推流编码的视频总帧数
+
+```
+_kit.streamerBase.encodedFrames
+```
+
+#### （6）本次推流的丢帧数量
+
+通过KSYStreamerBase类的[droppedVideoFrames](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/droppedVideoFrames)可获取本次推流编码后，由于网络发送阻塞导致丢弃的帧数
+
+```
+_kit.streamerBase.droppedVideoFrames
+```
+
+#### （7）本次推流发送的流量大小
+
+通过KSYStreamerBase类的[uploadedKByte](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/uploadedKByte)可获取本次推流发送的流量大小
+
+```
+_kit.streamerBase.uploadedKByte
+```
