@@ -30,16 +30,40 @@ _kit.streamerBase.rtmpHostIP
 
 ### 3. 推流状态相关
 
-#### （1）获取当前推流状态
+#### （1）当前推流状态
 
-* 获取当前的推流状态[streamState](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/streamState)
+* 通过KSYStreamerBase类的[streamState](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/streamState)可查询当前推流状态
 
 ```
 _kit.streamerBase.streamState
 ```
 
-* 获取当前推流状态对应的字符串[getCurStreamStateName](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/getCurStreamStateName)
+* 通过KSYStreamerBase类的[getCurStreamStateName](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/getCurStreamStateName)可获取字符串形式表示的推流状态
 
 ```
 [_kit.streamerBase getCurStreamStateName]
+```
+
+#### （2）当前编码的视频码率大小
+
+通过KSYStreamerBase类的[encodeVKbps](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/encodeVKbps)可获取当前编码的视频码率大小
+
+```
+_kit.streamerBase.encodeVKbps
+```
+
+#### （3）当前编码的音频码率大小
+
+通过KSYStreamerBase类的[encodeAKbps](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/encodeAKbps)可获取当前编码的音频码率大小
+
+```
+_kit.streamerBase.encodeAKbps
+```
+
+#### （4）当前编码的平均视频帧率
+
+通过KSYStreamerBase类的[encodingFPS](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/encodingFPS)可获取当前编码的平均视频帧率
+
+```
+_kit.streamerBase.encodingFPS
 ```
