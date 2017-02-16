@@ -38,7 +38,7 @@ _kit.captureState
 
 #### （1）获取当前推流的事件ID
 
-通过KSYStreamerBase类的[streamID](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/streamID)可获取当前推流的事件ID
+通过KSYStreamerBase类的[streamID](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/streamID)可获取当前推流的事件ID，用于全流程追踪流信息。
 
 ```
 _kit.streamerBase.streamID
@@ -46,8 +46,7 @@ _kit.streamerBase.streamID
 
 #### （2）获取当前推流的rtmp服务器的主机IP
 
-通过KSYStreamerBase类的[rtmpHostIP](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/rtmpHostIP)可获取当前推流服务器的主机IP
-
+通过KSYStreamerBase类的[rtmpHostIP](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/rtmpHostIP)可获取当前推流服务器的主机IP，用于定位连接节点，排查网络问题。
 ```
 _kit.streamerBase.rtmpHostIP
 ```
@@ -68,7 +67,7 @@ _kit.streamerBase.streamState
 
 #### （4）当前编码的视频码率大小
 
-通过KSYStreamerBase类的[encodeVKbps](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/encodeVKbps)可获取当前编码的视频码率大小
+通过KSYStreamerBase类的[encodeVKbps](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/encodeVKbps)可获取当前编码的视频码率大小，每一秒钟更新一次，更新的是一秒观察区间的编码视频码率。该值并不是真实的视频发送码率（存在丢帧）。
 
 ```
 _kit.streamerBase.encodeVKbps
@@ -76,7 +75,7 @@ _kit.streamerBase.encodeVKbps
 
 #### （5）当前编码的音频码率大小
 
-通过KSYStreamerBase类的[encodeAKbps](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/encodeAKbps)可获取当前编码的音频码率大小
+通过KSYStreamerBase类的[encodeAKbps](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/encodeAKbps)可获取当前编码的音频码率大小，每一秒钟更新一次，更新的是一秒观察区间的编码音频码率。
 
 ```
 _kit.streamerBase.encodeAKbps
@@ -84,7 +83,7 @@ _kit.streamerBase.encodeAKbps
 
 #### （6）当前编码的平均视频帧率
 
-通过KSYStreamerBase类的[encodingFPS](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/encodingFPS)可获取当前编码的平均视频帧率
+通过KSYStreamerBase类的[encodingFPS](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/encodingFPS)可获取当前编码的平均视频帧率，每一秒钟更新一次，更新的是一秒观察区间的视频帧率
 
 ```
 _kit.streamerBase.encodingFPS
@@ -92,7 +91,7 @@ _kit.streamerBase.encodingFPS
 
 #### （7）本次推流编码的视频总帧数
 
-通过KSYStreamerBase类的[encodedFrames](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/encodedFrames)可获取本次推流编码的视频总帧数
+通过KSYStreamerBase类的[encodedFrames](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/encodedFrames)可获取本次推流编码的视频总帧数，用于计算一定观察区间的视频编码帧率（观察区间需要自己计算）
 
 ```
 _kit.streamerBase.encodedFrames
@@ -100,7 +99,7 @@ _kit.streamerBase.encodedFrames
 
 #### （8）本次推流的丢帧数量
 
-通过KSYStreamerBase类的[droppedVideoFrames](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/droppedVideoFrames)可获取本次推流编码后，由于网络发送阻塞导致丢弃的帧数
+通过KSYStreamerBase类的[droppedVideoFrames](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/droppedVideoFrames)可获取本次推流编码后，由于网络发送阻塞导致丢弃的帧数,配合encodedFrames可以计算丢帧率
 
 ```
 _kit.streamerBase.droppedVideoFrames
@@ -109,7 +108,7 @@ _kit.streamerBase.droppedVideoFrames
 #### （9）本次推流发送的流量大小
 
 通过KSYStreamerBase类的[uploadedKByte](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/uploadedKByte)可获取本次推流发送的流量大小
-
+，用于计算一定观察区间的发送码率(音视频)（观察区间需要自己计算）
 ```
 _kit.streamerBase.uploadedKByte
 ```
