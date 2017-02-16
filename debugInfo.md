@@ -26,6 +26,14 @@ _kit.captureState
 [_kit.streamerBase getCurCaptureStateName]
 ```
 
+#### （2）当前采集帧率
+
+* 通过KSYGPUStreamerKit类的[videoFPS](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUStreamerKit.html#//api/name/videoFPS)可获取当前采集帧率
+
+```
+[_kit.streamerBase getCurCaptureStateName]
+```
+
 ### 3. 推流状态相关
 
 #### （1）获取当前推流的事件ID
