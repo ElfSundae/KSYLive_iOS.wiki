@@ -60,6 +60,7 @@
  * [[ipa打包错误|ipaError001]]
  * [[iPhone4s预览黑边|ip4spreview]]
  * [[hls直播频繁卡顿|https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/hlsStalledd]]
+ * [[背景音重复录制|bgmDuplicated]]
 
 ## [DEBUG信息说明](debugInfo)
 
