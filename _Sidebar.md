@@ -57,7 +57,7 @@
  * [[预览画面放大修复方法|previewLarger]]
  * [[部分设备调试crash|debugCrash]]
  * [[预览很卡|stalePreview]]
- * [[ipa打包错误|ipaError001]]
+ * [[APPStore申请指导|ipaError001]]
  * [[iPhone4s预览黑边|ip4spreview]]
  * [[hls直播频繁卡顿|https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/hlsStalledd]]
  * [[背景音重复录制|bgmDuplicated]]
