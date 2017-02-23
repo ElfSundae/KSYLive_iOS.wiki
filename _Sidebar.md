@@ -53,11 +53,11 @@
 * [[卡顿率的改善|fluencyImprove]]
 
 ## 已知问题
+ * [[APPStore申请指导|appStoreGuide]]
  * [[锁屏crash修复方法|lockScreenCrash]]
  * [[预览画面放大修复方法|previewLarger]]
  * [[部分设备调试crash|debugCrash]]
  * [[预览很卡|stalePreview]]
- * [[APPStore申请指导|appStoreGuide]]
  * [[iPhone4s预览黑边|ip4spreview]]
  * [[hls直播频繁卡顿|https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/hlsStalledd]]
  * [[背景音重复录制|bgmDuplicated]]
