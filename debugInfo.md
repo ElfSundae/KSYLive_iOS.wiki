@@ -149,26 +149,46 @@ _kit.streamerBase.uploadedKByte
 KSYStreamerQosInfo *info = _kit.streamerBase.qosInfo;
 ```
 
-#### (1) 缓冲时长
-当前缓冲了多少音频时长(单位为毫秒)
-* info.audioBufferTimeLength
+#### (1) 缓冲区待发送数据的Size(单位为Bytes)
+* 缓冲区中待发送的音频数据Size
+```
+info->audioBufferDataSize
+```
 
-当前缓冲了多少视频时长(单位为毫秒)
-* info.videoBufferTimeLength
+* 缓冲区中待发送的视频数据Size
+```
+info->videoBufferDataSize
+```
 
-#### (2) 缓冲size
-当前缓冲了多少音频数据(单位为bytes)
-* info.audioTotalDataSize
+#### (2) 缓冲区待发送数据的时长(单位为毫秒)
+* 缓冲区待发送的音频数据时长
+```
+info->audioBufferTimeLength
+```
 
-当前缓冲了多少视频数据(单位为bytes)
-* info.videoBufferByteLength
+* 缓冲区待发送的视频数据时长
+```
+info->videoBufferTimeLength
+```
 
-#### (3) 下载数据size
-从开播到现在，总共下载了多少音频数据(单位为bytes)
-* info.audioTotalDataSize
+#### (3) 缓冲区待发送数据的包个数
+* 缓冲区待发送的音频包个数
+```
+info->audioBufferPackets
+```
 
-从开播到现在，总共下载了多少音频数据(单位为bytes)
-* info.videoTotalDataSize
+* 缓冲区待发送的视频包个数
+```
+info->videoBufferPackets
+```
 
-从开播到现在，总共下载了多少数据(单位为bytes),包括音频、视频。
-* info.totalDataSize
+#### (4) 推送总数据Size(单位为Bytes)
+*从开始推流到现在，总共推送的音频数据Size
+```
+info->audioTotalDataSize
+```
+
+*从开始推流到现在，总共推送的视频数据Size
+```
+info->videoTotalDataSize
+```
