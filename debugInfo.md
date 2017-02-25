@@ -139,3 +139,36 @@ _kit.streamerBase.uploadedKByte
     }
 }
 ```
+
+### 3.11 获取QOS信息
+
+>备注：从v2.0.1版本开始支持该属性
+
+通过KSYStreamerBase类的qosInfo可获取当前缓冲区信息，其中的具体含义可以查看KSYStreamerQosInfo
+```
+KSYStreamerQosInfo *info = _kit.streamerBase.qosInfo;
+```
+
+#### (1) 缓冲时长
+当前缓冲了多少音频时长(单位为毫秒)
+* info.audioBufferTimeLength
+
+当前缓冲了多少视频时长(单位为毫秒)
+* info.videoBufferTimeLength
+
+#### (2) 缓冲size
+当前缓冲了多少音频数据(单位为bytes)
+* info.audioTotalDataSize
+
+当前缓冲了多少视频数据(单位为bytes)
+* info.videoBufferByteLength
+
+#### (3) 下载数据size
+从开播到现在，总共下载了多少音频数据(单位为bytes)
+* info.audioTotalDataSize
+
+从开播到现在，总共下载了多少音频数据(单位为bytes)
+* info.videoTotalDataSize
+
+从开播到现在，总共下载了多少数据(单位为bytes),包括音频、视频。
+* info.totalDataSize
