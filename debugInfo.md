@@ -183,12 +183,12 @@ info->videoBufferPackets
 ```
 
 #### (4) 推送总数据Size(单位为Bytes)
-*从开始推流到现在，总共推送的音频数据Size
+* 从开始推流到现在，总共推送的音频数据Size
 ```
 info->audioTotalDataSize
 ```
 
-*从开始推流到现在，总共推送的视频数据Size
+* 从开始推流到现在，总共推送的视频数据Size
 ```
 info->videoTotalDataSize
 ```
