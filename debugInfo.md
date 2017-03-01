@@ -144,7 +144,8 @@ _kit.streamerBase.uploadedKByte
 
 >备注：从v2.0.1版本开始支持该属性
 
-通过KSYStreamerBase类的qosInfo可获取当前缓冲区信息，其中的具体含义可以查看KSYStreamerQosInfo
+通过KSYStreamerBase类的[qosInfo](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/qosInfo)可获取当前缓冲区状态信息。
+
 ```
 KSYStreamerQosInfo *info = _kit.streamerBase.qosInfo;
 ```
