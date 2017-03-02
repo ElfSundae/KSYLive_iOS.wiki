@@ -41,4 +41,9 @@ self.KSYKit.streamerBase.videoFPS = 15; // 只对推流生效的;建议用第一
 1. pod中以下两个subpod有什么区别呢? <pre>
 libksygpulive/libksygpulive     // 视频编码格式只支持264
 libksygpulive/libksygpulive_265 // 视频编码格式既支持264编码也支持265编码
+二者只能选取其中的一个, 同时添加会导致符号冲突
+</pre>
+1. 以下两个pod地址有什么区别呢? <pre>
+pod 'libksygpulive/libksygpulive'  # 从cocoapod官方库Trunk获取spec, 从github下载sdk
+pod 'libksygpulive_ks3/libksygpulive'  # 从cocoapod官方库Trunk获取spec, 从金山云存储 ks3 下载sdk (国内速度较快)
 </pre>
