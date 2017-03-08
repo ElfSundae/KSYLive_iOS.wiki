@@ -1,5 +1,5 @@
 # 预设等级相关参数
-与预设等级相关的参数，需要在kit类中，通过setStreamerProfile来设置，该函数通过不同的等级来配置相关参数，目前提供了12种配置。
+与预设等级相关的参数，需要在kit类中，通过setStreamerProfile来设置，该函数通过不同的等级来自动配置相关参数，目前提供了12种配置。
 
 | Profile | capPre | preDim | strDim | FPS | videoCodec | videoBitrate (kbps) | audioCodec | audiokBPS (kbps) | bwEstimateMode |
 | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | --- |
@@ -43,6 +43,8 @@ videoCodec 视频编码器
 videoBitrate(videoMaxBitrate) 视频编码最高码率
 
 - 每秒编码输出的视频数据的bit数
+- videoInitBitrate = videoMaxBitrate*6/10 视频编码初始码率
+- videoMinBitrate = 0 视频编码最低码率
 
 audioCodec 音频编码器
 
@@ -55,6 +57,12 @@ audiokBPS 音频编码码率
 bwEstimateMode 带宽估计模式
 
 - 推流时网络的状况自动调整视频的码率
+
+# 通过kit类配置参数
+开放的接口是KSYStreamerProfile，只需要在kit类配置这个参数即可，默认值是KSYStreamerProfile_360p_1。
+```
+   @property (nonatomic, assign)   KSYStreamerProfile streamerProfile;
+```
 
 
 # 说明
