@@ -38,7 +38,7 @@ dyld: Library not loaded: @rpath/...
 
 > 因为framework包括了armv7/arm64/i386/x86_64 四个体系结构。
 
-#### 优缺点
+#### 3.1 优缺点
 * 静态库体积更小，直播SDK对ipa的影响只有5.7M（含GPUImage和Bugly）
 * 静态库iOS版本要求更低，只需要iOS 7.0。
 * 动态库能解决ffmpeg冲突问题。
@@ -46,7 +46,7 @@ dyld: Library not loaded: @rpath/...
   * GPUImage.framework
   * libstdc++.6.tbd
 
-#### 动态库提交app store
+#### 3.2 动态库提交app store
 为了能够顺利提交app至app store, 需要移除动态库中的x86_64和i386平台，具体操作如下:
 
 进入framework/dynamic/libksygpulive.framework目录，执行命令：
@@ -61,7 +61,7 @@ dyld: Library not loaded: @rpath/...
 
 该脚本位于releaseFramework文件夹下面, 使用它可以自行编译出需要的framework文件; 执行该脚本后，会在项目下生成framework文件夹(与releaseFramework平级);不同的编译类型，生成的framework会位于不同的子文件夹(static/dynamic)中
 
-#### 用法
+#### 4.1 用法
 ```
 ./release-libKSYLive.sh name format [dy]
 
@@ -80,8 +80,14 @@ dy:
  可选项，如果不存在该参数，则编译静态的framework；如果存在该参数，则编译动态的framework
 ```
 
-#### 举例
+#### 4.2 举例
 ```
 ./release-libKSYLive.sh libksygpulive 265 dy
 ```
 则在项目的framework/dynamic文件夹下生成libksygpulive.framework，它含有推流和播放功能，且支持265推流。
+
+### 5 iOS 7.0 版本上使用
+如果app的Deployment Target是7.0，需要使用动态库时需要把Deployment Target升级到8.0。如果仍然需要维持APP的最低iOS版本7.0，需要做一些额外工作：
+
+1. 使用Weakly Linked
+1. 使用objc_getClass来找到对应的Class后进行调用
