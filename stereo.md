@@ -31,13 +31,14 @@ KSYAudioMixer.bStereo = YES
 
 使用[测试序列](http://fpzeng.com/vod/flv/sdk/cv.mp3)，都使用64Kb的音频输出码率。
 
-当开启立体声时
+当开启立体声混音时：
 
 * AAC HE V2 效果：[ksvc_hev2_64kb_stereo] [ksvc_hev2_64kb_stereo]
 * AAC HE 效果：[ksvc_he_64kb_stereo] [ksvc_he_64kb_stereo]
 * AT AAC 效果：[ksvc_atlc_64kb_stereo][ksvc_atlc_64kb_stereo] 
 
 可以看出，都出现了立体声，但是KSYAudioCodec_AT_AAC破声很严重。
+
 使用单声道推流，AT AAC 效果：[ksvc_atlc_64kb_mono][ksvc_atlc_64kb_mono] 。可以看出虽然没有立体声，但是声音很流畅。
 
 ### 4. 观众侧的工作
