@@ -16,6 +16,7 @@
 * [[接口变动历史|apiAdjust]]
 
 ## 特色功能说明
+* [[立体声推流|stereo]]
 * [[摄像头相关操作|cameraOperation]]
 * [[背景音乐播放|BGM]]
 * [[水印|logomark]]
