@@ -32,7 +32,7 @@ KSYAudioMixer.bStereo = YES
 | KSYAudioCodec_AAC | faac音频软件编码器 | N/A|
 | KSYAudioCodec_AT_AAC | iOS自带audiotoolbox音频编码器 | * [ksvc_atlc_64kb_stereo]* [ksvc_atlc_64kb_mono] |
 
-使用[测试序列](http://fpzeng.com/vod/flv/sdk/cv.mp3)，都使用64Kb的音频输出码率。
+使用[测试序列][cv.mp3]，都使用64Kb的音频输出码率。
 
 当开启立体声混音时：
 
@@ -53,7 +53,7 @@ KSYAudioMixer.bStereo = YES
 * 使用单声道推流时，不建议使用KSYAudioCodec_AAC_HE_V2
 * 使用低码率音频推流时，请勿使用KSYAudioCodec_AT_AAC
 
-
+[cv.mp3]: http://fpzeng.com/vod/flv/sdk/stereo/cv.mp3
 [ksvc_hev2_64kb_stereo]: http://fpzeng.com/vod/flv/sdk/stereo/ksvc_hev2_64kb_stereo.flv
 [ksvc_he_64kb_stereo]: http://fpzeng.com/vod/flv/sdk/stereo/ksvc_he_64kb_stereo.flv
 [ksvc_atlc_64kb_stereo]: http://fpzeng.com/vod/flv/sdk/stereo/ksvc_atlc_64kb_stereo.flv
