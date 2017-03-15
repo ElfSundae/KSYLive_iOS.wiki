@@ -27,7 +27,7 @@ KSYAudioMixer.bStereo = YES
 
 | 音频编码器配置 | 编码器名称 | 测试序列|
 | -------- | -------- | -------- | 
-|KSYAudioCodec_AAC_HE_V2| AAC HE V2音频软件编码器| [ksvc_hev2_64kb_stereo] [ksvc_hev2_64kb_stereo]|
+|KSYAudioCodec_AAC_HE_V2| AAC HE V2音频软件编码器| [ksvc_hev2_64kb_stereo][ksvc_hev2_64kb_stereo] |d
 | KSYAudioCodec_AAC_HE | faac音频软件编码器 | [ksvc_he_64kb_stereo][ksvc_he_64kb_stereo]|
 | KSYAudioCodec_AAC | faac音频软件编码器 | N/A|
 | KSYAudioCodec_AT_AAC | iOS自带audiotoolbox音频编码器 | * [ksvc_atlc_64kb_stereo][ksvc_atlc_64kb_stereo] * [ksvc_atlc_64kb_mono][ksvc_atlc_64kb_mono] |
@@ -54,7 +54,7 @@ KSYAudioMixer.bStereo = YES
 * 使用低码率音频推流时，请勿使用KSYAudioCodec_AT_AAC
 
 
-[ksvc_hev2_64kb_stereo]: http://fpzeng.com/vod/flv/sdk/ksvc_hev2_64kb_stereo.flv
-[ksvc_he_64kb_stereo]: http://fpzeng.com/vod/flv/sdk/ksvc_he_64kb_stereo.flv
-[ksvc_atlc_64kb_stereo]: http://fpzeng.com/vod/flv/sdk/ksvc_atlc_64kb_stereo.flv
-[ksvc_atlc_64kb_mono]:http://fpzeng.com/vod/flv/sdk/ksvc_atlc_64kb_mono.flv
+[ksvc_hev2_64kb_stereo]: http://fpzeng.com/vod/flv/sdk/stereo/ksvc_hev2_64kb_stereo.flv
+[ksvc_he_64kb_stereo]: http://fpzeng.com/vod/flv/sdk/stereo/ksvc_he_64kb_stereo.flv
+[ksvc_atlc_64kb_stereo]: http://fpzeng.com/vod/flv/sdk/stereo/ksvc_atlc_64kb_stereo.flv
+[ksvc_atlc_64kb_mono]:http://fpzeng.com/vod/flv/sdk/stereo/ksvc_atlc_64kb_mono.flv
