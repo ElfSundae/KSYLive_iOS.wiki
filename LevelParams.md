@@ -59,7 +59,7 @@ bwEstimateMode 带宽估计模式
 - 推流时网络的状况自动调整视频的码率
 
 # 通过kit类配置参数
-开放的接口是KSYStreamerProfile，只需要在kit类配置这个参数即可，默认值是KSYStreamerProfile_360p_1。
+开放的接口是KSYStreamerProfile，只需要在kit类配置这个参数即可，默认值是KSYStreamerProfile_540p_3。
 ```
    @property (nonatomic, assign)   KSYStreamerProfile streamerProfile;
 ```
