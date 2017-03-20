@@ -29,7 +29,7 @@ digraph G {
     KSYAVFCapture -> picIn[label="NV12"];
     picIn -> GPUFilters;
     GPUFilters ->  picOut;
-    picOut -> streamer[label="BGRA/\\nNV12/I420"];
+    picOut -> streamer[label="BGRA/\nNV12/I420"];
     GPUFilters -> preview;
   }
 basic_flow
@@ -46,12 +46,12 @@ digraph G {
     KSYAVFCapture;picIn;picOut;preview;streamer;
     node [shape="Mrecord"];
     GPUFilters;
-    CPUFilters[label="CPU滤镜\\n或贴纸"];
+    CPUFilters[label="CPU滤镜\n或贴纸"];
     KSYAVFCapture -> CPUFilters[label="BGRA"];
     CPUFilters->picIn[label="BGRA"];
     picIn -> GPUFilters;
     GPUFilters ->  picOut;
-    picOut -> streamer[label="BGRA/\\nNV12/I420"];
+    picOut -> streamer[label="BGRA/\nNV12/I420"];
     GPUFilters -> preview;
   }
 preprocess
@@ -69,7 +69,7 @@ digraph G {
     picBack;
     node [shape="Mrecord"];
     GPUFilters;
-    CPUFilters[label="CPU滤镜\\n或贴纸"];
+    CPUFilters[label="CPU滤镜\n或贴纸"];
     KSYAVFCapture ->picIn[label="NV12"];
     picIn -> GPUFilters;
     GPUFilters ->  picOut;
