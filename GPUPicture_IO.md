@@ -17,8 +17,8 @@ KSYGPUPicInput 和  KSYGPUOutput 能够支持以上3种格式的输入和输出.
 下面列举一些可能的传输情况:  KSYGPUPicInput 和  KSYGPUOutput 下文简称 picIn, picOut.
 
 1. 最基本的纯GPU处理的情况:  摄像头采集得到 NV12 的图像, 直接通过 picIn 输入到GPU, 经过美颜后送入预览,并通过 picOut 送入streamer 编码推流.    
-![basic flow](http://g.gravizo.com/source/basic_flow?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fksvc%2FKSYLive_iOS%2FGPUPicture_IO.md)
-<!---
+![basic flow](http://g.gravizo.com/source/basic_flow?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fksvc%2FKSYLive_iOS%2FGPUPicture_IO.md)     
+<!---     
 basic_flow
 digraph G {
     rankdir = LR;
@@ -33,11 +33,11 @@ digraph G {
     GPUFilters -> preview;
   }
 basic_flow
--->
-     
-其中, 到streamer选择 NV12 的效率高一些    
+-->        
+其中, 到streamer选择 NV12 的效率高一些
+
 2. 采集后先用CPU的滤镜或贴纸处理, 处理后通过 picIn 输入到GPU, 经过美颜后送入预览,并通过 picOut 送入streamer 编码推流.    
-![preprocess flow](http://g.gravizo.com/source/preprocess?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fksvc%2FKSYLive_iOS%2FGPUPicture_IO.md)
+![preprocess flow](http://g.gravizo.com/source/preprocess?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fksvc%2FKSYLive_iOS%2FGPUPicture_IO.md)     
 <!---
 preprocess
 digraph G {
@@ -55,8 +55,9 @@ digraph G {
     GPUFilters -> preview;
   }
 preprocess
--->
-一般CPU上的滤镜和贴纸比较常用的是BGRA.   
+-->     
+一般CPU上的滤镜和贴纸比较常用的是BGRA.
+
 3. 采集图像通过 picIn 输入到GPU, 经过美颜处理后通过 picOut导出, 送入CPU的贴纸等效果,结果通过 picIn送回GPU预览, 同时送入streamer 编码推流.    
 ![middle process flow](http://g.gravizo.com/source/middleproc?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fksvc%2FKSYLive_iOS%2FGPUPicture_IO.md)
 <!---
