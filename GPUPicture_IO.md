@@ -58,9 +58,9 @@ preprocess
 -->
 一般CPU上的滤镜和贴纸比较常用的是BGRA.   
 3. 采集图像通过 picIn 输入到GPU, 经过美颜处理后通过 picOut导出, 送入CPU的贴纸等效果,结果通过 picIn送回GPU预览, 同时送入streamer 编码推流.    
-![middle process flow](http://g.gravizo.com/svg?http://g.gravizo.com/source/middle?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fksvc%2FKSYLive_iOS%2FGPUPicture_IO.md)
+![middle process flow](http://g.gravizo.com/svg?http://g.gravizo.com/source/middleproc?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fksvc%2FKSYLive_iOS%2FGPUPicture_IO.md)
 <!---
-middle
+middleproc
 digraph G {
     rankdir = LR;
     node [shape="box"];
@@ -77,5 +77,5 @@ digraph G {
     CPUFilters->picBack[label="BGRA"];
     picBack -> preview;
   }
-middle
+middleproc
 -->
