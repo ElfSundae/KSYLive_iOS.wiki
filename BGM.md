@@ -1,5 +1,14 @@
 # 一、介绍
   提供本地音乐播放的功能。
+
+当前提供了两个背景音播放器：
+* bgmPlayer
+* KSYMoviePlayerController
+
+使用bgmPlayer更轻量，但是只支持本地音乐文件的播放。
+
+使用KSYMoviePlayerController，支持流媒体音乐。具体示例请参考[KSYGPUBgmStreamerKit.m](https://github.com/ksvc/KSYLive_iOS/blob/master/source/KSYGPUBgmStreamerKit.m)
+
 # 二、bgmPlayer基本步骤
 ## 2.1 Kit类接口说明
 * Kit类提供
