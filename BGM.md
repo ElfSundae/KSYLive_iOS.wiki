@@ -7,9 +7,9 @@
 
 使用bgmPlayer更轻量，但是只支持本地音乐文件的播放。
 
-使用KSYMoviePlayerController，支持流媒体音乐。具体示例请参考[KSYGPUBgmStreamerKit.m](https://github.com/ksvc/KSYLive_iOS/blob/master/source/KSYGPUBgmStreamerKit.m)
+使用KSYMoviePlayerController，支持流媒体音乐。具体示例请参考[KSYGPUBgmStreamerKit.m](https://github.com/ksvc/KSYLive_iOS/blob/master/source/KSYGPUBgmStreamerKit.m) .
 
-KSYMoviePlayerController详细参考文档，请见[KSYMediaPlayer](https://github.com/ksvc/KSYMediaPlayer_iOS/wiki)
+KSYMoviePlayerController详细参考文档，请见[KSYMediaPlayer](https://github.com/ksvc/KSYMediaPlayer_iOS/wiki) .
 
 # 二、bgmPlayer基本步骤
 ## 2.1 Kit类接口说明
