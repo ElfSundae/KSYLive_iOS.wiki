@@ -43,7 +43,7 @@
 }
 
 - (void)layoutPreviewBgView{
-    _bgView = [[UIView alloc] init];
+    _bgView = [[UIView alloc] initWithFrame:self.view.bounds];
     [self.view addSubview:_bgView];
 
     // size
