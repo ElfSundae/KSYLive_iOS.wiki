@@ -1,7 +1,9 @@
 # 动态横竖屏切换
 
 1.8.4 版本之后 直播SDK 开始支持 动态横竖屏切换的功能.     
-2.0.3 版本之后 直播SDK 更新旋转模式，请参考 https://github.com/ksvc/KSYLive_iOS/wiki/rotate
+2.0.3 版本之后 直播SDK 更新旋转模式，请参考 
+https://github.com/ksvc/KSYLive_iOS/wiki/rotate
+
 当主播的手机解除了系统的屏幕锁定功能后, 将手机旋转90°, 180°或270°, 系统的UI界面会在横屏状态和竖屏状态之间切换.    
 所谓动态横竖屏切换就是指 直播SDK 对这种在直播过程中动态发生的状态切换的适配.
 
