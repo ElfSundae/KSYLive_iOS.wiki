@@ -1,49 +1,58 @@
 ## 1. 介绍
-美颜是指对主播图片进行美白、磨皮、红润等效果，目前SDK内置了6种美颜，部分美白磨皮效果都是默认的，不能进行动态修改。  
+美颜是指对主播图片进行美白、磨皮、红润等效果，目前SDK内置了如下6种美颜:
 
-需要注意的是：  
-1.美颜滤镜新增了红润参数（iOS融合版v1.8.1及其以后版本，红润参数启用需要依赖 KSYGPUResource.bundle中的资源）
- 
-2.新增特效滤镜KSYBuildInSpecialEffects, 其中包括6种内置特效和自定义特效接口 (iOS融合版v1.8.1及其以后版本，内置特效也需要依赖 KSYGPUResource.bundle)，内置特效采用setSpecialEffectsId来进行设置
+|Filter|名称|美白|磨皮|红润|是否依赖<br>KSYGPUResource.<br>bundle|
+| :---| :---:| :---: | :---: | :---: | :---:|
+|[KSYGPUBeautifyExtFilter][1]|嫩肤|中|中|强|否|
+|[KSYGPUBeautifyFilter][2]|白肤|强|中|低|否|
+|[KSYGPUDnoiseFilter][3]|自然|中|低|低|否|
+|[KSYGPUBeautifyPlusFilter][4]|柔肤|中|中|中|否|
+|[KSYBeautifyFaceFilter][5] |白皙|中|强|低|是|
+|[KSYBeautifyProFilter][6]|粉嫩|中|强|中|是|
+
+>效果描述是只针对默认效果，后两个滤镜的效果参数可独立调节,其余滤镜只能设置等级,详见接口
+
+### 美颜视频效果
+[![ScreenShot](https://raw.githubusercontent.com/wiki/ksvc/KSYLive_iOS/images/beauty-bilibili.png)](http://www.bilibili.com/video/av7039845/)
+
+## 2. 注意事项
+1. v1.8.1 新增 美颜滤镜KSYBeautifyFaceFilter, 如果启用红润参数需要依赖KSYGPUResource.bundle中的资源
+2. v1.8.1 新增 特效滤镜KSYBuildInSpecialEffects, 其中包括6种内置特效和自定义特效接口, 需要依赖 KSYGPUResource.bundle中的资源
+3. v1.9.3 新增 美颜滤镜KSYBeautifyProFilter, 本次主要针对之前美颜存在肤色不自然、偏色等问题，以及针对我们的使用场景，对美颜进行了优化, 需要依赖 KSYGPUResource.bundle中的资源
+
+## 3. 特效滤镜
+特效滤镜都需要用到资源文件, 如果直接使用KSYGPUResource.bundle,可以通过 setSpecialEffectsIdx来进行设置
 ```
-//初始化并指定 1~6 的index来创建对应效果
+//初始化并指定effectIdx来创建对应效果
 KSYBuildInSpecialEffects * sf = [[KSYBuildInSpecialEffects alloc] initWithIdx:1];
-
-//指定 1~6 的index来创建对应效果
+//指定effectIdx来切换到对应效果
 [sf setSpecialEffectsIdx: effectIdx];
 ```
 
-**内置特效描述请见：** 
+### effectIdx 与描述的对应关系如下:
 
-| effectIdx |名称及效果|
-| :---:| :---:| 
-|1|小清新|
-|2|靓丽|
-|3|甜美可人|
-|4|怀旧|
-|5 |蓝调|
-|6|老照片|
+| effectIdx |名称及效果| 资源文件名称 | 引入版本 |
+| :---:| :---:|  ---:| ---:| 
+|1 | 小清新 |1_xiaoqingxin.png | v1.8.1 |
+|2 | 靓丽 |2_liangli.png | v1.8.1 |
+|3 | 甜美可人 |3_tianmeikeren.png | v1.8.1 |
+|4 | 怀旧 |4_huaijiu.png | v1.8.1 |
+|5 | 蓝调 |5_landiao.png | v1.8.1 |
+|6 | 老照片 |6_laozhaop.png | v1.8.1 |
+|7 | 樱花 |7_yinghua.png | v2.1.0 |
+|8 | 樱花（光线较暗） |8_yinghua_night.png | v2.1.0 |
+|9 | 红润（光线较暗） |9_hongrun_night.png | v2.1.0 |
+|10 | 阳光（光线较暗） |10_yangguang_night.png | v2.1.0 |
+|11 | 红润 |11_hongrun.png | v2.1.0 |
+|12 | 阳光 |12_yangguang.png | v2.1.0 |
+|13 | 自然 |13_ziran.png | v2.1.0 |
 
-3.新增美颜KSYBeautifyProFilter，iOS融合版v1.9.3及其以后版本提供支持，本次主要针对之前美颜存在肤色不自然、偏色等问题，以及针对我们的使用场景，对美颜进行了优化。
+##  4. KSYGPUResource.bundle 相关
+1. 如果只需要其中的一个或几个效果(而不是全部), 可以不引入KSYGPUResource.bundle, 只需要将选中效果对应的png资源文件放到main bundle中即可.
 
+2. 美颜滤镜 KSYBeautifyFaceFilter 和 KSYBeautifyProFilter 只依赖 KSYGPUResource.bundle 中 0_ 开头的png文件, 如果只需要美颜滤镜, 也可以不引入KSYGPUResource.bundle, 只需要将0_开头的资源文件放到main bundle中即可. 比如(0_hongrun2.png, 0_meibai.png, 0_pink.png ) 
 
-**美颜效果描述请见：** 
-
-|Filter Name|名称|效果描述|是否依赖KSYGPUResource.bundle|
-| :---:| :---:| :---: | :---:|
-|KSYGPUBeautifyExtFilter|嫩肤|美白（中）+磨皮（中）+红润（强）|否|
-|KSYGPUBeautifyFilter|白肤|美白（强）+磨皮（中）+红润（低）|否|
-|KSYGPUDnoiseFilter|自然|美白（中）+磨皮（低）+红润（低）|否|
-|KSYGPUBeautifyPlusFilter|柔肤|美白（中）+磨皮（中）+红润（中）|否|
-|KSYBeautifyFaceFilter |白皙|美白（中）+磨皮（强）+红润（低）|是|
-|KSYBeautifyProFilter|粉嫩|美白（中）+磨皮（强）+红润（中）|是|
-
->效果描述是只针对默认效果，具体参数是可调节的。
-
-**美颜视频效果请见：**  
-[![ScreenShot](https://raw.githubusercontent.com/wiki/ksvc/KSYLive_iOS/images/beauty-bilibili.png)](http://www.bilibili.com/video/av7039845/)
-
-## 2. 使用示例
+## 5. 使用示例
 初始化滤镜
 * 美颜滤镜
 ```
@@ -92,7 +101,7 @@ KSYBuildInSpecialEffects * sf = [[KSYBuildInSpecialEffects alloc] initWithIdx:1]
 _filter = nil;
 [_kit setupFilter: _filter];//取消滤镜只要将_filter置为nil就行
 ```
-## 3. 性能说明
+## 6. 性能说明
 测试说明
 * 温度取值摄像头下方
 * 设备为iphone6s iOS 9.3
@@ -106,8 +115,8 @@ _filter = nil;
 |KSYGPUBeautifyPlusFilter|柔肤|21.85%|31.6%|20.4%|21.2%|30|32.7|
 |KSYBeautifyFaceFilter |白皙|21.85%|25.1%|20.4%|23.7%|30|32.5|
 
-## 4. 效果示例
-### 4.1 近景测试
+## 7. 效果示例
+### 7.1 近景测试
 |KSYGPUBeautifyExtFilter |KSYGPUBeautifyFilter | 
 | :---: | :---:| 
 |![KSYGPUBeautifyExtFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYGPUBeautifyExtFilter.png)|![KSYGPUBeautifyFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYGPUBeautifyFilter.png)|
@@ -126,7 +135,7 @@ _filter = nil;
 | :---: | :---:|
 |![xjiao.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/huajiao.png)|![xke.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/inke.png)|
 
-### 4.2 远景测试
+### 7.2 远景测试
 |KSYGPUBeautifyExtFilter |KSYGPUBeautifyFilter | 
 | :---: | :---:| 
 |![KSYGPUBeautifyExtFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/far/KSYGPUBeautifyExtFilter.png)|![KSYGPUBeautifyFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/far/KSYGPUBeautifyFilter.png)|
@@ -144,3 +153,10 @@ _filter = nil;
 | 某椒 | 某客 |
 | :---: | :---:|
 |![xjiao.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/far/huajiao.png)|![xke.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/far/inke.png)|
+
+[1]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUBeautifyExtFilter.html
+[2]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUBeautifyFilter.html
+[3]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUDnoiseFilter.html
+[4]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUBeautifyPlusFilter.html
+[5]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYBeautifyFaceFilter.html
+[6]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYBeautifyProFilter.html
