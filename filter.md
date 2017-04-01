@@ -29,14 +29,14 @@ KSYBuildInSpecialEffects * sf = [[KSYBuildInSpecialEffects alloc] initWithIdx:1]
 
 **美颜效果描述请见：** 
 
-|Filter Name|名称|效果描述|
-| :---:| :---:| :---: | 
-|KSYGPUBeautifyExtFilter|嫩肤|美白（中）+磨皮（中）+红润（强）|
-|KSYGPUBeautifyFilter|白肤|美白（强）+磨皮（中）+红润（低）|
-|KSYGPUDnoiseFilter|自然|美白（中）+磨皮（低）+红润（低）|
-|KSYGPUBeautifyPlusFilter|柔肤|美白（中）+磨皮（中）+红润（中）|
-|KSYBeautifyFaceFilter |白皙|美白（中）+磨皮（强）+红润（低）|
-|KSYBeautifyProFilter|粉嫩|美白（中）+磨皮（强）+红润（中）|
+|Filter Name|名称|效果描述|是否依赖KSYGPUResource.bundle|
+| :---:| :---:| :---: | :---:|
+|KSYGPUBeautifyExtFilter|嫩肤|美白（中）+磨皮（中）+红润（强）|否|
+|KSYGPUBeautifyFilter|白肤|美白（强）+磨皮（中）+红润（低）|否|
+|KSYGPUDnoiseFilter|自然|美白（中）+磨皮（低）+红润（低）|否|
+|KSYGPUBeautifyPlusFilter|柔肤|美白（中）+磨皮（中）+红润（中）|否|
+|KSYBeautifyFaceFilter |白皙|美白（中）+磨皮（强）+红润（低）|是|
+|KSYBeautifyProFilter|粉嫩|美白（中）+磨皮（强）+红润（中）|是|
 
 >效果描述是只针对默认效果，具体参数是可调节的。
 
