@@ -1,4 +1,31 @@
 ## 接口变动历史
+### v2.0.3
+* 参见 [release note](https://github.com/ksvc/KSYLive_iOS/releases/tag/v2.0.3)
+### v2.0.2
+* 参见 [release note](https://github.com/ksvc/KSYLive_iOS/releases/tag/v2.0.2)
+### v2.0.1
+* 参见 [release note](https://github.com/ksvc/KSYLive_iOS/releases/tag/v2.0.1)
+### v2.0.0
+* 参见 [release note](https://github.com/ksvc/KSYLive_iOS/releases/tag/v2.0.0)
+### v1.9.5
+* 参见 [release note](https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.9.5)
+### v1.9.4
+* 参见 [release note](https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.9.4)
+### v1.9.3
+* 参见 [release note](https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.9.3)
+### v1.9.2
+* 参见 [release note](https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.9.2)
+### v1.9.1
+* 参见 [release note](https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.9.1)
+### v1.9.0
+* 参见 [release note](https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.9.0)
+### v1.8.7
+* 参见 [release note](https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.8.7)
+### v1.8.6
+* 参见 [release note](https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.8.6)
+### v1.8.5
+* 参见 [release note](https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.8.5)
+
 ###  v1.8.4
 * release note: https://github.com/ksvc/KSYLive_iOS/releases/tag/v1.8.4
 - kit类中添加了rotatePreview 和 rotateStream 方法
