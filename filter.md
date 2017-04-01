@@ -1,7 +1,7 @@
 ## 1. 介绍
 美颜是指对主播图片进行美白、磨皮、红润等效果，目前SDK内置了如下6种美颜:
 
-|Filter|名称|美白|磨皮|红润|是否依赖<br>KSYGPUResource.<br>bundle|
+|Filter|名称|美白<br>效果|磨皮<br>效果|红润<br>效果|是否依赖<br>KSYGPUResource.<br>bundle|
 | :---| :---:| :---: | :---: | :---: | :---:|
 |[KSYGPUBeautifyExtFilter][1]|嫩肤|中|中|强|否|
 |[KSYGPUBeautifyFilter][2]|白肤|强|中|低|否|
@@ -10,7 +10,7 @@
 |[KSYBeautifyFaceFilter][5] |白皙|中|强|低|是|
 |[KSYBeautifyProFilter][6]|粉嫩|中|强|中|是|
 
->效果描述是只针对默认效果，后两个滤镜的效果参数可独立调节,其余滤镜只能设置等级,详见接口
+>效果描述是只针对默认效果，后两个滤镜的三种效果参数可独立调节,其余滤镜只能设置等级,详见接口
 
 ### 美颜视频效果
 [![ScreenShot](https://raw.githubusercontent.com/wiki/ksvc/KSYLive_iOS/images/beauty-bilibili.png)](http://www.bilibili.com/video/av7039845/)
