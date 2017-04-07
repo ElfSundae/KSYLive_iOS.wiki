@@ -42,6 +42,7 @@
 * [[带宽估计模式|bwEstimateMode]]
 * [[动态帧率|dynamicFPS]]
 * [网络状况探测](https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/nettracker)
+* [[悬浮窗推流|floatWin]]
 
 ## 第三方功能
 * [脸萌--FaceUnitySDK动态贴纸](https://github.com/ksvc/KSYDiversityLive_iOS/tree/master/FaceUnitySDK)
