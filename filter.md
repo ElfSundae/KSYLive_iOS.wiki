@@ -52,7 +52,10 @@ KSYBuildInSpecialEffects * sf = [[KSYBuildInSpecialEffects alloc] initWithIdx:1]
 
 2. 美颜滤镜 KSYBeautifyFaceFilter 和 KSYBeautifyProFilter 只依赖 KSYGPUResource.bundle 中 0_ 开头的png文件, 如果只需要美颜滤镜, 也可以不引入KSYGPUResource.bundle, 只需要将0_开头的资源文件放到main bundle中即可. 比如(0_hongrun2.png, 0_meibai.png, 0_pink.png ) 
 
-## 5. 使用示例
+## 5.自定义滤镜
+用户如果需要自定义滤镜，滤镜必须是继承GPUImageOutput类的，而且实现了GPUImageInput协议，使用方法参考下面的示例。
+
+## 6. 使用示例
 初始化滤镜
 * 美颜滤镜
 ```
@@ -101,7 +104,7 @@ KSYBuildInSpecialEffects * sf = [[KSYBuildInSpecialEffects alloc] initWithIdx:1]
 _filter = nil;
 [_kit setupFilter: _filter];//取消滤镜只要将_filter置为nil就行
 ```
-## 6. 性能说明
+## 7. 性能说明
 测试说明
 * 温度取值摄像头下方
 * 设备为iphone6s iOS 9.3
@@ -115,8 +118,8 @@ _filter = nil;
 |KSYGPUBeautifyPlusFilter|柔肤|21.85%|31.6%|20.4%|21.2%|30|32.7|
 |KSYBeautifyFaceFilter |白皙|21.85%|25.1%|20.4%|23.7%|30|32.5|
 
-## 7. 效果示例
-### 7.1 近景测试
+## 8. 效果示例
+### 8.1 近景测试
 |KSYGPUBeautifyExtFilter |KSYGPUBeautifyFilter | 
 | :---: | :---:| 
 |![KSYGPUBeautifyExtFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYGPUBeautifyExtFilter.png)|![KSYGPUBeautifyFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/KSYGPUBeautifyFilter.png)|
@@ -135,7 +138,7 @@ _filter = nil;
 | :---: | :---:|
 |![xjiao.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/huajiao.png)|![xke.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/near/inke.png)|
 
-### 7.2 远景测试
+### 8.2 远景测试
 |KSYGPUBeautifyExtFilter |KSYGPUBeautifyFilter | 
 | :---: | :---:| 
 |![KSYGPUBeautifyExtFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/far/KSYGPUBeautifyExtFilter.png)|![KSYGPUBeautifyFilter.png](https://raw.githubusercontent.com/fpzeng/ksvc/master/beautify/201608/far/KSYGPUBeautifyFilter.png)|
