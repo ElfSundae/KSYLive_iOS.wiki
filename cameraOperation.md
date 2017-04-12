@@ -53,7 +53,11 @@ AVCaptureDevice *dev =[ kit getCurrentCameraDevices];
     }
 }
 ```
-* 通过调用AVCaptureDevice的setFocusPointOfInterest方法(该方法在kit里面)，可以改变对焦的位置，AVCaptureFocusModeAutoFocus为自动对焦，AVCaptureFocusModeContinuousAutoFocus为持续自动对焦，AVCaptureFocusModeLocked为手动对焦。
+* 通过调用AVCaptureDevice的setFocusPointOfInterest方法(该方法在kit里面)，可以改变对焦的位置，
+三种对焦模式:
+1. AVCaptureFocusModeAutoFocus为自动对焦，
+1. AVCaptureFocusModeContinuousAutoFocus为持续自动对焦，
+1. AVCaptureFocusModeLocked为手动对焦。
 ```
 - (BOOL)focusAtPoint:(CGPoint )point{
     AVCaptureDevice *dev = _vCapDev.inputCamera;
