@@ -27,7 +27,7 @@ AVCaptureDevice *dev =[ kit getCurrentCameraDevices];
 
 下面是一些常用的对摄像头操作的方法
 
-## 设置摄像头的对焦位置 （对焦）
+## 设置摄像头的对焦位置 （可以设置自动对焦/持续自动对焦/手动对焦模式）
 * 首先获得用户在取景画面上点击的位置。
 ```
 -(void)touchesEnded:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{
@@ -53,7 +53,7 @@ AVCaptureDevice *dev =[ kit getCurrentCameraDevices];
     }
 }
 ```
-* 通过调用AVCaptureDevice的setFocusPointOfInterest方法(该方法在kit里面)，可以改变对焦的位置。
+* 通过调用AVCaptureDevice的setFocusPointOfInterest方法(该方法在kit里面)，可以改变对焦的位置，AVCaptureFocusModeAutoFocus为自动对焦，AVCaptureFocusModeContinuousAutoFocus为持续自动对焦，AVCaptureFocusModeLocked为手动对焦。
 ```
 - (BOOL)focusAtPoint:(CGPoint )point{
     AVCaptureDevice *dev = _vCapDev.inputCamera;
