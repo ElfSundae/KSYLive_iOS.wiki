@@ -16,6 +16,7 @@
 * [[接口变动历史|apiAdjust]]
 
 ## 特色功能说明
+* [[h265编码|enableH265]]
 * [[立体声推流|stereo]]
 * [[摄像头相关操作|cameraOperation]]
 * [[背景音乐播放|BGM]]
