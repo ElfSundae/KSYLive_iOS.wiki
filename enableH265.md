@@ -17,7 +17,7 @@
 
 二者只能选取其中的一个, 同时添加会导致符号冲突
 
-### 1.2 需要支持H.265编码，使用脚本生成framework时
+### 1.2 使用脚本生成framework时
 将原本的命令行  
 ```
 ./release-libKSYLive.sh libksygpulive lite
