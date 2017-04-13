@@ -30,12 +30,12 @@
     在Scheme编辑页面，选中Run->Options->Queue Debugging，将Enable backtrace recording的勾去除掉。
     此时重新运行demo，会发现内存不再持续增长。如果仍然出现，请将SDK版本、设备型号信息通过issue方式告知我们。
 1. 以下两个属性设置有区别吗?    
-    self.KSYKit.videoFPS = 15;  // 外层属性,同时对采集和推流生效;
+    self.KSYKit.videoFPS = 15;  // 外层属性,同时对采集和推流生效;    
     self.KSYKit.streamerBase.videoFPS = 15; // 只对推流生效的;建议用第一个
 1. pod中以下两个subpod有什么区别呢?     
-    libksygpulive/libksygpulive     // 视频编码格式只支持264
-    libksygpulive/libksygpulive_265 // 视频编码格式既支持264编码也支持265编码
+    libksygpulive/libksygpulive     // 视频编码格式只支持264    
+    libksygpulive/libksygpulive_265 // 视频编码格式既支持264编码也支持265编码     
     二者只能选取其中的一个, 同时添加会导致符号冲突
 1. 以下两个pod地址有什么区别呢?      
-    pod 'libksygpulive/libksygpulive'  # 从cocoapod官方库Trunk获取spec, 从github下载sdk
+    pod 'libksygpulive/libksygpulive'  # 从cocoapod官方库Trunk获取spec, 从github下载sdk    
     pod 'libksygpulive_ks3/libksygpulive'  # 从cocoapod官方库Trunk获取spec, 从金山云存储 ks3 下载sdk (国内速度较快)
