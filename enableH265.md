@@ -7,8 +7,10 @@
 ## 1. 准备工作
 用不同方式集成的客户, 可以按照自己的集成方式参照如下步骤, 启用265的支持.
 libksygpulive支持两种方式集成，分别为：
+
 * cocoapods
 * framework直接依赖
+
 如果使用cocoapods类库管理依赖时，你需要修改podfile。
 用pod 和用脚本, 两种方式二选一
 
