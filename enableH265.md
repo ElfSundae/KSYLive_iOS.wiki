@@ -1,5 +1,8 @@
 ## 使用H.265进行视频编码
 
+为了避免不想使用265的客户最后也要将对应的库引入App, 导致没有必要的size 增量, 我们将265的库做成了可选项.
+用不同方式集成的客户, 可以参照如下步骤, 启用265的支持.
+
 ## 1. 准备工作
 ### 1.1 使用pod集成时
 将 pod 'libksygpulive/libksygpulive'
@@ -14,12 +17,11 @@
 将原本的命令行  
 ./release-libKSYLive.sh libksygpulive lite
 
-改为: 
+改为:   
 ./release-libKSYLive.sh libksygpulive 265
  
 ## 2. 代码修改
 修改KSYStreamerBase的 [videoCodec][1] 属性为[KSYVideoCodec_QY265][2]
-
 
 
 [1]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/videoCodec
