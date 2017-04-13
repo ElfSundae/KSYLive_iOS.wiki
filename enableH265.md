@@ -15,16 +15,19 @@
 
 二者只能选取其中的一个, 同时添加会导致符号冲突
 
-### 1.2 使用脚本生成framework时
+### 1.2 需要支持H.265编码，使用脚本生成framework时
 将原本的命令行  
+```
 ./release-libKSYLive.sh libksygpulive lite
+```
 
 改为:   
+```
 ./release-libKSYLive.sh libksygpulive 265
- 
-## 2. 代码修改
-修改KSYStreamerBase的 [videoCodec][1] 属性为[KSYVideoCodec_QY265][2]
+```
 
+## 2. 代码修改
+修改KSYStreamerBase的 [videoCodec][1] 属性为[KSYVideoCodec_QY265][2]，此时即明确使用了H.265编码
 
 [1]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/videoCodec
 [2]:http://ksvc.github.io/KSYLive_iOS/doc/html/Constants/KSYVideoCodec.html
