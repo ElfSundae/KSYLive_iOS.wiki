@@ -12,7 +12,7 @@ libksygpulive支持两种方式集成，分别为：
 * framework直接依赖
 
 如果使用cocoapods类库管理依赖时，你需要修改podfile。
-用pod 和用脚本, 两种方式二选一
+用pod或者用脚本输出framework, 两种方式二选一
 
 ### 1.1 使用pod集成时
 将项目中Podfile文件进行修改
