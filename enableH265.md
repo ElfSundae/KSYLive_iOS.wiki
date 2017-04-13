@@ -6,17 +6,30 @@
 
 ## 1. 准备工作
 用不同方式集成的客户, 可以按照自己的集成方式参照如下步骤, 启用265的支持.
-
+libksygpulive支持两种方式集成，分别为：
+* cocoapods
+* framework直接依赖
+如果使用cocoapods类库管理依赖时，你需要修改podfile。
 用pod 和用脚本, 两种方式二选一
 
 ### 1.1 使用pod集成时
-将 pod 'libksygpulive/libksygpulive'
-改为 pod 'libksygpulive/libksygpulive_265'
+将项目中Podfile文件进行修改
+
+Podfile文件中对libksygpulive的依赖
+```
+pod 'libksygpulive/libksygpulive'
+```
+改为
+```
+pod 'libksygpulive/libksygpulive_265'
+```
+
+libksygpulive子模块说明：
 
 * libksygpulive/libksygpulive // 视频编码格式只支持264
 * libksygpulive/libksygpulive_265 // 视频编码格式既支持264编码也支持265编码
 
-二者只能选取其中的一个, 同时添加会导致符号冲突
+以上两个子模块，在Podfile中二者只能选取其中的一个, 同时添加会导致符号冲突
 
 ### 1.2 使用脚本生成framework时
 将原本的命令行  
@@ -28,6 +41,7 @@
 ```
 ./release-libKSYLive.sh libksygpulive 265
 ```
+此时输出的目录在顶层目录/framework/static下，库名称为libksygpulive.framework。将该framework导入工程即可使用。
 
 ## 2. 代码修改
 修改KSYStreamerBase的 [videoCodec][1] 属性为[KSYVideoCodec_QY265][2]，此时即明确使用了H.265编码
