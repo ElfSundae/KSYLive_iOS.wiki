@@ -48,5 +48,7 @@ libksygpulive子模块说明：
 ## 2. 代码修改
 修改KSYStreamerBase的 [videoCodec][1] 属性为[KSYVideoCodec_QY265][2]，此时即明确使用了H.265编码
 
+对推流配置的详细配置，请参考[参数](https://github.com/ksvc/KSYLive_iOS/wiki/streamerParams)
+
 [1]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/videoCodec
 [2]:http://ksvc.github.io/KSYLive_iOS/doc/html/Constants/KSYVideoCodec.html
