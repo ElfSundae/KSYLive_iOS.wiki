@@ -39,13 +39,13 @@ KSYBuildInSpecialEffects * sf = [[KSYBuildInSpecialEffects alloc] initWithIdx:1]
 |4 | 怀旧 |4_huaijiu.png | v1.8.1 |
 |5 | 蓝调 |5_landiao.png | v1.8.1 |
 |6 | 老照片 |6_laozhaop.png | v1.8.1 |
-|7 | 樱花 |7_yinghua.png | v2.1.0 |
-|8 | 樱花（光线较暗） |8_yinghua_night.png | v2.1.0 |
-|9 | 红润（光线较暗） |9_hongrun_night.png | v2.1.0 |
-|10 | 阳光（光线较暗） |10_yangguang_night.png | v2.1.0 |
-|11 | 红润 |11_hongrun.png | v2.1.0 |
-|12 | 阳光 |12_yangguang.png | v2.1.0 |
-|13 | 自然 |13_ziran.png | v2.1.0 |
+|7 | 樱花 |7_yinghua.png | v2.1.1 |
+|8 | 樱花（光线较暗） |8_yinghua_night.png | v2.1.1 |
+|9 | 红润（光线较暗） |9_hongrun_night.png | v2.1.1 |
+|10 | 阳光（光线较暗） |10_yangguang_night.png | v2.1.1 |
+|11 | 红润 |11_hongrun.png | v2.1.1 |
+|12 | 阳光 |12_yangguang.png | v2.1.1 |
+|13 | 自然 |13_ziran.png | v2.1.1 |
 
 ##  4. KSYGPUResource.bundle 相关
 1. 如果只需要其中的一个或几个效果(而不是全部), 可以不引入KSYGPUResource.bundle, 只需要将选中效果对应的png资源文件放到main bundle中即可.
