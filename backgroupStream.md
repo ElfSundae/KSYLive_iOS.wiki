@@ -33,3 +33,8 @@
     [_kit.streamKit.aCapDev startCapture];
 }
 ```
+
+### 内部实现方法
+SDK内部监听了前后台切换的消息, 在进入后台的时候 调用了 kit内的KSYGPUPicOutput的[bAutoRepeat][1]属性, 来实现自动重复最后采集到帧. 
+
+[1]: http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUPicOutput.html#//api/name/bAutoRepeat
