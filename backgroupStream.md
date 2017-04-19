@@ -1,9 +1,17 @@
 ### 后台推流
 #### 简介
-开启后,再SDK切到后台时会触发推纯音频流,观看端可获得连续的拉流体验;
-#### 约束
-该功能在v1.7.2(含)支持。
-#### 配置
+在直播过程中, 主播可能会不小心按到Home键, 或者切到其他应用, 导致直播APP进入了后台.    
+这时候, 如果不做任何处理会导致推流中断, 对观众来说会出现卡顿.    
+为了获得更好的体验, 本SDK支持后台推流.    
+开启后,直播APP切到后台时可以继续发送音视频流. 音频部分可以继续采集,正常发送; 视频部分保持切后台前的一帧, 重复发送.
+
+#### 要求: **直播App开启后台音频采集权限, 后台运行权限**
+
+#### 变更历史
+* v1.7.2(含)  支持切后台纯音频流发送
+* v1.9.0(含)  支持切后台音视频流发送, 避免出现一段时间视频缺失导致推拉链路上的问题
+
+#### 后台采集权限配置方法
 在工程的 Capability 中开启Backgroud Modes,并勾选Audio,AirPlay,and Picture in Picture.
 
 ![setAudio](images/setBackgrounAudio.png)
@@ -15,7 +23,6 @@
 ```
 [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(enterBg:) name:UIApplicationDidEnterBackgroundNotification object:nil];
 - (void)enterBg:(NSNotification *)not{  //app will resigned
-    // 进入后台时, 将预览从图像混合器中脱离, 避免后台OpenGL渲染崩溃
     [_kit.streamKit.aCapDev stopCapture];
 }
 ```
@@ -23,7 +30,6 @@
 ```
 [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(becameActive:) name:UIApplicationDidBecomeActiveNotification object:nil];
 - (void)becameActive:(NSNotification *)not{  //app will resigned
-    // 回到前台, 重新连接预览
     [_kit.streamKit.aCapDev startCapture];
 }
 ```
