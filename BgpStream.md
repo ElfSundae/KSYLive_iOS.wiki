@@ -18,7 +18,7 @@ kit.bgPic  = [[GPUImagePicture alloc] initWithImage:image
 ```
 [kit startPreview:_bgView];
 ```
-视频画面通过[bgPic processImage]来获取，同时回调时将gpuToStr.bAutoRepeat设置为YES。
+视频画面通过[bgPic processImage]来获取，同时回调时将gpuToStr.bAutoRepeat设置为YES，以达到重复送同一张背景图片的目的。
 
 #### 2.3 启动推流
 ```
