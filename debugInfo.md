@@ -117,7 +117,10 @@ _kit.streamerBase.uploadedKByte
 ```
 
 #### 3.10 推流卡顿通知
-当发现推流模块值为KSYNetStateCode_SEND_PACKET_SLOW，标致当前推流发送困难，将引入播放端卡顿。
+当发现推流模块KSYNetStateCode为[KSYNetStateCode_SEND_PACKET_SLOW](http://ksvc.github.io/KSYLive_iOS/doc/html/Constants/KSYNetStateCode.html)，标识当前推流发送困难，将引入播放端卡顿。
+
+此时推流发送包时间过长，单次发送超过500毫秒。
+
 查询接口：
 ```
 注册KSYNetStateEventNotification通知：
