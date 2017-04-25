@@ -14,19 +14,22 @@
 详见开源代码：https://github.com/ksvc/KSYLive_iOS/blob/master/source/KSYGPUStreamerKit.h
 
 kit类中, 以上三种属性作用的位置如下图所示:    
-![basic flow](http://g.gravizo.com/svg?digraph G {
+![basic flow](http://g.gravizo.com/source/basic_flow?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fksvc%2FKSYLive_iOS%2FcustomOutputSize.md)
+<!---
+basic_flow
+digraph G {
     label="SDK <= 1.9.2"
     rankdir = LR;
     node [shape="box"];
-    vCapDev[label="vCapDev\\n采集"];
+    vCapDev[label="vCapDev\n采集"];
     streamer;
     node [shape="Mrecord"];
     capToGpu;cropfilter;filter;vPreviewMixer;vStreamMixer;preview;gpuToStr;
     node [shape="plaintext"];
-    capPreset[label="capPreset \\n 采集分辨率"];
-    previewDimension[label="previewDimension \\n 预览分辨率"];
-    streamDimension[label="streamDimension \\n 推流分辨率"];
-    cropRatio[label="根据采集和\\n预览分辨率\\n计算裁剪区"];
+    capPreset[label="capPreset \n 采集分辨率"];
+    previewDimension[label="previewDimension \n 预览分辨率"];
+    streamDimension[label="streamDimension \n 推流分辨率"];
+    cropRatio[label="根据采集和\n预览分辨率\n计算裁剪区"];
     vCapDev -> capToGpu;
     {rank=same;capPreset->vCapDev;}
     capToGpu -> cropfilter;
@@ -39,21 +42,25 @@ kit类中, 以上三种属性作用的位置如下图所示:
     vStreamMixer -> gpuToStr; 
     {rank=same;gpuToStr->streamer;}
  }
-)   
+basic_flow
+-->     
 
 ----------
-![basic flow new](http://g.gravizo.com/svg?digraph G {
+![basic flow new](http://g.gravizo.com/source/basic_flow_new?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fksvc%2FKSYLive_iOS%2FcustomOutputSize.md)
+<!---
+basic_flow_new
+digraph G {
     label="SDK >= 1.9.3"
     rankdir = LR;
     node [shape="box"];
-    vCapDev[label="vCapDev\\n采集"];
+    vCapDev[label="vCapDev\n采集"];
     streamer;
     node [shape="Mrecord"];
     capToGpu;filter;vPreviewMixer;vStreamMixer;preview;gpuToStr;
     node [shape="plaintext"];
-    capPreset[label="capPreset \\n 采集分辨率"];
-    previewDimension[label="裁剪+缩放 \\n 预览分辨率"];
-    streamDimension[label="裁剪+缩放 \\n 推流分辨率"];
+    capPreset[label="capPreset \n 采集分辨率"];
+    previewDimension[label="裁剪+缩放 \n 预览分辨率"];
+    streamDimension[label="裁剪+缩放 \n 推流分辨率"];
     vCapDev -> capToGpu;
     {rank=same;capPreset->vCapDev;}
     capToGpu -> filter;
@@ -64,7 +71,8 @@ kit类中, 以上三种属性作用的位置如下图所示:
     vStreamMixer -> gpuToStr; 
     {rank=same;gpuToStr->streamer;}
  }
-)
+basic_flow_new
+-->     
 
 #### 3. 使用说明
 设置较高的采集分辨率，该分辨率图像将用于预览。
