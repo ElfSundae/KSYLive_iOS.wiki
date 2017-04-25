@@ -15,7 +15,6 @@
 
 kit类中, 以上三种属性作用的位置如下图所示:    
 ![basic flow](http://g.gravizo.com/source/basic_flow?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fksvc%2FKSYLive_iOS%2FcustomOutputSize.md)
-
 <!---
 basic_flow
 digraph G {
@@ -42,7 +41,7 @@ digraph G {
     vPreviewMixer->preview;
     vStreamMixer -> gpuToStr; 
     {rank=same;gpuToStr->streamer;}
- }
+}
 basic_flow
 -->     
 
