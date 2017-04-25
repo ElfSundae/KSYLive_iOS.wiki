@@ -46,9 +46,9 @@ basic_flow
 -->     
 
 ----------
-![basic flow new](http://g.gravizo.com/source/basic_flow_new?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fksvc%2FKSYLive_iOS%2FcustomOutputSize.md)
+![basic flow new](http://g.gravizo.com/source/new_flow?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fksvc%2FKSYLive_iOS%2FcustomOutputSize.md)
 <!---
-basic_flow_new
+new_flow
 digraph G {
     label="SDK >= 1.9.3"
     rankdir = LR;
@@ -71,7 +71,7 @@ digraph G {
     vStreamMixer -> gpuToStr; 
     {rank=same;gpuToStr->streamer;}
  }
-basic_flow_new
+new_flow
 -->     
 
 #### 3. 使用说明
