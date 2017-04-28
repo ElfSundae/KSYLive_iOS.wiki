@@ -11,13 +11,12 @@ KSYGPUBgpStreamerKit * kit = [[KSYGPUBgpStreamerKit alloc] initWithDefaultCfg];
 
 #### 2.1 加载背景图片
 ```
-kit.bgPic  = [[GPUImagePicture alloc] initWithImage:image
-                                       smoothlyScaleOutput:YES];
+kit.bgPic  = [[GPUImagePicture alloc] initWithImage:image];
 ```
 
 #### 2.2 启动采集
 ```
-[kit startPreview:_bgView];
+[kit startPreview:self.view];
 ```
 视频画面通过[bgPic processImage]来获取，同时回调时将gpuToStr.bAutoRepeat设置为YES，以达到重复送同一张背景图片的目的。
 
