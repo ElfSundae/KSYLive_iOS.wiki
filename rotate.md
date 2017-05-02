@@ -138,8 +138,9 @@
     [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
     
     // size
-    CGFloat minLength = MIN(_bgView.frame.size.width, _bgView.frame.size.height);
-    CGFloat maxLength = MAX(_bgView.frame.size.width, _bgView.frame.size.height);
+    CGSize screenSize = [UIScreen mainScreen].bounds.size;
+    CGFloat minLength = MIN(screenSize.width, screenSize.height);
+    CGFloat maxLength = MAX(screenSize.width, screenSize.height);
     CGRect newFrame;
     
     // frame
@@ -147,7 +148,7 @@
     // need stay frame after animation
     CGAffineTransform newTransformOfStay;
     // whether need to stay
-    BOOL needStay;
+    __block BOOL needStay = NO;
     
     if (toInterfaceOrientation == UIInterfaceOrientationPortrait) {
         newTransform = CGAffineTransformIdentity;
@@ -158,11 +159,11 @@
         } else {
             needStay = YES;
             if (self.interfaceOrientation == UIInterfaceOrientationLandscapeLeft) {
-                newTransform = CGAffineTransformRotate(_bgView.transform,M_PI * 1.00001);
-                newTransformOfStay = CGAffineTransformRotate(_bgView.transform, M_PI);
+                newTransform = CGAffineTransformRotate(self.bgView.transform,M_PI * 1.00001);
+                newTransformOfStay = CGAffineTransformRotate(self.bgView.transform, M_PI);
             }else{
-                newTransform = CGAffineTransformRotate(_bgView.transform,SYSTEM_VERSION_GE_TO(@"8.0") ? 1.00001 * M_PI : M_PI * 0.99999);
-                newTransformOfStay = CGAffineTransformRotate(_bgView.transform, M_PI);
+                newTransform = CGAffineTransformRotate(self.bgView.transform,SYSTEM_VERSION_GE_TO(@"8.0") ? 1.00001 * M_PI : M_PI * 0.99999);
+                newTransformOfStay = CGAffineTransformRotate(self.bgView.transform, M_PI);
                 
             }
         }
@@ -189,6 +190,5 @@
             needStay = NO;
         }
     }];
-    
 }
 ```
