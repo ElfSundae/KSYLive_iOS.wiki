@@ -114,17 +114,17 @@
         if (!strongSelf) {
             return ;
         }
-        _bgView.transform = newTransform;
-        _bgView.frame =  newFrame;
+        strongSelf.bgView.transform = newTransform;
+        strongSelf.bgView.frame =  newFrame;
     } completion:^(id<UIViewControllerTransitionCoordinatorContext>  _Nonnull context) {
         __strong __typeof(weakSelf)strongSelf = weakSelf;
         if (!strongSelf) {
             return ;
         }
         if (needStay) {
-            _bgView.transform = newTransformOfStay;
+            strongSelf.bgView.transform = newTransformOfStay;
         }
-        _bgView.frame = newFrame;
+        strongSelf.bgView.frame = newFrame;
     }];
 }
 ```
@@ -174,14 +174,14 @@
         if (!strongSelf) {
             return ;
         }
-        _bgView.transform = newTransform;
-        _bgView.frame = newFrame;
+        strongSelf.bgView.transform = newTransform;
+        strongSelf.bgView.frame = newFrame;
     }completion:^(BOOL finished) {
         __strong __typeof(weakSelf)strongSelf = weakSelf;
         if (!strongSelf) {
             return ;
         }
-        _bgView.frame = _bgView.superview.bounds;
+        strongSelf.bgView.frame = newFrame;
     }];
     
 }
