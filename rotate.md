@@ -181,6 +181,9 @@
         if (!strongSelf) {
             return ;
         }
+        if (needStay) {
+            strongSelf.bgView.transform = newTransformOfStay;
+        }
         strongSelf.bgView.frame = newFrame;
     }];
     
