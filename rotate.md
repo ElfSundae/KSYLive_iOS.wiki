@@ -4,7 +4,7 @@
 
 ### 1. 实现思路
 
-* 无论横屏还是竖屏，默认app方向是portrait，建议使用UINavigationController作为winow的跟控制器，使用topVC的Autorotate来管理app的旋转模式和支持的方向
+* 无论横屏还是竖屏，默认app方向是portrait，建议使用UINavigationController作为winow的根控制器，使用topVC的Autorotate来管理app的旋转模式和支持的方向
 
 * 建议在预览视图所在控制器创建一个父类容器_bgView，用于_kit.preview的size进行参考
 
