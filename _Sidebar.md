@@ -45,6 +45,8 @@
 * [网络状况探测](https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/nettracker)
 * [[悬浮窗推流|floatWin]]
 * [[背景图片推流|BgpStream]]
+* [[半屏推流|HalfScreenStream]]
+* [[正方形推流|SquareStream]]
 
 ## 第三方功能
 * [脸萌--FaceUnitySDK动态贴纸](https://github.com/ksvc/KSYDiversityLive_iOS/tree/master/FaceUnitySDK)
