@@ -29,7 +29,7 @@ kit.streamDimension = CGSizeMake(720, 720 *ratio);
 
 #### 2.3 启动采集
 ```
-[kit stopPreview];
+[kit startPreview:self.view];
 ```
 
 #### 2.4 启动推流
@@ -48,5 +48,4 @@ NSURL* _hostURL = [[NSURL alloc] initWithString:rtmpSrv];
 ```
 [kit.streamerBase stopPreview];
 ```
-
 
