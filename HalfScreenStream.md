@@ -29,7 +29,7 @@ kit.streamDimension = CGSizeMake(720, 720 *ratio);
 
 #### 2.3 启动采集
 ```
-[kit startPreview:self.view];
+[kit startPreview:_preView];
 ```
 
 #### 2.4 启动推流
