@@ -28,7 +28,7 @@ _aCapDev = [[KSYAUAudioCapture alloc] init];
 _aCapDev.audioProcessingCallback = ^(CMSampleBufferRef buf){
 }
 ```
-#混响场景
+# 混响场景
 
 * 取值及效果：
 ```
@@ -42,21 +42,21 @@ _aCapDev.audioProcessingCallback = ^(CMSampleBufferRef buf){
 @property(nonatomic, assign) int reverbType;
 ```
 
-#耳返
+# 耳返
 
 * 是否播放采集的声音
 ```
 @property(nonatomic, assign) BOOL bPlayCapturedAudio;
 ```
 
-#声音音量
+# 声音音量
 
 * 取值从0.0~1.0;
 ```
 @property(nonatomic, assign) Float32 micVolume;
 ```
 
-#说明
+# 说明
 ```
 1. 本模块是基于AudioUnit实现的低延时音频采集模块；
 
