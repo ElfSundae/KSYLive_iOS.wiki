@@ -1,5 +1,6 @@
 ## 介绍
-  基于iOS的AudioUnit接口实现的音频采集和处理功能。    
+  [KSYAUAudioCapture][1]基于iOS的AudioUnit接口实现的音频采集和处理功能. 
+
   其中音频处理主要包括如下三种:
 1. 美声是主播声音叠加增强的过程，让直播现场效果更强；金山云SDK暂支持录音棚、演唱会、KTV、小舞台四种效果，四种效果依次不断增强
 2. 变声是将主播声音变为搞怪的特效处理，能够增强互动时的趣味性；金山云SDK暂支持大叔、萝莉、庄重、机器人四种效果
@@ -70,3 +71,6 @@ _aCapDev.audioProcessingCallback = ^(CMSampleBufferRef buf){
      不需要调用addAudioInputsAndOutputs来添加音频采集模块。
 
 ```
+
+
+[1]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYAUAudioCapture.html
