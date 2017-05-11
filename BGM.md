@@ -2,17 +2,19 @@
   提供本地音乐播放的功能。
 
 当前提供了两个背景音播放器：
-* bgmPlayer
-* KSYMoviePlayerController
+* [KSYBgmPlayer][1]
+* [KSYMoviePlayerController][2]
 
-使用bgmPlayer更轻量，但是只支持本地音乐文件的播放。
+使用bgmPlayer更轻量，提供了升降调功能, 但是只支持本地音乐文件的播放.
 
 使用KSYMoviePlayerController，支持流媒体音乐。具体示例请参考[KSYGPUBgmStreamerKit.m](https://github.com/ksvc/KSYLive_iOS/blob/master/source/KSYGPUBgmStreamerKit.m) .
 
 KSYMoviePlayerController详细参考文档，请见[KSYMediaPlayer](https://github.com/ksvc/KSYMediaPlayer_iOS/wiki) .
 
-# 二、bgmPlayer基本步骤
-## 2.1 Kit类接口说明
+# 二、KSYBgmPlayer 说明
+## 2.1 升降调功能是主播唱歌时伴奏的特效处理，即从低沉到高亢的一个过程，更适用于较专业的唱歌直播；金山云SDK支持-3至3从低沉到高亢的7个等级的调节，0为原始音效，具体等级可根据客户业务需求做自定义处理
+
+## 2.2 Kit类接口说明
 * Kit类提供
 ```
 @property (nonatomic, readonly) KSYBgmPlayer*   bgmPlayer;
@@ -42,7 +44,7 @@ _kit.bgmPlayer.bgmFinishBlock = ^{
 ```
 [_kit.bgmPlayer stopPlayBgm];
 ```
-## 2.2 状态监控
+## 2.3 状态监控
 * 通过监听KSYAudioStateDidChangeNotification事件
 ```
 [[NSNotificationCenter defaultCenter] addObserver:self
@@ -56,12 +58,12 @@ _kit.bgmPlayer.bgmFinishBlock = ^{
     NSLog(@"bgmState:%ld %@", _bgmPlayer.bgmPlayerState, [_bgmPlayer getCurBgmStateName]);
 }
 ```
-## 2.3 播放进度
+## 2.4 播放进度
 * 取值从0.0~1.0;
 ```
 @property (nonatomic, readonly) float bgmProcess;
 ```
-## 2.4 音量
+## 2.5 音量
 
 * 取值从0.0~1.0;
 ```
@@ -73,7 +75,7 @@ _kit.bgmPlayer.bgmFinishBlock = ^{
 ```
 [_kit.audioMixer setMixVolume:_bgmVolS.value of:_kit.bgmTrack];
 ```
-## 2.5 FAQ
+## 2.6 FAQ
 * 调用bgm时,传入错误string(比如歌曲地址不存在),返回值是YES;
 答：背景音乐启动的API改成异步启动的了。所以除非特别严重的错误, 开始函数返回的都是YES。要判断歌曲是否播放成功, 可以通过响应事件回调来实现。  
 
@@ -131,3 +133,7 @@ NSString *testMp3 = [NSHomeDirectory() stringByAppendingPathComponent:@"Document
 ```
  [_bgmKit.ksyBgmPlayer setVolume:vol rigthVolume:vol];
 ```
+
+
+[1]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYBgmPlayer.html
+[2]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYMoviePlayerController.html
