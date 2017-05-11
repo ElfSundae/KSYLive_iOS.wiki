@@ -13,7 +13,7 @@ KSYMoviePlayerController详细参考文档，请见[KSYMediaPlayer](https://gith
 
 # 二、KSYBgmPlayer 说明
 ## 2.1 升降调
-升降调功能是主播唱歌时伴奏的特效处理，即从低沉到高亢的一个过程，更适用于较专业的唱歌直播；金山云SDK支持-3至3从低沉到高亢的7个等级的调节，0为原始音效，具体等级可根据客户业务需求做自定义处理
+[升降调][3]功能是主播唱歌时伴奏的特效处理，即从低沉到高亢的一个过程，更适用于较专业的唱歌直播；金山云SDK支持-3至3从低沉到高亢的7个等级的调节，0为原始音效，具体等级可根据客户业务需求做自定义处理
 
 ## 2.2 Kit类接口说明
 * Kit类提供
@@ -138,3 +138,4 @@ NSString *testMp3 = [NSHomeDirectory() stringByAppendingPathComponent:@"Document
 
 [1]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYBgmPlayer.html
 [2]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYMoviePlayerController.html
+[3]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYBgmPlayer.html#//api/name/bgmPitch
