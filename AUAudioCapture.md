@@ -1,10 +1,14 @@
 ## 介绍
-  [KSYAUAudioCapture][1]基于iOS的AudioUnit接口实现的音频采集和处理功能. 
+与声音处理相关的模块有如下两个:
+*  [KSYAUAudioCapture][1]基于iOS的AudioUnit接口实现的音频采集和处理功能. 
+*  [KSYBGMPlayer][4]基于iOS的AudioQueue实现的背景音乐播放器.
 
   其中音频处理主要包括如下三种:
 1. [美声][2](混响)是主播声音叠加增强的过程，让直播现场效果更强；金山云SDK暂支持录音棚、演唱会、KTV、小舞台四种效果，四种效果依次不断增强
 2. [变声][3]是将主播声音变为搞怪的特效处理，能够增强互动时的趣味性；金山云SDK暂支持大叔、萝莉、庄重、机器人四种效果
-3. [升降调][4]是主播唱歌时伴奏的特效处理，即从低沉到高亢的一个过程，更适用于较专业的唱歌直播；金山云SDK支持-3至3从低沉到高亢的7个等级的调节，0为原始音效，具体等级可根据客户业务需求做自定义处理
+3. [升降调][5]是主播唱歌时伴奏的特效处理，即从低沉到高亢的一个过程，更适用于较专业的唱歌直播；金山云SDK支持-3至3从低沉到高亢的7个等级的调节，0为原始音效，具体等级可根据客户业务需求做自定义处理
+
+前两种为采集模块的功能, 第三种为播放音乐时的功能.
 
 ## 基本步骤
 * Kit类提供
@@ -29,7 +33,9 @@ _aCapDev = [[KSYAUAudioCapture alloc] init];
 _aCapDev.audioProcessingCallback = ^(CMSampleBufferRef buf){
 }
 ```
-# 混响场景
+# 混响场景 
+
+_aCapDev.reverbType = 3;
 
 * 取值及效果：
 ```
@@ -39,9 +45,13 @@ _aCapDev.audioProcessingCallback = ^(CMSampleBufferRef buf){
      reverbType ＝3;//KTV
      reverbType ＝4;//小舞台
 ```
-```
-@property(nonatomic, assign) int reverbType;
-```
+
+# 变声场景  
+
+_aCapDev.effecType = KSYAudioEffectType_ROBOT;
+
+取值范围请参见[文档][6]
+
 
 # 耳返
 
@@ -74,3 +84,8 @@ _aCapDev.audioProcessingCallback = ^(CMSampleBufferRef buf){
 
 
 [1]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYAUAudioCapture.html
+[2]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYAUAudioCapture.html#//api/name/reverbType
+[3]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYAUAudioCapture.html#//api/name/effectType
+[4]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYBgmPlayer.html
+[5]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYBgmPlayer.html#//api/name/bgmPitch
+[6]:http://ksvc.github.io/KSYLive_iOS/doc/html/Constants/KSYAudioEffectType.html
