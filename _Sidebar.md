@@ -27,7 +27,7 @@
 * [[预览截图|snapshoted]]
 * [[客户数据回调|dataforuser]]
 * [[耳返|micMonitor]]
-* [[美声|reverb]]
+* [[美声|AUAudioCapture]]
 * [[动态库|dylib]]
 * [[分辨率进阶设定|customOutputSize]]
 * [[纯音频推流|pureAudioStream]]
