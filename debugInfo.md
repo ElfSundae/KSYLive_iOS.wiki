@@ -116,7 +116,14 @@ _kit.streamerBase.droppedVideoFrames
 _kit.streamerBase.uploadedKByte
 ```
 
-#### 3.10 推流卡顿通知
+#### 3.10 当前码率大小
+
+通过KSYStreamerBase类的[currentUploadingKbps](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/currentUploadingKbpse)可获取当前实际推送的码率大小，统计周期为1秒，如果需要计算其它长度周期的码率，请自行计算，参考3.9
+```
+_kit.streamerBase.currentUploadingKbps
+```
+
+#### 3.11 推流卡顿通知
 当发现推流模块KSYNetStateCode为[KSYNetStateCode_SEND_PACKET_SLOW](http://ksvc.github.io/KSYLive_iOS/doc/html/Constants/KSYNetStateCode.html)，标识当前推流发送困难，将引入播放端卡顿。
 
 此时推流发送包时间过长，单次发送超过500毫秒。
@@ -143,7 +150,7 @@ _kit.streamerBase.uploadedKByte
 }
 ```
 
-### 3.11 获取QOS信息
+#### 3.12 获取QOS信息
 
 >备注：从v2.0.1版本开始支持该属性
 
@@ -153,7 +160,7 @@ _kit.streamerBase.uploadedKByte
 KSYStreamerQosInfo *info = _kit.streamerBase.qosInfo;
 ```
 
-#### (1) 缓冲区待发送数据的Size(单位为Bytes)
+##### (1) 缓冲区待发送数据的Size(单位为Bytes)
 * 缓冲区中待发送的音频数据Size
 ```
 info->audioBufferDataSize
@@ -164,7 +171,7 @@ info->audioBufferDataSize
 info->videoBufferDataSize
 ```
 
-#### (2) 缓冲区待发送数据的时长(单位为毫秒)
+##### (2) 缓冲区待发送数据的时长(单位为毫秒)
 * 缓冲区待发送的音频数据时长
 ```
 info->audioBufferTimeLength
@@ -175,7 +182,7 @@ info->audioBufferTimeLength
 info->videoBufferTimeLength
 ```
 
-#### (3) 缓冲区待发送数据的包个数
+##### (3) 缓冲区待发送数据的包个数
 * 缓冲区待发送的音频包个数
 ```
 info->audioBufferPackets
@@ -186,7 +193,7 @@ info->audioBufferPackets
 info->videoBufferPackets
 ```
 
-#### (4) 推送总数据Size(单位为Bytes)
+##### (4) 推送总数据Size(单位为Bytes)
 * 从开始推流到现在，总共推送的音频数据Size
 ```
 info->audioTotalDataSize
