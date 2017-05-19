@@ -105,11 +105,14 @@ _kit.streamerBase.audioCodec = KSYAudioCodec_AAC_HE;
 * 分辨率越高，需要的码率越高。
 * 视频场景越复杂，运动越剧烈，需要的码率也越高。
 ```
-默认参数：
+设置举例：
     _kit.streamerBase.videoInitBitrate = 500; // k bit ps
     _kit.streamerBase.videoMaxBitrate  = 800; // k bit ps
-    _kit.streamerBase.videoMinBitrate  = 200; // k bit ps
+    _kit.streamerBase.videoMinBitrate  = 0; // k bit ps
 ```
+
+> 我们推荐streamerBase.videoMinBitrate设置为0，则能更好地发挥码率自适应的效果
+
 ## 最大关键帧间隔
 最大关键帧间隔，一般说的GOP长度。每一个关键帧表示随机访问的点，但是关键帧的大小比非关键帧大很多。   
 关键帧间隔越小，表示关键帧越多，但是压缩率也会越低，请合理选择。  
