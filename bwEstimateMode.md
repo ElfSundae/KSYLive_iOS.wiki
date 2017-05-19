@@ -3,7 +3,7 @@
 
 > 该接口从v1.8.5后提供。
 
-###1.网络自适应模式类型
+### 1.网络自适应模式类型
 ```
 typedef NS_ENUM(NSUInteger, KSYBWEstimateMode) {
     /// 默认模式 (综合模式,比较平稳)
@@ -15,7 +15,7 @@ typedef NS_ENUM(NSUInteger, KSYBWEstimateMode) {
     KSYBWEstMode_Disable = 1000,
 };
 ```
-###2.网络自适应模式类型
+### 2.网络自适应模式类型
 ```
 /**
 @abstract   带宽估计模式
@@ -23,11 +23,12 @@ typedef NS_ENUM(NSUInteger, KSYBWEstimateMode) {
 */
 @property (nonatomic, assign) KSYBWEstimateMode bwEstimateMode;
 ```
+
 #### 2.1 视频码率上下限
 
 请参考[视频码率配置wiki](https://github.com/ksvc/KSYLive_iOS/wiki/streamerParams#%E8%A7%86%E9%A2%91%E7%A0%81%E7%8E%87)
 
-###3.使用方法
+### 3.使用方法
 ```
  _kit.streamerBase.bwEstimateMode   = KSYBWEstMode_Default;
 ```
