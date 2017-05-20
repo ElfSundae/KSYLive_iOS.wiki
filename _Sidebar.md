@@ -21,7 +21,6 @@
 * [[音频采集|AUAudioCapture]]
 
 ### 2.2 音频处理
-* [[立体声推流|stereo]]
 * [[背景音乐播放|BGM]]
 * [[耳返|micMonitor]]
 * [[美声|AUAudioCapture]]
@@ -33,18 +32,20 @@
 * [[水印|logomark]]
 * [[预览截图|snapshoted]]
 * [[分辨率进阶设定|customOutputSize]]
-* [[横屏推流| horizontaStream]]
 * [[画中画|pip]]
 
 ### 2.4 编码
+* [[立体声推流|stereo]]
 * [[h265编码|enableH265]]
 * [[场景编码|liveScene]]
+
 ### 2.5 推流
 * [网络状况探测](https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/nettracker)
 * [[动态帧率|dynamicFPS]]
 * [[带宽估计模式|bwEstimateMode]]
 
 ### 2.6 输入多样化
+* [[横屏推流| horizontaStream]]
 * [[半屏推流|HalfScreenStream]]
 * [[正方形推流|SquareStream]]
 * [[背景图片推流|BgpStream]]
