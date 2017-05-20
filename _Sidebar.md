@@ -43,6 +43,7 @@
 * [网络状况探测](https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/nettracker)
 * [[动态帧率|dynamicFPS]]
 * [[带宽估计模式|bwEstimateMode]]
+* [[边推边录(旁路录制)|bypassRecord]]
 
 ### 2.6 输入多样化
 * [[横屏推流| horizontaStream]]
@@ -55,7 +56,6 @@
 * [[后台推流|backgroupStream]]
 
 ### 2.7 集成
-* [[边推边录|bypassRecord]]
 * [[短视频录制|shortVideoRecord]]
 * [[连麦|https://github.com/ksvc/KSYRTCLive_iOS/wiki]]
 * [[客户数据回调|dataforuser]]
