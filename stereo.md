@@ -33,8 +33,8 @@ KSYAudioMixer.bStereo = YES
 | 音频编码器配置 | 编码器名称 | 测试序列|
 | -------- | -------- | -------- | 
 | [KSYAudioCodec_AAC_HE_V2][KSYAudioCodec]| AAC HE V2音频软件编码器| [ksvc_hev2_64kb_stereo]|
-| [KSYAudioCodec_AAC_HE][KSYAudioCodec] | faac音频软件编码器 | [ksvc_he_64kb_stereo]|
-| [KSYAudioCodec_AAC][KSYAudioCodec] | faac音频软件编码器 | N/A|
+| [KSYAudioCodec_AAC_HE][KSYAudioCodec] | FDK AAC音频软件编码器 | [ksvc_he_64kb_stereo]|
+| [KSYAudioCodec_AAC][KSYAudioCodec] | FDK AAC音频软件编码器 | N/A|
 | [KSYAudioCodec_AT_AAC][KSYAudioCodec] | iOS自带audiotoolbox音频编码器 | * [ksvc_atlc_64kb_stereo]* [ksvc_atlc_64kb_mono] |
 
 使用[测试序列][cv.mp3]，都使用64Kb的音频输出码率。
