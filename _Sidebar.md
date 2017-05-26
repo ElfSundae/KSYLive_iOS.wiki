@@ -44,6 +44,7 @@
 * [[动态帧率|dynamicFPS]]
 * [[带宽估计模式|bwEstimateMode]]
 * [[边推边录(旁路录制)|bypassRecord]]
+* [[后台推流|backgroupStream]]
 
 ### 2.6 输入多样化
 * [[横屏推流| horizontaStream]]
@@ -53,7 +54,6 @@
 * [[悬浮窗推流|floatWin]]
 * [ReplayKit录屏直播](https://github.com/ksvc/KSYDiversityLive_iOS/tree/master/KSYReplayKit)
 * [[动态横竖屏切换|dynamicOrientation]]
-* [[后台推流|backgroupStream]]
 
 ### 2.7 集成
 * [[短视频录制|shortVideoRecord]]
