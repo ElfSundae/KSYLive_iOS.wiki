@@ -7,6 +7,17 @@ KSYGPUStreamerKit 主要是将本SDK推流提供的组件化API组合到一起�
 * [KSYGPUStreamerKit.m](https://github.com/ksvc/KSYLive_iOS/blob/master/source/KSYGPUStreamerKit.m)
 * [KSYGPUStreamerKit.h](https://github.com/ksvc/KSYLive_iOS/blob/master/source/KSYGPUStreamerKit.h)
 
+### 1.1 其他kit
+[KSYGPUStreamerKit][KSYGPUStreamerKit]实现了基础的音视频采集、处理、编码和推流工作。如果希望其他个性化的操作：
+* 支持在线url，用于背景音播放；
+* 画中画推流
+* 录制播放画面
+* 背景图推流
+
+请移步：[多种开源kit代码](https://github.com/ksvc/KSYLive_iOS/tree/master/source)
+
+> **如果你有其他场景需要kit代码示例的，请开issue说明**
+
 ## 2. kit类中的子模块
 为了避免API重复封装，使用KSYGPUStreamerKit时，一些比较少用的操作还是通过其内部的组件成员进行的。
 * 视频采集相关的属性查询和操作可以通过 kit.vCapDev 进行
@@ -62,3 +73,5 @@ NSURL* _hostURL = [[NSURL alloc] initWithString:rtmpSrv];
 ```
 [kit setPinchZoomFactor:zoomFactor];
 ```
+
+[KSYGPUStreamerKit]:https://github.com/ksvc/KSYLive_iOS/wiki/KSYGPUStreamerKit_Guide
