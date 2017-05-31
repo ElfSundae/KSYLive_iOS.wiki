@@ -37,7 +37,7 @@
 ### 2.4 编码
 * [[立体声推流|stereo]]
 * [[h265编码|enableH265]]
-* [[场景编码|liveScene]]
+* [[场景编码/性能编码|liveScene]]
 
 ### 2.5 推流
 * [网络状况探测](https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/nettracker)
