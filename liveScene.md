@@ -64,6 +64,7 @@ typedef NS_ENUM(NSUInteger, KSYVideoEncodePerformance) {
 设置场景和视频编码性能档次（在这里的代码中仅仅是为了展示设置方法，客户可以根据实际情况来配置）
 - (void) updateStreamCfg: (BOOL) bStart {
     _kit.streamerBase.liveScene       =  KSYLiveScene_Default;（通用场景）
+    _kit.streamerBase.recScene        =  KSYRecScene_ConstantBitRate;（恒定码率场景）
     _kit.streamerBase.videoEncodePerf =  KSYVideoEncodePer_LowPower;（低功耗模式）
 }
 推流：
