@@ -29,7 +29,16 @@ typedef NS_ENUM(NSUInteger, KSYLiveScene) {
 ```
 > 只支持KSYVideoCodec_X264
 
-#### 2.2 视频编码性能档次
+#### 2.2 录制场景展示：
+typedef NS_ENUM(NSUInteger, KSYRecScene) {
+    /// 恒定码率场景
+    KSYRecScene_ConstantBitRate = 0,
+    /// 恒定质量场景
+    KSYRecScene_ConstantQuality,
+};
+> 只支持KSYVideoCodec_X264
+
+#### 2.3 视频编码性能档次
 ```
 typedef NS_ENUM(NSUInteger, KSYVideoEncodePerformance) {
     /// 低功耗:  cpu资源消耗低一些,视频质量差一些
@@ -48,7 +57,7 @@ typedef NS_ENUM(NSUInteger, KSYVideoEncodePerformance) {
    * KSYVideoEncodePer_HighPerformance对应Video Toolbox H.264 high profile编码；
 希望提升硬编情况下压缩性能，请使用KSYVideoEncodePer_HighPerformance档
 
-#### 2.2 设置方法
+#### 2.4 设置方法
 ```
 设置场景和视频编码性能档次（在这里的代码中仅仅是为了展示设置方法，客户可以根据实际情况来配置）
 - (void) updateStreamCfg: (BOOL) bStart {
