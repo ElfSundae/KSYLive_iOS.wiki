@@ -30,12 +30,14 @@ typedef NS_ENUM(NSUInteger, KSYLiveScene) {
 > 只支持KSYVideoCodec_X264
 
 #### 2.2 录制场景展示：
+```
 typedef NS_ENUM(NSUInteger, KSYRecScene) {
     /// 恒定码率场景
     KSYRecScene_ConstantBitRate = 0,
     /// 恒定质量场景
     KSYRecScene_ConstantQuality,
 };
+```
 > 只支持KSYVideoCodec_X264
 
 #### 2.3 视频编码性能档次
