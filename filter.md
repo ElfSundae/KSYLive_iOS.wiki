@@ -10,7 +10,9 @@
 |[KSYBeautifyFaceFilter][5] |白皙|中|强|低|是|
 |[KSYBeautifyProFilter][6]|粉嫩|中|强|中|是|
 
->效果描述是只针对默认效果，后两个滤镜的三种效果参数可独立调节,其余滤镜只能设置等级,详见接口
+> KSYBeautifyProFilter中传入参数(1、2、3、4)区别仅仅在于磨皮，其中1比较柔和，但在较亮的场景下，画面会比较朦胧。3(natural)相对更加清晰，4最清晰。2和4相对1和3，计算更复杂。总体清晰度1<3<2<=4，处理速度(1=3)>(2=4)。
+
+> 效果描述是只针对默认效果，后两个滤镜的三种效果参数可独立调节,其余滤镜只能设置等级,详见接口
 
 ### 美颜视频效果
 [![ScreenShot](https://raw.githubusercontent.com/wiki/ksvc/KSYLive_iOS/images/beauty-bilibili.png)](http://www.bilibili.com/video/av7039845/)
