@@ -12,7 +12,7 @@
 * v1.9.5(含)  支持切后台音视频流发送, 避免出现一段时间视频缺失导致推拉链路上的问题
 
 #### 后台采集权限配置方法
-在工程的 Capability 中开启Backgroud Modes,并勾选Audio,AirPlay,and Picture in Picture.
+在工程的 Capability 中开启Background Modes,并勾选Audio,AirPlay,and Picture in Picture.
 
 ![setAudio](images/setBackgrounAudio.png)
 
