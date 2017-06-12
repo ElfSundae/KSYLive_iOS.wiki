@@ -57,10 +57,10 @@
 
 ### 2.7 集成
 * [[短视频录制|shortVideoRecord]]
-* [[连麦|https://github.com/ksvc/KSYRTCLive_iOS/wiki]]
 * [[客户数据回调|dataforuser]]
 * [[动态库|dylib]]
 * [[应用内录屏|https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/playerRecord]]
+* [[短视频编辑|https://github.com/ksvc/KSYMediaEditorKit_iOS]
 
 ## 3. 第三方功能
 * [脸萌--FaceUnitySDK动态贴纸](https://github.com/ksvc/KSYDiversityLive_iOS/tree/master/FaceUnitySDK)
