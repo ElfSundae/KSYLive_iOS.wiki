@@ -1,2 +1,2 @@
-<a href="#wiki-content"><img src="https://avatars1.githubusercontent.com/u/16359966?v=3&s=34" border="0" alt="Top" /></a>
+<a href="#wiki-content"><img src="https://assets-cdn.github.com/images/modules/logos_page/GitHub-Mark.png" border="0" alt="Top" width="34" /></a>
 <a href="http://www.ksyun.com/"><img src="https://raw.githubusercontent.com/wiki/ksvc/KSYLive_Android/images/logo.png" border="0" alt="金山云计算" align="right"/></a>
