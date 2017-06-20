@@ -87,3 +87,6 @@
 ## 7. [在线API文档](http://ksvc.github.io/KSYLive_iOS/doc/html/index.html)
 
 ## 8. [[FAQ|FAQ]]
+
+## 9. [联系我们](http://www.ksyun.com)
+![金山云计算](https://raw.githubusercontent.com/wiki/ksvc/KSYLive_iOS/images/qqgroup.jpg)
