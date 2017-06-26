@@ -42,8 +42,6 @@ _drawPic = [[GPUImagePicture alloc] initWithImage:img];
 ```
 [brushKit startPreview:self.view];
 ```
-视频画面通过[bgPic processImage]来获取，同时回调时将gpuToStr.bAutoRepeat设置为YES，以达到重复送同一张背景图片的目的。
-
 #### 2.4 启动推流
 ```
 NSString *rtmpSrv  = @"rtmp://test.uplive.ksyun.com/live/888";
