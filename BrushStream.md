@@ -58,4 +58,3 @@ NSURL* _hostURL = [[NSURL alloc] initWithString:rtmpSrv];
 [brushKit stopPreview];
 ```
 ### 3. 效果演示
-![悬浮窗效果](images/floatWin.png)
