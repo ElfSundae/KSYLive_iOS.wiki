@@ -34,7 +34,7 @@ _kit.captureState
 * 通过KSYGPUStreamerKit类的[videoFPS](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYGPUStreamerKit.html#//api/name/videoFPS)可获取当前采集帧率
 
 ```
-[_kit.streamerBase getCurCaptureStateName]
+_kit.videoFPS
 ```
 
 ### 3. 推流状态相关
@@ -78,7 +78,7 @@ _kit.streamerBase.encodeVKbps
 
 #### 3.5 当前编码的音频码率大小
 
-通过KSYStreamerBase类的[encodeAKbps](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/encodeAKbps)可获取当前编码的音频码率大小，每一秒钟更新一次，更新的是一秒观察区间的编码音频码率。
+通过KSYStreamerBase类的[encodeAKbps](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/encodeAKbps)可获取当前编码的音频码率大小，每一秒钟更新一次，更新的是一秒观察区间的编码音频码率
 
 ```
 _kit.streamerBase.encodeAKbps
@@ -86,7 +86,7 @@ _kit.streamerBase.encodeAKbps
 
 #### 3.6 当前编码的平均视频帧率
 
-通过KSYStreamerBase类的[encodingFPS](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/encodingFPS)可获取当前编码的平均视频帧率，每一秒钟更新一次，更新的是一秒观察区间的视频帧率
+通过KSYStreamerBase类的[encodingFPS](http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYStreamerBase.html#//api/name/encodingFPS)可获取当前编码的平均视频帧率，每一秒钟更新一次，更新的是一秒观察区间的视频帧率，如果需要其他长度的观察区间的统计结果，请参考3.7自行计算
 
 ```
 _kit.streamerBase.encodingFPS
