@@ -58,3 +58,4 @@ NSURL* _hostURL = [[NSURL alloc] initWithString:rtmpSrv];
 [brushKit stopPreview];
 ```
 ### 3. 效果演示
+[画笔演示](./video/IMG_0014.MOV)
