@@ -28,6 +28,7 @@ _drawView.frame = _drawViewRect;
 //画线
 - (void)touchesMoved:(NSSet *)touches withEvent:(UIEvent *)event；
 ```
+KSYDrawingView是我们定义的一个简单画笔图层演示类，用户可以根据画图需求自己来定义
 
 #### 2.2 添加推流画笔图层
 ```
