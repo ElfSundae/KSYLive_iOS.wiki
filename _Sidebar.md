@@ -51,6 +51,7 @@
 * [[半屏推流|HalfScreenStream]]
 * [[正方形推流|SquareStream]]
 * [[背景图片推流|BgpStream]]
+* [[画笔推流|BrushStream]]
 * [[悬浮窗推流|floatWin]]
 * [ReplayKit录屏直播](https://github.com/ksvc/KSYDiversityLive_iOS/tree/master/KSYReplayKit)
 * [[动态横竖屏切换|dynamicOrientation]]
