@@ -3,6 +3,11 @@
 ### 1. 使用场景
 在直播过程中，主播使用画笔画出任意文字、图形等，通过与摄像头画面合成后，再一起推送给观众端，该功能从v2.4.0版本引入
 
+### 1.1 效果演示
+
+![画笔演示](images/brushStreamer.gif)
+
+
 ### 2. 使用示例
 * 先构造kit类的实例
 ```
@@ -58,5 +63,3 @@ NSURL* _hostURL = [[NSURL alloc] initWithString:rtmpSrv];
 ```
 [brushKit stopPreview];
 ```
-### 3. 效果演示
-![画笔演示](images/brushStreamer.gif)
