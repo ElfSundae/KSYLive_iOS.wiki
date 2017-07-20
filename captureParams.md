@@ -45,6 +45,7 @@ kit类中, 添加了cropFilter 用来修正宽高比, 比如采集的分辨率�
 当两个属性不相同时, streamDimension会直接对预览的视图进行缩放, 得到推流的画面.
 * 注意: 需要用户自行保证streamDimension和previewDimension的宽高比, 如果两者宽高比不同, 观众看到的画面可能是变形了的
 * 注意: 如果streamDimension大于previewDimension, 观众看到的画面质量并不一定更好,因为数据源的尺寸决定了质量的上限
+* 建议: capPreset == previewDimension >= streamDimension
 
 ## 采集帧率
 采集帧率就是每秒采集和编码的视频帧数，建议软编时，设置为15fps左右，硬编码可以设置为24fps。设置过高容易导致设备发热严重。
