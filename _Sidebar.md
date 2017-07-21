@@ -41,8 +41,9 @@
 
 ### 2.5 推流
 * [网络状况探测](https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/nettracker)
-* [[动态帧率|dynamicFPS]]
-* [[带宽估计模式|bwEstimateMode]]
+* [[网络自适应|networkAdaptor]]
+    * [[动态帧率|dynamicFPS]]
+    * [[带宽估计模式|bwEstimateMode]]
 * [[边推边录(旁路录制)|bypassRecord]]
 * [[后台推流|BackgroundStream]]
 
