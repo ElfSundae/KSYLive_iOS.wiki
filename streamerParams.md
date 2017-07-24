@@ -53,24 +53,25 @@ _kit.streamerBase.audioCodec = KSYAudioCodec_AAC_HE;
 
 * 当网络状况差时，自动下调码率，牺牲视频质量，保证视频流畅度。
 * 网络状况变好时，自动上调码率，恢复视频质量。
-开启码率自适应
+
+
 ```
-默认参数（默认开启码率自适应）：
- _kit.streamerBase.bwEstimateMode   = KSYBWEstMode_Default;
-```
-关闭码率自适应
-```
- _kit.streamerBase.bwEstimateMode   = KSYBWEstMode_Disable;
+   默认参数（默认开启码率自适应）：
+   //开启码率自适应 
+   _kit.streamerBase.bwEstimateMode   = KSYBWEstMode_Default;
+
+   //关闭码率自适应
+   _kit.streamerBase.bwEstimateMode   = KSYBWEstMode_Disable;
 ```
 
 当码率调整时，会有相应的事件通知。详情请查看[带宽估计模式](bwEstimateMode)
 ```
-注册通知：
+//注册通知：
 [[NSNotificationCenter defaultCenter] addObserver:self
                                              selector:@selector(onNetStateEvent:)
                                                  name:KSYNetStateEventNotification
                                                object:nil];
-响应事件：
+//响应事件：
 - (void) onNetStateEvent:(NSNotification *)notification {
     KSYNetStateCode netEvent = _kit.streamerBase.netStateCode;
     if ( netEvent == KSYNetStateCode_SEND_PACKET_SLOW ) {
@@ -83,7 +84,7 @@ _kit.streamerBase.audioCodec = KSYAudioCodec_AAC_HE;
         NSLog(@"bitrate dropping" );
     }
 }
-移除通知：
+//移除通知：
 [[NSNotificationCenter defaultCenter] removeObserver:self
                                                     name:KSYNetStateEventNotification
                                                   object:nil];
@@ -105,7 +106,7 @@ _kit.streamerBase.audioCodec = KSYAudioCodec_AAC_HE;
 * 分辨率越高，需要的码率越高。
 * 视频场景越复杂，运动越剧烈，需要的码率也越高。
 ```
-设置举例：
+//设置举例：
     _kit.streamerBase.videoInitBitrate = 500; // k bit ps
     _kit.streamerBase.videoMaxBitrate  = 800; // k bit ps
     _kit.streamerBase.videoMinBitrate  = 0; // k bit ps
@@ -118,13 +119,13 @@ _kit.streamerBase.audioCodec = KSYAudioCodec_AAC_HE;
 关键帧间隔越小，表示关键帧越多，但是压缩率也会越低，请合理选择。  
 默认值为 3秒。实际生效方式为  3* videoFPS。 比如15帧每秒，则每45帧有一个关键帧。
 ```
-默认参数：
+//默认参数：
 _kit.maxKeyInterval = 3;
 ```
 ## 音频码率
 本SDK采用 AAC进行音频编码，faac音频码率推荐为48kbps，at_aac音频码率推荐为64kbps。
 ```
-默认参数：
+//默认参数：
 _kit.streamerBase.audiokBPS = 48;//kbps
 ```
 
