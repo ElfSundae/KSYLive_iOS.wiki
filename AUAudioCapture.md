@@ -51,7 +51,13 @@ _aCapDev.reverbType = 3;
 _aCapDev.effecType = KSYAudioEffectType_ROBOT;
 
 取值范围请参见[文档][6]
-
+```
+   KSYAudioEffectType_NONE = 0; //关闭
+   KSYAudioEffectType_MALE = 1; //大叔
+   KSYAudioEffectType_FEMALE = 2; //萝莉
+   KSYAudioEffectType_HEROIC = 3; //庄重
+   KSYAudioEffectType_ROBOT = 4; //机器人
+```
 
 # 耳返
 
