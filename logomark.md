@@ -47,7 +47,8 @@ _kit.textLable.text = [_dateFormatter stringFromDate:now];
 其实实现方法,跟静态图片水印一样, 只是需要加上特定格式图片解码和定时刷新.
 大家可以自己找需要支持的格式的解码库, 我们demo中使用了[YYImage](https://github.com/ibireme/YYImage), 解码gif和apng
 
-```
+```objective-c
+// 载入动画图片到解码器, 并启动timer,按图片的帧率进行刷新
 - (void) setupAnimateLogo:(NSString*)path {
     NSData *data = [NSData dataWithContentsOfFile:path];
     [_dlLock lock];
@@ -61,7 +62,7 @@ _kit.textLable.text = [_dateFormatter stringFromDate:now];
                            forMode:NSRunLoopCommonModes];
     }
 }
-
+// 更新画面内容, 让画面动起来
 - (void) updateAnimateLogo {
     if (_animateDecoder==nil) {
         return;
@@ -75,7 +76,7 @@ _kit.textLable.text = [_dateFormatter stringFromDate:now];
     _animateIdx = (_animateIdx+1)%_animateDecoder.frameCount;
     [_dlLock unlock];
 }
-
+// timer 回调, 这里主要需要注意的是帧率的设定
 - (void)displayLinkCallBack:(CADisplayLink *)link {
     dispatch_async( dispatch_get_global_queue(0, 0), ^(){
         if (_animateDecoder) {
@@ -83,7 +84,7 @@ _kit.textLable.text = [_dateFormatter stringFromDate:now];
             // 读取 图像的 duration 来决定下一帧的刷新时间
             // 也可以固定设置为一个值来调整动画的快慢程度
             NSTimeInterval delay = [_animateDecoder frameDurationAtIndex:_animateIdx];
-            if (delay < 0.04) {
+            if (delay < 0.04) { // 太高的帧率(比采集帧率高)最后观众端可能看不到所有的画面, 会丢帧
                 delay = 0.04;
             }
             if (_dlTime < delay) return;
