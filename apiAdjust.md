@@ -1,4 +1,9 @@
 ## 接口变动历史
+接口变动在每次发布的[release note](https://github.com/ksvc/KSYLive_iOS/releases)中查看
+### v2.5.1
+* 参见 [release note](https://github.com/ksvc/KSYLive_iOS/releases/tag/v2.5.1)
+### v2.5.0
+* 参见 [release note](https://github.com/ksvc/KSYLive_iOS/releases/tag/v2.5.0)
 ### v2.4.0
 * 参见 [release note](https://github.com/ksvc/KSYLive_iOS/releases/tag/v2.4.0)
 ### v2.3.0
