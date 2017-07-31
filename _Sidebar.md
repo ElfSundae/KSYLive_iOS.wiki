@@ -29,7 +29,7 @@
 ### 2.3 视频处理
 * [[美颜|filter]]
 * [[预览和推流分别镜像|mirrored]]
-* [[水印|logomark]]
+* [[水印(静态/动态)图片|logomark]]
 * [[预览截图|snapshoted]]
 * [[分辨率进阶设定|customOutputSize]]
 * [[画中画|pip]]
