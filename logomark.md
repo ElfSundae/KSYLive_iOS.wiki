@@ -1,7 +1,10 @@
-# 添加水印
-水印的添加可以参考 [[图层混合|picMixer]],  所谓水印其实就是一张半透明的图片叠加在预览视图上.
+# 水印(静态/动态图片或文字)
+所谓水印其实就是一张半透明的图片叠加在预览视图的指定位置上. 
+这里介绍的添加水印的方法是在视频编码前直接叠加到视频画面中去, 这样主播和观众看到的内容是一致的, 主要用到接口是[[图层混合|picMixer]].
 
-## 图片水印
+## 静态图片水印
+最常见的图片水印主要是将公司的logo等内容放到视频的某个角上.
+
 * 导入图片 (任意方式导入, 这里用GPUImagePicture来载入, url 是对应图片的地址)
 ```
 _kit.logoPic  = [[GPUImagePicture alloc] initWithURL: url];
@@ -39,5 +42,57 @@ _kit.textLable.text = [_dateFormatter stringFromDate:now];
 [_kit updateTextLable];
 ```  
     
-## 根据推流方向动态切换水印方向
-暂不支持切换推流方向时更改水印方向，后续将支持该功能，敬请期待.
+## 动态图片水印
+有时需要引入动画版的水印, 比如gif/apng等格式的小动画.
+其实实现方法,跟静态图片水印一样, 只是需要加上特定格式图片解码和定时刷新.
+大家可以自己找需要支持的格式的解码库, 我们demo中使用了[YYImage](https://github.com/ibireme/YYImage), 解码gif和apng
+
+```
+- (void) setupAnimateLogo:(NSString*)path {
+    NSData *data = [NSData dataWithContentsOfFile:path];
+    [_dlLock lock];
+    _animateDecoder = [YYImageDecoder decoderWithData:data scale:2.0];
+    [_dlLock unlock];
+    _animateIdx = 0;
+    _dlTime = 0;
+    if(!_displayLink){
+        _displayLink = [CADisplayLink displayLinkWithTarget:self selector:@selector(displayLinkCallBack:)];
+        [_displayLink addToRunLoop:[NSRunLoop currentRunLoop]
+                           forMode:NSRunLoopCommonModes];
+    }
+}
+
+- (void) updateAnimateLogo {
+    if (_animateDecoder==nil) {
+        return;
+    }
+    [_dlLock lock];
+    YYImageFrame* frame = [_animateDecoder frameAtIndex:_animateIdx
+                                       decodeForDisplay:NO];
+    if (frame.image) {
+        _kit.logoPic = [[GPUImagePicture alloc] initWithImage:frame.image];
+    }
+    _animateIdx = (_animateIdx+1)%_animateDecoder.frameCount;
+    [_dlLock unlock];
+}
+
+- (void)displayLinkCallBack:(CADisplayLink *)link {
+    dispatch_async( dispatch_get_global_queue(0, 0), ^(){
+        if (_animateDecoder) {
+            _dlTime += link.duration;
+            // 读取 图像的 duration 来决定下一帧的刷新时间
+            // 也可以固定设置为一个值来调整动画的快慢程度
+            NSTimeInterval delay = [_animateDecoder frameDurationAtIndex:_animateIdx];
+            if (delay < 0.04) {
+                delay = 0.04;
+            }
+            if (_dlTime < delay) return;
+            _dlTime -= delay;
+            [self updateAnimateLogo];
+        }
+    });
+}
+```
+
+
+
