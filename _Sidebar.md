@@ -56,7 +56,7 @@
 * [[静态贴纸推流|StaticDecalsStream]]
 * [[悬浮窗推流|floatWin]]
 * [ReplayKit录屏直播](https://github.com/ksvc/KSYDiversityLive_iOS/tree/master/KSYReplayKit)
-* [[动态横竖屏切换|dynamicOrientation]]
+* [[动态横竖屏切换|rotate]]
 * [[桌面录制、手游直播|https://github.com/ksvc/KSYAirStreamer_iOS]]
 
 ### 2.7 集成
