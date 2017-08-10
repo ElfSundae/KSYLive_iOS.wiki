@@ -3,12 +3,14 @@
 *  [KSYAUAudioCapture][1]基于iOS的AudioUnit接口实现的音频采集和处理功能. 
 *  [KSYBGMPlayer][4]基于iOS的AudioQueue实现的背景音乐播放器.
 
-  其中音频处理主要包括如下三种:
+  其中音频处理主要包括如下四种:
 1. [美声][2](混响)是主播声音叠加增强的过程，让直播现场效果更强；金山云SDK暂支持录音棚、演唱会、KTV、小舞台四种效果，四种效果依次不断增强
 2. [变声][3]是将主播声音变为搞怪的特效处理，能够增强互动时的趣味性；金山云SDK暂支持大叔、萝莉、庄重、机器人四种效果
-3. [升降调][5]是主播唱歌时伴奏的特效处理，即从低沉到高亢的一个过程，更适用于较专业的唱歌直播；金山云SDK支持-3至3从低沉到高亢的7个等级的调节，0为原始音效，具体等级可根据客户业务需求做自定义处理
+3. [降噪][7] 是对主播声音的处理, 将背景噪声过滤掉, 使主播的声音更清晰； 金山云SDK支持4档不同强度的噪声抑制,可以根据具体场景选择.
+4. [升降调][5]是主播唱歌时伴奏的特效处理，即从低沉到高亢的一个过程，更适用于较专业的唱歌直播；金山云SDK支持-3至3从低沉到高亢的7个等级的调节，0为原始音效，具体等级可根据客户业务需求做自定义处理
 
-前两种为采集模块的功能, 第三种为播放音乐时的功能.
+
+前三种为采集模块的功能, 最后一种为播放音乐时的功能.
 
 ## 基本步骤
 * Kit类提供
@@ -66,6 +68,14 @@ _aCapDev.effecType = KSYAudioEffectType_ROBOT;
 @property(nonatomic, assign) BOOL bPlayCapturedAudio;
 ```
 
+# 降噪
+
+* 噪声抑制处理的等级(默认为KSYAudioNoiseSuppress_HIGH)
+* 设置为KSYAudioNoiseSuppress_OFF 可以关闭噪声抑制
+```
+@property (nonatomic, assign) KSYAudioNoiseSuppress noiseSuppressionLevel
+```
+
 # 声音音量
 
 * 取值从0.0~1.0;
@@ -95,3 +105,4 @@ _aCapDev.effecType = KSYAudioEffectType_ROBOT;
 [4]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYBgmPlayer.html
 [5]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYBgmPlayer.html#//api/name/bgmPitch
 [6]:http://ksvc.github.io/KSYLive_iOS/doc/html/Constants/KSYAudioEffectType.html
+[7]:http://ksvc.github.io/KSYLive_iOS/doc/html/Constants/KSYAudioNoiseSuppress.html
