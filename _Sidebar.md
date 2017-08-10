@@ -25,6 +25,7 @@
 * [[耳返|micMonitor]]
 * [[美声|AUAudioCapture]]
 * [[纯音频推流|pureAudioStream]]
+* [[采集降噪|micAudioNoiseSuppress]]
 
 ### 2.3 视频处理
 * [[美颜|filter]]
