@@ -55,8 +55,8 @@ _kit.streamerBase.streamErrorCode
 * 请通过[api速查查询KSYStreamErrorCode](http://ksvc.github.io/KSYLive_iOS/doc/html/Constants/KSYStreamErrorCode.html)
 
 
-| 状态名称 | value| 状态说明 |
-|:----------:|:--------:|:-------:|
+| 状态名称 | value| 状态说明 | 备注 |
+|:----------:|:--------:|:-------:|:------:|
 | KSYStreamErrorCode_NONE | 0|正常无错误 |
 |  KSYStreamErrorCode_KSYAUTHFAILED |1| SDK 鉴权失败 (暂时正常推流5~8分钟后终止推流)(KSY 自定义，已经不会出现) |
 | KSYStreamErrorCode_ENCODE_FRAMES_FAILED|2|当前帧编码失败|
@@ -80,4 +80,12 @@ _kit.streamerBase.streamErrorCode
 | KSYStreamErrorCode_<br>RTMP_Publish_failed|20| 跟RTMP服务器完成握手后,向{appname}/{streamname} 推流失败|
 |KSYStreamErrorCode_AV_SYNC_ERROR| 21|音视频同步失败 (输入的音频和视频的时间戳的差值超过5s)|
 |KSYStreamErrorCode_INVALID_ADDRESS| 22|非法地址(地址为空或url中的协议或本地文件的后缀SDK不支持, 请检查)|
-
+|KSYStreamErrorCode_NETWORK_UNREACHABLE|23|开始推流时发现网络不通|v2.0.3+|
+|KSYStreamErrorCode_RTMP_GetUserIdFailed|24|获取user id失败 (KSY 自定义)|v2.6.0+|
+|KSYStreamErrorCode_RTMP_AkAndUserIsNotMatch|25|AK和user id不匹配 (KSY 自定义)|v2.6.0+|
+|KSYStreamErrorCode_RTMP_GetServerInfoFailed|26|获取服务器信息失败 (KSY 自定义)|v2.6.0+|
+|KSYStreamErrorCode_RTMP_IllegalOutsideUrl|27|非法的外部url (KSY 自定义)|v2.6.0+|
+|KSYStreamErrorCode_RTMP_OutsideAuthFailed|28|外部鉴权失败 (KSY 自定义)|v2.6.0+|
+|KSYStreamErrorCode_RTMP_SimpleAuthFailed|29|简单鉴权失败(KSY 自定义)|v2.6.0+|
+|KSYStreamErrorCode_RTMP_InvalidAuthType|30|无效的鉴权类型 (KSY 自定义)|v2.6.0+|
+|KSYStreamErrorCode_RTMP_IllegalUserId|31|非法的user id (KSY 自定义)|v2.6.0+|
