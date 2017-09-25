@@ -16,7 +16,7 @@ _kit.streamerBase.bWithAudio = YES;
 * **提醒**   
 推流过程中请勿更改bWithVideo的设置.     
 开关音视频, 会导致后续环节, 比如源站, CDN和播放等环节出现卡顿等异常现象.  
-如果需要临时开关, 请参考[后台推流](https://github.com/ksvc/KSYLive_iOS/wiki/backgroupStream)的实现(即冻结音视频).
+如果需要临时开关, 请参考[[后台推流|BackgroundStream]]的实现(即冻结音视频).
 
 ### 3. 资源占用
 |配置类型 |音视频推流| 纯音频推流|机型|
