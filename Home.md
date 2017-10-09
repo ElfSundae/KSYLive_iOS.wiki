@@ -34,7 +34,7 @@ KSYStreamer 主要提供了在iOS设备上音视频从采集，处理，压缩�
   * [KSYAudioMixer][8]: 提供混音功能，主要用于将不同来源的音频混合成一路，通过回调将混合后的音频送出
   * [KSYGPUPicOutput][9]:为适配GPUImage到推流的类，负责将GPU上的图像导出到内存中, 支持BGRA/NV12/I420等常见格式, 支持裁剪和缩放
 * **[KSYStreamerBase][10]**: 为基础推流类，封装了压缩和RTMP推流的功能，将送入的图像和音频压缩好之后,完成推流
-* [KSYGPUView][12]:  第三方库GPUImage提供的预览视图
+* [KSYGPUView][12]:  基于第三方库GPUImage实现的预览视图，可以接在滤镜后面， 将滤镜处理后的内容显示在试图上
 * **[KSYGPUStreamerKit][11]**: 作为简易接口，封装了以上各个组件的创建和连接工作，屏蔽了组合的细节，但是稍微牺牲了一些灵活性。
 
 [1]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYAVFCapture.html
