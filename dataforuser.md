@@ -11,7 +11,8 @@
 * 美颜后的视频数据回调
 ```
     _kit.picOutput.videoProcessingCallback = ^(CVPixelBufferRef pixelBuffer, CMTime timeInfo ){
-        processVideo(sampleBuffer,timeInfo);
+        processVideo(pixelBuffer,timeInfo);
+        _kit.KSYStreamerBase(pixelBuffer,timeInfo);
     };
      kit component数据传递流程：_kit.KSYAVFCapture -> _kit.KSYGUPFilter ->_kit.KSYGUPView(显示)
                                                           |
