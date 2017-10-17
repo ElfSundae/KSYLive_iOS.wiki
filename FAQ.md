@@ -39,3 +39,7 @@
 1. 以下两个pod地址有什么区别呢?      
     pod 'libksygpulive/libksygpulive'  # 从cocoapod官方库Trunk获取spec, 从github下载sdk    
     pod 'libksygpulive_ks3/libksygpulive'  # 从cocoapod官方库Trunk获取spec, 从金山云存储 ks3 下载sdk (国内速度较快)
+1. 启动推流后卡住怎么办?      
+    参考[wiki][1]中的说明
+
+[1]:https://github.com/ksvc/KSYLive_iOS/wiki/streamStat#%E5%90%AF%E5%8A%A8%E6%8E%A8%E6%B5%81%E5%90%8E%E5%8D%A1%E4%BD%8F
