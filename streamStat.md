@@ -63,3 +63,11 @@ _kit.streamerBase.streamErrorCode
 
 ## 错误处理和重连
 请见 [错误处理中的，自动重连实现](retryConnect)
+
+## 启动推流后卡住
+如果调用 开启推流接口 [kit.streamerBase startStream:url] 后, 一直卡在connecting 状态, 没有错误通知. 这种情况请检查音视频数据是否有正常通过 process系列接口送入. 默认情况下 streamerBase 需要同时接收到音频数据和视频数据之后才能开始推流.  如果你们只调用了 processVideoSampleBuffer, 送入视频数据, streamerBase会一直等待音频数据; 反之,如果只调用了 processAudioSampleBuffer 送入一捏数据, 也会一直等待视频数据. 
+
+如果是自定义的推流, 不需要音频, 可以通过streamerBase.bWithAudio = NO 来关闭音频通路
+同理, 如果不需要视频, 可以通过streamerBase.bWithVideo = NO 来关闭视频频通路
+
+
