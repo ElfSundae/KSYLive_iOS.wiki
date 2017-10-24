@@ -73,10 +73,13 @@ sf.effectType = KSYGPUEffectType_Sweety;
 | 31 | Walden      | 候鸟    |\*31_*.png | v2.9.1 |
 | 32 | Xproll      | 淡雅    |\*32_*.png | v2.9.1 |
 
-##  4. KSYGPUResource.bundle 相关
-1. 如果只需要其中的一个或几个效果(而不是全部), 可以不引入KSYGPUResource.bundle, 只需要将选中效果对应的png资源文件放到main bundle中即可.
+>> 表格中, \* 表示通配符, 说明对应的效果需要多个资源文件,但是对应的资源文件都是用改效果的effectIdx作为前缀的
+>> 有的效果,相互之间会公用一些资源文件, 所以有的资源文件的前缀有多个effectIdx,用下划线分隔开了,比如19_23_31_32_vignette_map.png在effectIdx的19,23,31和32等4个效果中都有用到
 
-2. 美颜滤镜 KSYBeautifyFaceFilter 和 KSYBeautifyProFilter 只依赖 KSYGPUResource.bundle 中 0_ 开头的png文件, 如果只需要美颜滤镜, 也可以不引入KSYGPUResource.bundle, 只需要将0_开头的资源文件放到main bundle中即可. 比如(0_hongrun2.png, 0_meibai.png, 0_pink.png ) 
+##  4. KSYGPUResource.bundle 相关
+1. 资源文件的下载地址在[这里][7]
+2. 如果只需要其中的一个或几个效果(而不是全部), 可以不引入KSYGPUResource.bundle, 只需要将选中效果对应的png资源文件放到main bundle中即可. 对应的依赖关系,请参照上图, 直观的说就是将以效果的effectIdx为前缀的png图片引入即可. 单独挑选时请注意有的效果需要多个图片.比如KSYGPUEffectType_Xproll, effectIdx为32, 需要依赖(*32*_xpro_map.png, 19_23_31_*32*_vignette_map.png 等两个图片)
+3. 美颜滤镜 KSYBeautifyFaceFilter 和 KSYBeautifyProFilter 只依赖 KSYGPUResource.bundle 中 0_ 开头的png文件, 如果只需要美颜滤镜, 也可以不引入KSYGPUResource.bundle, 只需要将0_开头的资源文件放到main bundle中即可. 比如(0_hongrun2.png, 0_meibai.png, 0_pink.png ) 
 
 ## 5.自定义滤镜
 用户如果需要自定义滤镜，滤镜必须是继承GPUImageOutput类的，而且实现了GPUImageInput协议，使用方法参考下面的示例。
