@@ -38,7 +38,7 @@ sf.effectType = KSYGPUEffectType_Sweety;
 
 ### effectIdx 与描述的对应关系如下:
 
-| effectIdx| KSYGPUEffectType |名称及效果| 资源文件名称 | 引入版本 |
+| idx | KSYGPUEffectType |名称及效果| 资源文件名称 | 引入版本 |
 | :---:| :---:| :---:|  ---:| ---:| 
 |1  |  Freshy          | 小清新 |1_xiaoqingxin.png | v1.8.1 |
 |2  |  Beauty          | 靓丽 |2_liangli.png | v1.8.1 |
@@ -47,9 +47,9 @@ sf.effectType = KSYGPUEffectType_Sweety;
 |5  |  Blue            | 蓝调 |5_landiao.png | v1.8.1 |
 |6  |  Nostalgia       | 老照片 |6_laozhaop.png | v1.8.1 |
 |7  |  Sakura          | 樱花 |7_yinghua.png | v2.1.1 |
-|8  |  Sakura_night    | 樱花（光线较暗） |8_yinghua_night.png | v2.1.1 |
-|9  |  Ruddy_night     | 红润（光线较暗） |9_hongrun_night.png | v2.1.1 |
-|10  | Sunshine_night  |  阳光（光线较暗） |10_yangguang_night.png | v2.1.1 |
+|8  |  Sakura_night    | 樱花<br>（光线较暗） |8_yinghua_night.png | v2.1.1 |
+|9  |  Ruddy_night     | 红润<br>（光线较暗） |9_hongrun_night.png | v2.1.1 |
+|10  | Sunshine_night  |  阳光<br>（光线较暗） |10_yangguang_night.png | v2.1.1 |
 |11  | Ruddy   |  红润 |11_hongrun.png | v2.1.1 |
 |12  | Sushine |  阳光 |12_yangguang.png | v2.1.1 |
 |13  | Nature  |  自然 |13_ziran.png | v2.1.1 |
@@ -58,20 +58,20 @@ sf.effectType = KSYGPUEffectType_Sweety;
 | 16 | 1977        | 红粉佳人 |16_map_1977.png | v2.9.1 |
 | 17 | Amaro       | 优格    |17_*.png | v2.9.1 |
 | 18 | Brannan     | 流年    |18_*.png | v2.9.1 |
-| 19 | Early_bird  | 柔光    |*19_*.png | v2.9.1 |
+| 19 | Early_bird  | 柔光    |\*19_*.png | v2.9.1 |
 | 20 | Hefe        | 经典    |20_*.png | v2.9.1 |
-| 21 | Hudson      | 初夏    |*21_*.png | v2.9.1 |
+| 21 | Hudson      | 初夏    |\*21_*.png | v2.9.1 |
 | 22 | Ink         | 黑白    |22_*.png | v2.9.1 |
-| 23 | Lomo        | 纽约    |*23_*.png | v2.9.1 |
+| 23 | Lomo        | 纽约    |\*23_*.png | v2.9.1 |
 | 24 | Lord_kelvin | 上野    |24_*.png | v2.9.1 |
 | 25 | Nashville   | 碧波    |25_*.png | v2.9.1 |
-| 26 | Rise        | 日系    |*26_*.png | v2.9.1 |
-| 27 | Sierra      | 清凉    |*27_*.png | v2.9.1 |
+| 26 | Rise        | 日系    |\*26_*.png | v2.9.1 |
+| 27 | Sierra      | 清凉    |\*27_*.png | v2.9.1 |
 | 28 | Sutro       | 移轴    |28_*.png | v2.9.1 |
 | 29 | Toaster     | 梦幻    |29_*.png | v2.9.1 |
 | 30 | Valencia    | 恬淡    |30_*.png | v2.9.1 |
-| 31 | Walden      | 候鸟    |*31_*.png | v2.9.1 |
-| 32 | Xproll      | 淡雅    |*32_*.png | v2.9.1 |
+| 31 | Walden      | 候鸟    |\*31_*.png | v2.9.1 |
+| 32 | Xproll      | 淡雅    |\*32_*.png | v2.9.1 |
 
 ##  4. KSYGPUResource.bundle 相关
 1. 如果只需要其中的一个或几个效果(而不是全部), 可以不引入KSYGPUResource.bundle, 只需要将选中效果对应的png资源文件放到main bundle中即可.
