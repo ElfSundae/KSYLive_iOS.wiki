@@ -28,7 +28,7 @@
 * [[采集降噪|micAudioNoiseSuppress]]
 
 ### 2.3 视频处理
-* [[美颜|filter]]
+* [[美颜/特效滤镜|filter]]
 * [[预览和推流分别镜像|mirrored]]
 * [[水印(静态/动态)图片|logomark]]
 * [[预览截图|snapshoted]]
