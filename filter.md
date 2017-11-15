@@ -151,11 +151,11 @@ _filter = nil;
 ### 8.1 近景测试
 |KSYGPUBeautifyExtFilter |KSYGPUBeautifyFilter | 
 | :---: | :---:| 
-|![KSYGPUBeautifyExtFilter.png](images/beautify/201608/near/KSYGPUBeautifyExtFilter.png)|![KSYGPUBeautifyFilter.png](images/beautify/201608/near/KSYGPUBeautifyFilter.png)|
+|![KSYGPUBeautifyExtFilter.png](mages/beautify/201608/near/KSYGPUBeautifyExtFilter.png)|![KSYGPUBeautifyFilter.png](images/beautify/201608/near/KSYGPUBeautifyFilter.png)|
 
 |KSYGPUDnoiseFilter |KSYGPUBeautifyPlusFilter|
 | :---: | :---: | 
-|![KSYGPUDnoiseFilter.png](images/beautify/201608/near/KSYGPUDnoiseFilter.png)|![KSYGPUBeautifyPlusFilter.png](images/mastr/beautify/201608/near/KSYGPUBeautifyPlusFilter.png)|
+|![KSYGPUDnoiseFilter.png](images/beautify/201608/near/KSYGPUDnoiseFilter.png)|![KSYGPUBeautifyPlusFilter.png](images/beautify/201608/near/KSYGPUBeautifyPlusFilter.png)|
 
 
 
