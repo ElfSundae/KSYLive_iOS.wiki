@@ -58,11 +58,11 @@ KSYAudioMixer.bStereo = YES
 * 使用单声道推流时，不建议使用KSYAudioCodec_AAC_HE_V2
 * 使用低码率音频推流时，请勿使用KSYAudioCodec_AT_AAC
 
-[cv.mp3]: http://fpzeng.com/vod/flv/sdk/stereo/cv.mp3
-[ksvc_hev2_64kb_stereo]: http://fpzeng.com/vod/flv/sdk/stereo/ksvc_hev2_64kb_stereo.flv
-[ksvc_he_64kb_stereo]: http://fpzeng.com/vod/flv/sdk/stereo/ksvc_he_64kb_stereo.flv
-[ksvc_atlc_64kb_stereo]: http://fpzeng.com/vod/flv/sdk/stereo/ksvc_atlc_64kb_stereo.flv
-[ksvc_atlc_64kb_mono]:http://fpzeng.com/vod/flv/sdk/stereo/ksvc_atlc_64kb_mono.flv
+[cv.mp3]: http://120.92.224.235/vod/flv/sdk/stereo/cv.mp3
+[ksvc_hev2_64kb_stereo]: http://120.92.224.235/vod/flv/sdk/stereo/ksvc_hev2_64kb_stereo.flv
+[ksvc_he_64kb_stereo]: http://120.92.224.235/vod/flv/sdk/stereo/ksvc_he_64kb_stereo.flv
+[ksvc_atlc_64kb_stereo]: http://120.92.224.235/vod/flv/sdk/stereo/ksvc_atlc_64kb_stereo.flv
+[ksvc_atlc_64kb_mono]:http://120.92.224.235/vod/flv/sdk/stereo/ksvc_atlc_64kb_mono.flv
 [ksyplayer]:https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/launchTime
 [KSYAUAudioCapture]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYAUAudioCapture.html
 [KSYBgmPlayer]:http://ksvc.github.io/KSYLive_iOS/doc/html/Classes/KSYBgmPlayer.html
