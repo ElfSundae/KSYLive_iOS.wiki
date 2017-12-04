@@ -1,7 +1,7 @@
 # 预设等级相关参数
 与预设等级相关的参数，需要在kit类中，通过setStreamerProfile来设置，该函数通过不同的等级来自动配置相关参数，目前提供了12种配置。
 
-| Profile | capPre<br>AVCaptureSession<br>Preset | preview size | stream size | FPS | video Codec | video Bitrate (kbps) | audio Codec | audiokBPS (kbps) | bwEstimateMode |
+| Profile | capture size | preview size | stream size | FPS | video Codec | video Bitrate (kbps) | audio Codec | audiokBPS (kbps) | bwEstimateMode |
 | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | --- |
 | 360p_auto | 640x480 | 640x360 | 640x360 | 15 | AUTO | 512 | AT_AAC | 64 | Default |
 | 360p_1 | 640x480 | 640x360 | 640x360 | 15 | AUTO | 512 | AT_AAC | 64 | Default |
