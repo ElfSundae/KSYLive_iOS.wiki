@@ -1,20 +1,20 @@
 # 预设等级相关参数
 与预设等级相关的参数，需要在kit类中，通过setStreamerProfile来设置，该函数通过不同的等级来自动配置相关参数，目前提供了12种配置。
 
-| Profile | capPre | preDim | strDim | FPS | videoCodec | videoBitrate (kbps) | audioCodec | audiokBPS (kbps) | bwEstimateMode |
+| Profile | capPre<br>AVCaptureSession<br>Preset | preview size | stream size | FPS | video Codec | video Bitrate (kbps) | audio Codec | audiokBPS (kbps) | bwEstimateMode |
 | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | --- |
-| 360p_auto | AVCaptureSessionPreset640x480 | 640x360 | 640x360 | 15 | KSYVideoCodec_AUTO | 512 | KSYAudioCodec_AT_AAC | 48 | KSYBWEstMode_Default |
-| 360p_1 | AVCaptureSessionPreset640x480 | 640x360 | 640x360 | 15 | KSYVideoCodec_AUTO | 512 | KSYAudioCodec_AT_AAC | 48 | KSYBWEstMode_Default |
-| 360p_2 | AVCaptureSessionPresetiFrame960x540 | 960x540 | 640x360 | 15 | KSYVideoCodec_AUTO | 512 | KSYAudioCodec_AT_AAC | 48 | KSYBWEstMode_Default |
-| 360p_3 | AVCaptureSessionPreset1280x720 | 1280x720 | 640x360 | 20 | KSYVideoCodec_AUTO | 768 | KSYAudioCodec_AT_AAC | 48 | KSYBWEstMode_Default |
-| 540p_auto | AVCaptureSessionPresetiFrame960x540 | 960x540 | 960x540 | 15 | KSYVideoCodec_AUTO | 768 | KSYAudioCodec_AT_AAC | 64 | KSYBWEstMode_Default |
-| 540p_1 | AVCaptureSessionPresetiFrame960x540 | 960x540 | 960x540 | 15 | KSYVideoCodec_AUTO | 768 | KSYAudioCodec_AT_AAC | 64 | KSYBWEstMode_Default |
-| 540p_2 | AVCaptureSessionPreset1280x720 | 1280x720 | 960x540 | 15 | KSYVideoCodec_AUTO | 768 | KSYAudioCodec_AT_AAC | 64 | KSYBWEstMode_Default |
-| 540p_3 | AVCaptureSessionPreset1280x720 | 1280x720 | 960x540 | 20 | KSYVideoCodec_AUTO | 1024 | KSYAudioCodec_AT_AAC | 64 | KSYBWEstMode_Default |
-| 720p_auto | AVCaptureSessionPreset1280x720 | 1280x720 | 1280x720 | 15 | KSYVideoCodec_AUTO | 1024 | KSYAudioCodec_AT_AAC | 128 | KSYBWEstMode_Default |
-| 720p_1 | AVCaptureSessionPreset1280x720 | 1280x720 | 1280x720 | 15 | KSYVideoCodec_AUTO | 1024 | KSYAudioCodec_AT_AAC | 128 | KSYBWEstMode_Default |
-| 720p_2 | AVCaptureSessionPreset1280x720 | 1280x720 | 1280x720 | 20 | KSYVideoCodec_AUTO | 1280 | KSYAudioCodec_AT_AAC | 128 | KSYBWEstMode_Default |
-| 720p_3 | AVCaptureSessionPreset1280x720 | 1280x720 | 1280x720 | 24 | KSYVideoCodec_AUTO | 1536 | KSYAudioCodec_AT_AAC | 128 | KSYBWEstMode_Default |
+| 360p_auto | 640x480 | 640x360 | 640x360 | 15 | AUTO | 512 | AT_AAC | 64 | Default |
+| 360p_1 | 640x480 | 640x360 | 640x360 | 15 | AUTO | 512 | AT_AAC | 64 | Default |
+| 360p_2 | iFrame960x540 | 960x540 | 640x360 | 15 | AUTO | 512 | AT_AAC | 64 | Default |
+| 360p_3 | 1280x720 | 1280x720 | 640x360 | 20 | AUTO | 768 | AT_AAC | 64 | Default |
+| 540p_auto | iFrame960x540 | 960x540 | 960x540 | 15 | AUTO | 768 | AT_AAC | 64 | Default |
+| 540p_1 | iFrame960x540 | 960x540 | 960x540 | 15 | AUTO | 768 | AT_AAC | 64 | Default |
+| 540p_2 | 1280x720 | 1280x720 | 960x540 | 15 | AUTO | 768 | AT_AAC | 64 | Default |
+| 540p_3 | 1280x720 | 1280x720 | 960x540 | 20 | AUTO | 1024 | AT_AAC | 64 | Default |
+| 720p_auto | 1280x720 | 1280x720 | 1280x720 | 15 | AUTO | 1024 | AT_AAC | 128 | Default |
+| 720p_1 | 1280x720 | 1280x720 | 1280x720 | 15 | AUTO | 1024 | AT_AAC | 128 | Default |
+| 720p_2 | 1280x720 | 1280x720 | 1280x720 | 20 | AUTO | 1280 | AT_AAC | 128 | Default |
+| 720p_3 | 1280x720 | 1280x720 | 1280x720 | 24 | AUTO | 1536 | AT_AAC | 128 | Default |
 
 Profile(KSYStreamerProfile) 预设等级
 
