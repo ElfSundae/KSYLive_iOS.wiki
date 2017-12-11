@@ -111,4 +111,4 @@ dy:
 
 ![bitcodeNewCfg.jpg](https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/images/bitcodeNewCfg.jpg)
 
-5. 配置完成后，回到releaseFramework目录，执行release-libKSYLive.sh脚本，即可在../framework/dynamic下面看到新生成的framework，需要注意的是，脚本生成的framework是含有i386和x86_64两个平台的，需要手动去掉（参考第3.2点 动态库提交app store）。
+5. 配置完成后，回到releaseFramework目录，执行release-libKSYLive.sh脚本，即可在../framework/dynamic下面看到新生成的framework，需要注意的是，脚本生成的framework是含有i386和x86_64两个平台的，需要手动去掉，参考[3.2](https://github.com/ksvc/KSYLive_iOS/wiki/dylib#32-动态库提交app-store)。
