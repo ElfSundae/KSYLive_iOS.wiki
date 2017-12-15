@@ -67,6 +67,7 @@ _aCapDev.effecType = KSYAudioEffectType_ROBOT;
 ```
 /**
  @abstract 变调组合类型,可以设置reverb、pitchShift和delay三种效果的自由组合
+ @注意 在设置effectTypeFlag时，请先将effectType设置成KSYAudioEffectType_COUSTOM模式，否则effectTypeFlag设置无法生效
 **/
 @property(nonatomic, assign) int effectTypeFlag;
 ```
