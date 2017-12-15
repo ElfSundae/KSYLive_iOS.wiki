@@ -59,8 +59,62 @@ _aCapDev.effecType = KSYAudioEffectType_ROBOT;
    KSYAudioEffectType_FEMALE = 2; //萝莉
    KSYAudioEffectType_HEROIC = 3; //庄重
    KSYAudioEffectType_ROBOT = 4; //机器人
+   KSYAudioEffectType_COUSTOM = 5; //自定义
+```
+* 自定义
+
+自定义场景从v2.9.5引入，用户可以通过参数调用接口直接设置reverb参数、pitchShift参数和delay参数来满足自身需要的场景
+```
+/**
+ @abstract 变调组合类型,可以设置reverb、pitchShift和delay三种效果的自由组合
+**/
+@property(nonatomic, assign) int effectTypeFlag;
 ```
 
+```
+/**
+ @abstract  自定义reverb参数接口
+ @param     inValue reverb参数对应的值
+ @param     inID reverb参数(0~6), 对应关系如下
+ - 0 kReverb2Param_DryWetMix
+ - 1 kReverb2Param_Gain
+ - 2 kReverb2Param_MinDelayTime
+ - 3 kReverb2Param_MaxDelayTime
+ - 4 kReverb2Param_DecayTimeAt0Hz
+ - 5 kReverb2Param_DecayTimeAtNyquist
+ - 6 kReverb2Param_RandomizeReflections
+ **/
+- (void) setReverbParamID:(AudioUnitParameterID)inID
+             withInValue:(AudioUnitParameterValue)inValue;
+```
+
+```
+/**
+ @abstract  自定义pitchShift参数接口
+ @param     inValue pitchShift参数对应的值
+ @param     inID pitchShift参数,对应关系如下
+ - 0 kNewTimePitchParam_Rate
+ - 1 kNewTimePitchParam_Pitch (SDK中变调主要是调这个参数)
+ - 4 kNewTimePitchParam_Overlap
+ - 6 kNewTimePitchParam_EnablePeakLocking
+ **/
+- (void) setPitchParamID:(AudioUnitParameterID)inID
+              withInValue:(AudioUnitParameterValue)inValue;
+```
+
+```
+/**
+ @abstract  自定义delay参数接口
+ @param     inValue delay参数对应的值
+ @param     inID delay参数(0~3),对应关系如下
+ - 0 kDelayParam_WetDryMix
+ - 1 kDelayParam_DelayTime
+ - 2 kDelayParam_Feedback
+ - 3 kDelayParam_LopassCutoff
+ **/
+- (void) setDelayParamID:(AudioUnitParameterID)inID
+             withInValue:(AudioUnitParameterValue)inValue;
+```
 # 耳返
 
 * 是否播放采集的声音
