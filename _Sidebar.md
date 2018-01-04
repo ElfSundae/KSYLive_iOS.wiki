@@ -66,6 +66,7 @@
 * [[动态库|dylib]]
 * [[应用内录屏|https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/playerRecord]]
 * [[短视频编辑|https://github.com/ksvc/KSYMediaEditorKit_iOS]]
+* [[cocoapods 安装量统计|https://pengbins.github.io/CocoapodStat/]]
 
 ## 3. 第三方功能
 * [脸萌--FaceUnitySDK动态贴纸](https://github.com/ksvc/KSYDiversityLive_iOS/tree/master/FaceUnitySDK)
