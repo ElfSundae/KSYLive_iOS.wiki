@@ -113,7 +113,7 @@ dy:
 
 5. 配置完成后，回到releaseFramework目录，执行release-libKSYLive.sh脚本，即可在../framework/dynamic下面看到新生成的framework，需要注意的是，脚本生成的framework是含有i386和x86_64两个平台的，需要手动去掉，参考[3.2](https://github.com/ksvc/KSYLive_iOS/wiki/dylib#32-动态库提交app-store)。
 
-### 5. 调试支持平台：arm64、armv7、armi386、armx86_64。发布appStore的支持平台为 armv7, arm64
+### 7. 调试支持平台：arm64、armv7、armi386、armx86_64。发布appStore的支持平台为 armv7, arm64
 按照下面步骤
 
 ![](https://raw.githubusercontent.com/wiki/ksvc/LQA_iOS/images/script.jpg)
