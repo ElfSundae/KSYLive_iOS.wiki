@@ -28,9 +28,6 @@ _decalView = [[KSYDecalView alloc] initWithImage:image];
 #### 2.2 添加推流贴纸图层
 ```
 _kit.aePic = [[GPUImageUIElement alloc] initWithView:_decalBGView];
-[_kit.vStreamMixer  clearPicOfLayer:_aeLayer];
-[_kit.aePic removeAllTargets];
-[_kit.aePic addTarget:_kit.vStreamMixer atTextureLocation:_aeLayer];
 ```
 每次贴纸操作完成后，推流贴纸图层刷新一次
 
@@ -52,5 +49,3 @@ NSURL* _hostURL = [[NSURL alloc] initWithString:rtmpSrv];
 ```
 [_kit stopPreview];
 ```
-### 3. 说明
-静态贴纸在demo中不支持UI旋转
